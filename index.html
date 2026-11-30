@@ -4,45 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Plan snage, kondicije i ishrane za žene koje žele merljiv napredak, više snage i bolje zdravlje. Natalija i Anđela.">
-<title>SVOJA 360 | Trening po tvom planu</title>
+<title>NA FITNESS | Natalija i Anđela</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.hl{background:linear-gradient(transparent 62%,rgba(201,150,126,.35) 62%) no-repeat;background-size:0 100%;color:var(--ink);padding:0 2px;transition:background-size .9s var(--ease)}
+.in .hl,.hl.in{background-size:100% 100%}
+</style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: svetle sekcije presečene crnim trakama; malina za akciju, menta za napredak; sve reaguje na dodir i klik. */
 :root{
-  --bg:#F3F2F0; --surface:#FFFFFF; --ink:#0E0C10; --muted:#5C5660; --line:#DEDBDF; --tint:#ECEAEC;
-  --rasp:#C2255C; --rasp-soft:#FBE2EB; --on-rasp:#FFFFFF;
-  --mint:#8ED6B8; --mint-ink:#1D6B50; --mint-soft:#DDF3EA;
-  --band:#0E0C10; --band-2:#1C181E; --band-fg:#F6F3F5; --band-muted:#A9A1AD; --band-line:#2F2932;
-  --display:var(--body);
+  /* NA FITNESS: topla skoro crna podloga, roze zlato za akciju, sampanj za napredak. */
+  --bg:#0F0B0C; --surface:#18120F; --ink:#F4E9E1; --muted:#B3A196; --line:#2F2522; --tint:#221A18;
+  --rasp:#C9967E; --rasp-soft:#3A2822; --on-rasp:#120D0E;
+  --mint:#E9C9A8; --mint-ink:#F0D6BB; --mint-soft:#2E2520;
+  --band:#0A0708; --band-2:#15100F; --band-fg:#F6EBE3; --band-muted:#A89488; --band-line:#2C221F;
+  --gold:linear-gradient(120deg,#F6DCCB,#C9967E 45%,#E9C2AC 70%,#A8735E);
+  --display:"Jost",var(--body);
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --maxw:1120px; --ease:cubic-bezier(.2,.7,.2,1);
+  --maxw:1120px; --ease:cubic-bezier(.2,.7,.2,1); color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0C0A0D; --surface:#16121A; --ink:#F4F0F3; --muted:#A79FAB; --line:#2C2530; --tint:#1E1922;
-  --rasp:#F2669A; --rasp-soft:#3A1527; --on-rasp:#16080E;
-  --mint:#8ED6B8; --mint-ink:#8ED6B8; --mint-soft:#132A22;
-  --band:#1A151C; --band-2:#241D27; --band-fg:#F6F3F5; --band-muted:#A9A1AD; --band-line:#3A323D; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0C0A0D; --surface:#16121A; --ink:#F4F0F3; --muted:#A79FAB; --line:#2C2530; --tint:#1E1922;
-  --rasp:#F2669A; --rasp-soft:#3A1527; --on-rasp:#16080E;
-  --mint:#8ED6B8; --mint-ink:#8ED6B8; --mint-soft:#132A22;
-  --band:#1A151C; --band-2:#241D27; --band-fg:#F6F3F5; --band-muted:#A9A1AD; --band-line:#3A323D; color-scheme:dark }
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:radial-gradient(1200px 700px at 25% -10%,#241A1A 0%,transparent 60%) fixed,var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 .wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.045em}
+h1,h2,h3{font-family:var(--display);font-weight:300;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:.005em}
 h1{font-size:clamp(2.6rem,6.6vw,5.3rem)}
 h2{font-size:clamp(2.05rem,4.4vw,3.4rem)}
 h3{font-size:1.65rem}
-em{font-style:normal;color:var(--rasp)}
+em{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
@@ -68,13 +62,16 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 }
 
 /* traka napretka */
-.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:70;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--rasp),var(--mint))}
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:70;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#A8735E,#F6DCCB 50%,#C9967E)}
 
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{font-family:var(--body);font-weight:800;font-size:1.35rem;letter-spacing:-.05em;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.logo{font-family:var(--display);font-weight:300;font-size:1.05rem;letter-spacing:.24em;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.logo b{font-weight:300;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .mark{width:52px;height:24px;overflow:visible;transition:transform .6s var(--ease)}
+.logo:hover .mark{transform:translateY(-2px)}
 .logo .ring{width:22px;height:22px;border-radius:50%;border:2px solid var(--rasp);border-right-color:var(--mint);transition:transform .8s var(--ease)}
 .logo:hover .ring{transform:rotate(360deg)}
 .logo span{color:var(--rasp);font-style:normal}
@@ -97,14 +94,14 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 @media(max-width:860px){.links{display:none}.menu-btn{display:grid}}
 
 /* dugmad */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font:700 .92rem var(--body);text-decoration:none;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);padding:14px 24px;min-height:48px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s,box-shadow .3s,transform .2s;will-change:transform}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font:700 .92rem var(--body);text-decoration:none;border:1.5px solid transparent;background:var(--gold);background-size:160% 100%;background-position:left;color:var(--on-rasp);padding:14px 24px;min-height:48px;border-radius:999px;cursor:pointer;transition:background .25s,background-position .5s,color .25s,border-color .25s,box-shadow .3s,transform .2s;will-change:transform}
 .btn:active{transform:scale(.97)}
 .btn .arr{display:inline-block;transition:transform .25s}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong,#4A3A34)}
 .btn.mint{background:var(--mint);border-color:var(--mint);color:#0E0C10}
 .btn.sm{padding:9px 17px;font-size:.84rem;min-height:40px}
 @media(hover:hover){
-  .btn:hover{background:var(--rasp);border-color:var(--rasp);color:var(--on-rasp);box-shadow:0 14px 30px -14px var(--rasp)}
+  .btn:hover{background:var(--gold);background-size:160% 100%;background-position:right;border-color:transparent;color:var(--on-rasp);box-shadow:0 14px 30px -12px rgba(201,150,126,.7)}
   .btn:hover .arr{transform:translateX(5px)}
   .btn.ghost:hover{background:transparent;color:var(--rasp);border-color:var(--rasp);box-shadow:none}
   .btn.mint:hover{background:var(--band-fg);border-color:var(--band-fg);color:#0E0C10;box-shadow:0 14px 30px -14px var(--mint)}
@@ -357,7 +354,7 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 .contact-points{display:grid;gap:8px;margin-top:22px}
 .contact-points button{display:flex;gap:12px;align-items:center;color:var(--band-muted);font-size:.96rem;min-height:44px;padding:4px 8px;margin-left:-8px;border-radius:12px;transition:color .25s,background .25s,transform .35s var(--ease)}
 @media(hover:hover){.contact-points button:hover{color:var(--band-fg);background:var(--band-2);transform:translateX(6px)}.contact-points button:hover i{background:var(--mint);color:#0E0C10}}
-.contact-points i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--body);font-size:.75rem;background:var(--band-2);color:var(--mint);border:1px solid var(--band-line);flex:none;transition:background .25s,color .25s}
+.contact-points i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--body);font-size:.75rem;background:var(--band-2);color:var(--mint);border:1px solid var(--band-line);flex:none;transition:background .25s,background-position .5s,color .25s}
 form,.done{display:grid;gap:16px;background:var(--surface);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,34px)}
 .form-card{border:1px solid color-mix(in srgb,var(--band-fg) 8%,transparent);box-shadow:0 28px 70px -42px rgba(0,0,0,.72)}
 .form-head{display:grid;gap:9px;padding-bottom:18px;border-bottom:1px solid var(--line)}
@@ -454,7 +451,7 @@ footer nav a:hover{color:var(--mint)}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#vrh"><i class="ring" aria-hidden="true"></i>SVOJA <span>360</span></a>
+    <a class="logo" href="#vrh"><svg class="mark" viewBox="20 30 650 290" aria-hidden="true"><defs><linearGradient id="nag" gradientUnits="userSpaceOnUse" x1="40" y1="80" x2="640" y2="320"><stop offset="0" stop-color="#F6DCCB"/><stop offset=".45" stop-color="#C9967E"/><stop offset=".7" stop-color="#E9C2AC"/><stop offset="1" stop-color="#A8735E"/></linearGradient></defs><g fill="url(#nag)"><path d="M40 300 C120 255 175 150 250 142 C310 136 345 215 378 270 C390 288 400 296 412 300 C394 298 380 290 366 272 C334 228 306 162 252 160 C186 158 130 252 40 300Z"/><path d="M318 300 C392 262 425 160 488 146 C540 136 574 210 600 262 C608 278 616 290 626 298 C610 294 598 282 588 266 C560 222 536 164 490 164 C436 166 404 262 318 300Z"/><path d="M612 296 C660 260 676 170 640 96 C622 62 596 48 572 44 C602 52 624 72 636 104 C662 170 650 248 612 296Z" opacity=".9"/></g></svg><b>NA FITNESS</b></a>
     <nav class="links" aria-label="Glavna navigacija">
       <a href="#program">Program</a>
       <a href="#kako">Kako radimo</a>
@@ -776,7 +773,7 @@ footer nav a:hover{color:var(--mint)}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#vrh">SVOJA <span>360</span></a>
+    <a class="logo" href="#vrh"><svg class="mark" viewBox="20 30 650 290" aria-hidden="true"><defs><linearGradient id="nag2" gradientUnits="userSpaceOnUse" x1="40" y1="80" x2="640" y2="320"><stop offset="0" stop-color="#F6DCCB"/><stop offset=".45" stop-color="#C9967E"/><stop offset=".7" stop-color="#E9C2AC"/><stop offset="1" stop-color="#A8735E"/></linearGradient></defs><g fill="url(#nag2)"><path d="M40 300 C120 255 175 150 250 142 C310 136 345 215 378 270 C390 288 400 296 412 300 C394 298 380 290 366 272 C334 228 306 162 252 160 C186 158 130 252 40 300Z"/><path d="M318 300 C392 262 425 160 488 146 C540 136 574 210 600 262 C608 278 616 290 626 298 C610 294 598 282 588 266 C560 222 536 164 490 164 C436 166 404 262 318 300Z"/><path d="M612 296 C660 260 676 170 640 96 C622 62 596 48 572 44 C602 52 624 72 636 104 C662 170 650 248 612 296Z" opacity=".9"/></g></svg><b>NA FITNESS</b></a>
     <p>Natalija i Anđela · snaga, kondicija i ishrana u jednom planu.</p>
     <nav aria-label="Podnožje"><a href="#program">Program</a><a href="#kako">Kako radimo</a><a href="#tim">Ko te vodi</a><a href="#saradnja">Saradnja</a><a href="#prijava">Prijava</a></nav>
   </div>
@@ -984,7 +981,7 @@ footer nav a:hover{color:var(--mint)}
     if(!v('f-ime')||!v('f-kontakt')){err.textContent='Upiši ime i kontakt, da znamo kome da se javimo.';err.hidden=false;document.getElementById(!v('f-ime')?'f-ime':'f-kontakt').focus();return;}
     err.hidden=true;
     var goals=$$('#goal button').filter(function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.textContent;});
-    var lines=['Prijava za SVOJA 360','','Ime: '+v('f-ime'),'Kontakt: '+v('f-kontakt')];
+    var lines=['Prijava za NA FITNESS','','Ime: '+v('f-ime'),'Kontakt: '+v('f-kontakt')];
     if(v('f-grad'))lines.push('Grad: '+v('f-grad'));
     lines.push('Paket: '+v('f-paket'),'Trening: '+v('f-trening'),'Najvažnije: '+(goals.length?goals.join(', '):'nisam izabrala'));
     if(v('f-poruka'))lines.push('','Poruka: '+v('f-poruka'));

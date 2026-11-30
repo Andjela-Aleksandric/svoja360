@@ -77,6 +77,7 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 .logo span{color:var(--rasp);font-style:normal}
 .links{display:flex;gap:26px;align-items:center}
 .links a{font-size:.88rem;text-decoration:none;color:var(--muted);position:relative;transition:color .2s}
+.links a.btn,.links a.btn:hover,.sheet a.btn{color:var(--on-rasp)!important;font-weight:700}
 .links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--rasp);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .links a:not(.btn):hover,.links a.active{color:var(--ink)}
 .links a:not(.btn):hover::after,.links a.active::after{transform:scaleX(1)}
@@ -130,7 +131,9 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 .hero-copy{display:grid;gap:22px;min-width:0}
-.hero h1 em{text-decoration:underline;text-decoration-color:var(--mint);text-decoration-thickness:.07em;text-underline-offset:.12em}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4.3rem);font-weight:200;line-height:1.08}
+.hero h1 em{display:block;text-decoration:none}
+.hero .lead{max-width:40ch}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 @media(max-width:600px){.cta-row .btn{flex:1 1 100%;justify-content:center}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -475,9 +478,9 @@ footer nav a:hover{color:var(--mint)}
 <section class="hero" id="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow up" style="--i:0">Za žene koje vole brojke i žele da vide svoj napredak.</span>
-      <h1 id="h1">Imaš plan za posao. <em>Hajde da napravimo jedan i za trening.</em></h1>
-      <p class="lead up" style="--i:3">Povezaćemo snagu, kondiciju i ishranu u plan koji ti pomaže da budeš brža, snažnija i zdravija.</p>
+      <span class="eyebrow up" style="--i:0">Natalija i Anđela</span>
+      <h1 id="h1">Snaga, trčanje, ishrana. <em>Jedan plan.</em></h1>
+      <p class="lead up" style="--i:3">Napravljen po tvom ritmu, sa merljivim napretkom svake nedelje.</p>
       <div class="cta-row up" style="--i:4">
         <a class="btn" href="#prijava">Zakaži razgovor <span class="arr">→</span></a>
         <a class="btn ghost" href="#kako">Kako radimo</a>
@@ -697,12 +700,12 @@ footer nav a:hover{color:var(--mint)}
       <h2>Ono što nas <em>najčešće pitaju.</em></h2>
     </div>
     <ul class="faq reveal" id="faq">
-      <li><button class="row-b" aria-expanded="false">Imam insulinsku, Hašimoto ili neredovan ciklus. Da li je ovo za mene?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Možemo da prilagodimo trening i ishranu tvom planu nege. Dijagnozu i terapiju vodi tvoj lekar.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Imam jako malo vremena. Hoću li stići?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Plan pravimo oko tvog rasporeda. Zajedno biramo realan broj treninga i skraćenu opciju za gužvu.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Moram li da trčim?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Ne moraš. Biramo oblik kondicionog treninga koji ti odgovara.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Često putujem. Šta onda?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Pravimo ti opciju za trening i obroke dok si na putu.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Kako izgleda nedeljni pregled?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Jednom nedeljno nam javiš kako ide trening, san i energija. Mi ti odgovorimo i po potrebi prilagodimo plan.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Šta ako me nešto boli?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Prilagodimo trening, a ako je potrebno, preporučimo da se posavetuješ sa lekarom ili fizioterapeutom.</p></div></div></li>
+      <li><button class="row-b" aria-expanded="false">Imam insulinsku, Hašimoto ili neredovan ciklus. Da li je ovo za mene?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Da, i to je mnogo češće nego što misliš. Veliki broj žena sa kojima radimo ima insulinsku rezistenciju, Hašimoto ili ciklus koji ne prati kalendar. Plan zato pravimo tako da prati tvoju energiju kroz mesec: u danima kad se osećaš jako guramo jače, a kad telo traži odmor, malo spustimo intenzitet i ne osećaš krivicu zbog toga. Ishranu slažemo tako da ti šećer bude stabilniji, a obroci zasitni i ukusni. Dijagnozu i terapiju i dalje vodi tvoj lekar, a mi se trudimo da sve što radimo sa tobom bude u skladu sa tim.</p></div></div></li>
+      <li><button class="row-b" aria-expanded="false">Imam jako malo vremena. Hoću li stići?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Stići ćeš, jer plan ne pravimo za idealnu nedelju, nego za tvoju. Na početku zajedno pogledamo kad realno imaš vremena, pa biramo broj treninga koji možeš da ispratiš i kad je posao lud. Za svaki trening dobiješ i kraću verziju od 25 do 30 minuta, da ne bi preskakala ceo dan samo zato što nemaš sat vremena. Iskreno, dva dobro odrađena treninga nedeljno donose više od četiri koja stalno odlažeš.</p></div></div></li>
+      <li><button class="row-b" aria-expanded="false">Moram li da trčim?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Ne moraš, obećavamo. Trčanje volimo, ali kondicija može da se gradi i brzim hodanjem, biciklom, plivanjem, stepenicama ili kratkim intervalima kod kuće. Bitno je da to bude nešto što ti prija i što ćeš raditi i za tri meseca. Ako ipak poželiš da probaš trčanje, krećemo polako, uz smenu hoda i trčanja, pa mnoge naše klijentkinje posle nekoliko nedelja same traže da prijave prvu trku od 5 km.</p></div></div></li>
+      <li><button class="row-b" aria-expanded="false">Često putujem. Šta onda?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Onda plan putuje sa tobom. Pre puta nam javiš gde ideš i šta ćeš tamo imati, hotelsku teretanu, samo sobu ili park. Mi ti pripremimo kraće treninge koje možeš da odradiš sa sopstvenom težinom ili onim što zateknemo, i nekoliko jednostavnih pravila za obroke u restoranu ili na aerodromu. Cilj nije da put bude savršen, nego da se po povratku ne vraćaš na nulu.</p></div></div></li>
+      <li><button class="row-b" aria-expanded="false">Kako izgleda nedeljni pregled?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Jednom nedeljno u aplikaciji popuniš kratak izveštaj, za to ti treba oko pet minuta. Upišeš kako su prošli treninzi, kako spavaš, koliko imaš energije i kako se osećaš, a po želji dodaš i mere ili slike. Mi sve to pročitamo, pogledamo tvoje brojke i javimo ti se sa konkretnim komentarom, šta ide odlično i šta menjamo sledeće nedelje. Tako plan stalno raste zajedno sa tobom, umesto da stoji isti tri meseca.</p></div></div></li>
+      <li><button class="row-b" aria-expanded="false">Šta ako me nešto boli?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Prvo, javi nam odmah, ne čekaj nedeljni pregled. Bol nije nešto što treba da trpiš da bi napredovala. Ako je u pitanju običan zamor ili blaga napetost, menjamo vežbe, smanjimo opterećenje ili ubacimo dan za oporavak, a trening nastavljamo bez onoga što smeta. Ako bol traje, pojačava se ili ti deluje ozbiljnije, preporučićemo da se javiš lekaru ili fizioterapeutu, pa plan prilagodimo onome što oni kažu.</p></div></div></li>
     </ul>
   </div>
 </section>

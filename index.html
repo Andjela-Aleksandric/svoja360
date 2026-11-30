@@ -59,7 +59,7 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 :focus-visible{outline:2px solid var(--rasp);outline-offset:3px;border-radius:8px}
 @media(max-width:600px){ body{font-size:16.5px} .lead{font-size:1.05rem} section{padding-block:56px} h3{font-size:1.5rem} }
 @media(hover:hover){
-  body :is(h1,h2,h3,p,li,label,span,small,strong,b,em,a,button,.price,.per,.metric,.eyebrow,.tag,.mono-a,.chip,.step,.tap,.badge,.open-hint,.turn):hover{text-shadow:0 0 16px color-mix(in srgb,var(--rasp) 48%,transparent)}
+  body :is(h2,h3,p,li,label,span,small,strong,b,em,a,button,.price,.per,.metric,.eyebrow,.tag,.mono-a,.chip,.step,.tap,.badge,.open-hint,.turn):hover{text-shadow:0 0 16px color-mix(in srgb,var(--rasp) 48%,transparent)}
 }
 
 /* traka napretka */
@@ -134,6 +134,19 @@ section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:
 .hero-copy{display:grid;gap:22px;min-width:0}
 .hero h1{font-size:clamp(2.4rem,5.2vw,4.3rem);font-weight:200;line-height:1.08}
 .hero h1 em{display:block;text-decoration:none}
+.hero-title .hw{display:inline-block;position:relative;animation:hw-in .9s var(--ease) both;animation-delay:calc(var(--k)*90ms + 120ms);transition:transform .45s var(--ease),filter .45s;background:linear-gradient(110deg,var(--ink) 0 34%,#F6DCCB 46%,#C9967E 62%,#E9C2AC 80%,#A8735E 100%);background-size:300% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title em .hw{background:linear-gradient(120deg,#F6DCCB,#C9967E 45%,#E9C2AC 70%,#A8735E);background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
+.hero-title .hw::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:1px;background:linear-gradient(90deg,transparent,#C9967E,transparent);transform:scaleX(0);transition:transform .5s var(--ease)}
+@keyframes hw-in{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media(hover:hover){
+  .hero-title .hw:hover{transform:translateY(-6px);background-position:100% 0;filter:drop-shadow(0 10px 22px rgba(201,150,126,.45))}
+  .hero-title em .hw{background-size:200% 100%;background-position:0 0}
+  .hero-title em .hw:hover{background-position:100% 0}
+  .hero-title .hw:hover::after{transform:scaleX(1)}
+  .hero-title:hover .hw:not(:hover){opacity:.55;transition:opacity .4s,transform .45s var(--ease)}
+}
+.hero-title .hw{transition:transform .45s var(--ease),filter .45s,background-position .8s var(--ease),opacity .4s}
+
 .hero .lead{max-width:40ch}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
 @media(max-width:600px){.cta-row .btn{flex:1 1 100%;justify-content:center}}
@@ -480,7 +493,7 @@ footer nav a:hover{color:var(--mint)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="eyebrow up" style="--i:0">Natalija i Anđela</span>
-      <h1 id="h1">Snaga, trčanje, ishrana. <em>Jedan plan.</em></h1>
+      <h1 id="h1" class="hero-title"><span class="hw" style="--k:0">Snaga,</span> <span class="hw" style="--k:1">kondicija,</span> <span class="hw" style="--k:2">ishrana.</span> <em><span class="hw" style="--k:3">Jedan</span> <span class="hw" style="--k:4">plan.</span></em></h1>
       <p class="lead up" style="--i:3">Napravljen po tvom ritmu, sa merljivim napretkom svake nedelje.</p>
       <div class="cta-row up" style="--i:4">
         <a class="btn" href="#prijava">Zakaži razgovor <span class="arr">→</span></a>

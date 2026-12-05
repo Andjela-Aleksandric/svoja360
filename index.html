@@ -371,6 +371,76 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
 .step::before{display:inline-block}
 .pillar:hover .ic{background:var(--blush)}
 .pillar .goal b{transition:letter-spacing .4s}
+
+/* ===== v3: preglednije i mirnije ===== */
+.nav{background:rgba(251,248,245,.97)}
+.msheet .btn .arr{background:rgba(255,255,255,.2);color:var(--cream)}
+body{font-size:16.5px}
+section{padding:clamp(72px,9vw,128px) 0}
+.head{gap:14px}
+.head .lead{max-width:56ch}
+h2{font-size:clamp(2rem,3.8vw,3rem)}
+.eyebrow{font-size:.74rem;letter-spacing:.18em}
+.wrap{padding-inline:max(24px,env(safe-area-inset-left))}
+/* nav */
+.nav .wrap{height:76px}
+.links{gap:26px}
+.links a:not(.btn){font-size:.88rem;font-weight:500}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:17px}.burger i:last-child{top:25px}
+.burger[aria-expanded="true"] i:first-child{top:21px;transform:rotate(45deg)}.burger[aria-expanded="true"] i:last-child{top:21px;transform:rotate(-45deg)}
+@media(max-width:960px){.links a:not(.btn){display:none}.burger{display:block}.links .btn.sm{display:none}}
+.msheet{position:fixed;inset:76px 0 0;z-index:39;background:var(--bg);padding:20px 24px 40px;display:grid;align-content:start;gap:2px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden}
+.msheet.open{clip-path:inset(0 0 0 0);visibility:visible}
+.msheet a:not(.btn){display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font:300 1.9rem var(--display);opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.msheet a span{font:600 .75rem var(--body);color:var(--gold-text);letter-spacing:.1em}
+.msheet.open a{opacity:1;transform:none}
+.msheet.open a:nth-child(2){transition-delay:.04s}.msheet.open a:nth-child(3){transition-delay:.08s}.msheet.open a:nth-child(4){transition-delay:.12s}.msheet.open a:nth-child(5){transition-delay:.16s}.msheet.open a:nth-child(6){transition-delay:.2s}
+.msheet .btn{margin-top:24px}
+/* bocna navigacija sekcija */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:35;display:grid;gap:14px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold-2);background:transparent;transition:background .3s,transform .3s var(--ease),border-color .3s}
+.dots a::after{content:attr(data-t);position:absolute;right:20px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font:500 .78rem var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.dots a:hover::after{opacity:1;transform:translate(0,-50%)}
+.dots a:hover{transform:scale(1.25)}
+.dots a.on{background:var(--gold-text);border-color:var(--gold-text);transform:scale(1.25)}
+.dots.on-dark a{border-color:#B47A8A}.dots.on-dark a.on{background:#F1DDE0;border-color:#F1DDE0}
+@media(max-width:1260px){.dots{display:none}}
+/* mirniji hover: bez 3D, samo podizanje */
+.tilt{transform:none!important}
+.pillar,.step,.fit>div{transition:transform .45s var(--ease),box-shadow .45s,border-color .45s}
+.pillar:hover,.step:hover,.fit>div:hover{transform:translateY(-6px)!important}
+.pillar::before,.step::after,.fit>div::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(226,180,192,.18),transparent 60%)}
+/* kartice programa: jasna struktura */
+.pillar{padding:32px 30px 26px;grid-template-rows:auto auto 1fr auto}
+.pillar .goal{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;padding-top:14px}
+.pillar .goal::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--blush) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%237C3550' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+/* koraci: jasniji brojevi */
+.step{padding:28px 26px}
+.step::before{font-size:.8rem;font-family:var(--body);font-weight:700;letter-spacing:.12em;width:38px;height:38px;border-radius:50%;display:grid!important;place-items:center;background:var(--blush);color:var(--gold-text);margin-bottom:6px;transition:background .4s,color .4s,transform .5s var(--ease)!important}
+.step:hover::before{background:var(--plum);color:var(--cream);transform:rotate(-8deg) scale(1.05)!important;letter-spacing:.12em!important}
+/* sistem 180 sa formom */
+.s180-cta{margin-top:clamp(48px,6vw,72px);padding-top:clamp(36px,5vw,52px);border-top:1px solid #3E2C33}
+/* trake */
+.band{margin:96px 0}
+.band + section{padding-top:clamp(56px,7vw,96px)}
+/* ulazak: cist fade-up bez zamucenja, naslovi se otkrivaju */
+.js .rv{filter:none!important;transform:translateY(28px)}
+.js .rv.in{transform:none}
+.js .head.rv h2{clip-path:inset(0 0 100% 0);transform:translateY(20px);transition:clip-path 1s var(--ease) .1s,transform 1s var(--ease) .1s}
+.js .head.rv.in h2{clip-path:inset(0 0 -10% 0);transform:none}
+.js .head.rv .eyebrow::before{transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) .2s}
+.js .head.rv.in .eyebrow::before{transform:scaleX(1)}
+/* prijava traka: forma ulazi sa strane */
+.js .apply-card.rv .mini{opacity:0;transform:translateX(24px);transition:opacity .8s var(--ease) .25s,transform .8s var(--ease) .25s}
+.js .apply-card.rv.in .mini{opacity:1;transform:none}
+/* FAQ preglednije */
+.faq summary{font-size:1.12rem;padding:22px 6px}
+.faq details[open] summary{color:var(--gold-text)}
+/* fokus */
+.mini input,.q input,.q textarea{font-size:16px}
+@media(max-width:700px){section{padding:64px 0}.band{margin:70px 0}.band::before,.band::after{height:50px}.band::before{top:-49px}.band::after{bottom:-49px}}
 /* animacije */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
@@ -394,13 +464,22 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
     <a class="logo" href="#vrh" aria-label="NA FITNESS, na vrh"><svg><use href="#mark"/></svg>NA FITNESS</a>
     <nav class="links">
       <a href="#program">Program</a>
+      <a href="#kako">Kako radimo</a>
       <a href="#sistem-180">Sistem 180</a>
       <a href="#o-nama">O nama</a>
       <a href="#pitanja">Pitanja</a>
       <a class="btn sm" href="#prijava" data-apply>Zakaži poziv</a>
+      <button class="burger" id="burger" type="button" aria-label="Meni" aria-expanded="false"><i></i><i></i></button>
     </nav>
   </div>
 </header>
+<div class="msheet" id="msheet">
+  <a href="#program"><span>01</span>Program</a><a href="#kako"><span>02</span>Kako radimo</a><a href="#sistem-180"><span>03</span>Sistem 180</a><a href="#o-nama"><span>04</span>O nama</a><a href="#za-koga"><span>05</span>Za koga je</a><a href="#pitanja"><span>06</span>Pitanja</a>
+  <a class="btn" href="#prijava" data-apply>Zakaži uvodni poziv <span class="arr">→</span></a>
+</div>
+<nav class="dots" aria-label="Sekcije">
+  <a href="#vrh" data-t="Početak"></a><a href="#program" data-t="Program"></a><a href="#kako" data-t="Kako radimo"></a><a href="#sistem-180" data-t="Sistem 180"></a><a href="#o-nama" data-t="O nama"></a><a href="#za-koga" data-t="Za koga je"></a><a href="#pitanja" data-t="Pitanja"></a>
+</nav>
 
 <main id="vrh">
 <!-- 1. VSL -->
@@ -418,7 +497,7 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
       <div class="cap"><span><b>Sistem 180</b> - kako dolazimo do forme koja traje</span><span id="vsl-len">8 min</span></div>
     </div>
     <div class="hero-cta">
-      <a class="btn" href="#prijava" data-apply>Zakaži besplatan poziv <span class="arr">→</span></a>
+      <a class="btn" href="#prijava" data-apply>Zakaži uvodni poziv <span class="arr">→</span></a>
       <span class="micro">Kratka prijava od 2 minuta. Posle biraš termin koji ti odgovara.</span>
     </div>
     <div class="proof">
@@ -440,7 +519,6 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
 </section>
 
 <!-- 2. Program -->
-<div class="divider rv" aria-hidden="true"><svg><use href="#mark"/></svg></div>
 <section id="program">
   <div class="wrap">
     <div class="head rv">
@@ -474,7 +552,7 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
         <div class="goal">Cilj: <b>svake nedelje znaš šta radiš i zašto</b></div>
       </article>
     </div>
-    <p class="quote rv">„Posle 40 ne treniraš za izgled. Treniraš za 70-tu.“<small>Da sa 60 budeš jača nego sa 40.</small></p>
+    <p class="quote rv">„Ne treniraš za izgled. Treniraš za snagu koja traje.“<small>Da za deset godina budeš jača nego danas.</small></p>
   </div>
 </section>
 
@@ -511,23 +589,19 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
       <p class="lead" style="color:#CDB8BE">Sistem 180 je naš način rada: ne dodajemo ti još treninga, nego okrećemo pristup. Jasan cilj, plan koji prati tvoj život i nedeljno praćenje dok novi način ne postane tvoj.</p>
     </div>
     <div class="s180">
-      <article class="rv"><b>Protiv „to su godine“.</b><p>Ne verujemo da posle 40 treba samo da održavaš formu. I dalje možeš da postaviš novi cilj: prvi zgib, bržu trku ili bolju kondiciju nego pre deset godina.</p></article>
+      <article class="rv"><b>Protiv „tako mi je“.</b><p>Ne verujemo da treba samo da održavaš formu. Uvek možeš da postaviš novi cilj: prvi zgib, bržu trku ili bolju kondiciju nego ikad.</p></article>
       <article class="rv"><b>Protiv improvizacije.</b><p>Treniraš redovno, ali iste vežbe iz nedelje u nedelju, jedeš po opštim savetima i biraš suplemente po reklami. Zato spajamo snagu, kondiciju i ishranu u jedan plan i svake nedelje gledamo šta napreduje.</p></article>
     </div>
-  </div>
-</section>
-<!-- forma 2 -->
-<section class="apply band" aria-label="Prijava"><div class="glow"></div>
-  <div class="wrap">
+    <div class="s180-cta">
     <div class="apply-card rv">
       <div><h3>Cilj bez plana je samo želja. Hajde da tvoj stavimo na papir.</h3><p>Prijava traje 2 minuta. Na pozivu dobijaš procenu i predlog plana za svoj slučaj.</p></div>
       <form class="mini" novalidate><input name="ime" placeholder="Ime" autocomplete="given-name" aria-label="Ime"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Prijavi se <span class="arr">→</span></button></form>
+    </div>
     </div>
   </div>
 </section>
 
 <!-- 3. O nama -->
-<div class="divider rv" aria-hidden="true"><svg><use href="#mark"/></svg></div>
 <section id="o-nama">
   <div class="wrap">
     <div class="duo-intro">
@@ -586,7 +660,6 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
   </div>
 </section>
 
-<div class="divider rv" aria-hidden="true"><svg><use href="#mark"/></svg></div>
 <section id="za-koga">
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">05 · Za koga je</span><h2>Radimo sa ženama <em>koje drže reč datu sebi.</em></h2></div>
@@ -596,7 +669,7 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
         <li>si izgradila život po svojim pravilima i treba ti plan koji se uklapa u njega</li>
         <li>želiš da znaš šta radiš i zašto, a ne samo spisak vežbi</li>
         <li>ceniš stručnost i spremna si da primeniš ono što dogovorimo</li>
-        <li>želiš da sa 60 budeš jača nego sa 40</li></ul></div>
+        <li>želiš da za deset godina budeš jača nego danas</li></ul></div>
       <div class="no rv"><h3>Nije za tebe ako</h3><ul>
         <li>očekuješ brz rezultat bez redovnog rada</li>
         <li>želiš samo spisak vežbi, bez praćenja i prilagođavanja</li>
@@ -610,15 +683,15 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
   <div class="wrap">
     <div class="head center rv"><span class="eyebrow">06 · Pitanja</span><h2>Ono što nas <em>najčešće pitaju.</em></h2></div>
     <div class="faq rv">
-      <details><summary>Da li ću se nabildovati od tegova?<i>+</i></summary><div class="ans"><p>Nećeš, i to je verovatno najčešći strah koji čujemo. Žensko telo nema hormonsku sliku za velike mišiće bez godina ciljanog rada i posebne ishrane. Ono što dobiješ je čvršće telo, bolje držanje i snaga da sama nosiš kese i skidaš kofer sa ormara. Posle 40 tegovi su ti najbolji saveznik za kosti i oblik, baš zato što čuvaju ono što bi inače polako gubila.</p></div></details>
+      <details><summary>Da li ću se nabildovati od tegova?<i>+</i></summary><div class="ans"><p>Nećeš, i to je verovatno najčešći strah koji čujemo. Žensko telo nema hormonsku sliku za velike mišiće bez dugog, ciljanog rada i posebne ishrane. Ono što dobiješ je čvršće telo, bolje držanje i snaga da sama nosiš kese i skidaš kofer sa ormara. Tegovi su ti najbolji saveznik za jake kosti i lep oblik.</p></div></details>
       <details><summary>Imam insulinsku, Hašimoto ili neredovan ciklus. Da li je ovo za mene?<i>+</i></summary><div class="ans"><p>Da, i to je mnogo češće nego što misliš. Veliki broj žena sa kojima radimo ima insulinsku rezistenciju, Hašimoto ili ciklus koji ne prati kalendar. Plan pravimo tako da prati tvoju energiju kroz mesec: u danima kad se osećaš jako guramo jače, a kad telo traži odmor, malo spustimo intenzitet i ne osećaš krivicu zbog toga. Ishranu slažemo tako da ti šećer bude stabilniji, a obroci zasitni i ukusni. Dijagnozu i terapiju i dalje vodi tvoj lekar, a mi se trudimo da sve što radimo bude u skladu sa tim.</p></div></details>
-      <details><summary>Ušla sam u perimenopauzu. Da li treba da treniram drugačije?<i>+</i></summary><div class="ans"><p>Treba, i to je dobra vest, jer znači da ima šta da se promeni. Perimenopauza nije samo valunzi: menja san, oporavak, raspoloženje i brzinu kojom gubiš mišiće i kosti. Zato u plan ubacujemo više snage sa pravim opterećenjem, pametnije raspoređene teške i lake dane i više pažnje na oporavak. Ishranu podešavamo da ima dovoljno proteina i energije za tvoje opterećenje. Mnoge žene tek tada prvi put osete da im se telo vraća na njihovu stranu.</p></div></details>
+      <details><summary>Hormoni mi se menjaju. Da li treba da treniram drugačije?<i>+</i></summary><div class="ans"><p>Treba, i to je dobra vest, jer znači da ima šta da se promeni. Perimenopauza nije samo valunzi: menja san, oporavak, raspoloženje i brzinu kojom gubiš mišiće i kosti. Zato u plan ubacujemo više snage sa pravim opterećenjem, pametnije raspoređene teške i lake dane i više pažnje na oporavak. Ishranu podešavamo da ima dovoljno proteina i energije za tvoje opterećenje. Mnoge žene tek tada prvi put osete da im se telo vraća na njihovu stranu.</p></div></details>
       <details><summary>Imam jako malo vremena. Hoću li stići?<i>+</i></summary><div class="ans"><p>Stići ćeš, jer plan ne pravimo za idealnu nedelju, nego za tvoju. Na početku zajedno pogledamo kad realno imaš vremena, pa biramo broj treninga koji možeš da ispratiš i kad je posao lud. Za svaki trening dobiješ i kraću verziju od 25 do 30 minuta, da ne bi preskakala ceo dan samo zato što nemaš sat vremena. Iskreno, dva dobro odrađena treninga nedeljno donose više od četiri koja stalno odlažeš.</p></div></details>
       <details><summary>Moram li da trčim?<i>+</i></summary><div class="ans"><p>Ne moraš, obećavamo. Trčanje volimo, ali kondicija može da se gradi i brzim hodanjem, biciklom, plivanjem, stepenicama ili kratkim intervalima kod kuće. Bitno je da to bude nešto što ti prija i što ćeš raditi i za tri meseca. Ako ipak poželiš da probaš trčanje, krećemo polako, uz smenu hoda i trčanja, pa mnoge naše klijentkinje posle nekoliko nedelja same traže da prijave prvu trku od 5 km.</p></div></details>
       <details><summary>Često putujem. Šta onda?<i>+</i></summary><div class="ans"><p>Onda plan putuje sa tobom. Pre puta nam javiš gde ideš i šta ćeš tamo imati: hotelsku teretanu, samo sobu ili park. Mi ti pripremimo kraće treninge koje možeš da odradiš sa sopstvenom težinom ili onim što zatekneš, i nekoliko jednostavnih pravila za obroke u restoranu ili na aerodromu. Cilj nije da put bude savršen, nego da se po povratku ne vraćaš na nulu.</p></div></details>
       <details><summary>Kako izgleda nedeljni pregled?<i>+</i></summary><div class="ans"><p>Jednom nedeljno u aplikaciji popuniš kratak izveštaj, za to ti treba oko pet minuta. Upišeš kako su prošli treninzi, kako spavaš, koliko imaš energije i kako se osećaš, a po želji dodaš i mere ili slike. Mi sve to pročitamo, pogledamo tvoje brojke i javimo ti se sa konkretnim komentarom, šta ide odlično i šta menjamo sledeće nedelje. Tako plan stalno raste zajedno sa tobom, umesto da stoji isti tri meseca.</p></div></details>
       <details><summary>Šta ako me nešto boli?<i>+</i></summary><div class="ans"><p>Prvo, javi nam odmah, ne čekaj nedeljni pregled. Bol nije nešto što treba da trpiš da bi napredovala. Ako je u pitanju običan zamor ili blaga napetost, menjamo vežbe, smanjimo opterećenje ili ubacimo dan za oporavak, a trening nastavljamo bez onoga što smeta. Ako bol traje, pojačava se ili ti deluje ozbiljnije, preporučićemo da se javiš lekaru ili fizioterapeutu, pa plan prilagodimo onome što oni kažu.</p></div></details>
-      <details><summary>Šta se dešava na besplatnom pozivu?<i>+</i></summary><div class="ans"><p>Razgovor traje oko 30 minuta i nije prodajni pritisak. Pitamo te za cilj, iskustvo, raspored i sve što te do sada kočilo, a ti dobiješ našu iskrenu procenu i predlog kako bi izgledao tvoj plan. Na kraju zajedno vidimo da li smo prave za tebe. Ako nismo, reći ćemo ti to otvoreno i uputiti te na nešto što ti više odgovara.</p></div></details>
+      <details><summary>Šta se dešava na uvodnom pozivu?<i>+</i></summary><div class="ans"><p>Razgovor traje oko 30 minuta i nije prodajni pritisak. Pitamo te za cilj, iskustvo, raspored i sve što te do sada kočilo, a ti dobiješ našu iskrenu procenu i predlog kako bi izgledao tvoj plan. Na kraju zajedno vidimo da li smo prave za tebe. Ako nismo, reći ćemo ti to otvoreno i uputiti te na nešto što ti više odgovara.</p></div></details>
     </div>
   </div>
 </section>
@@ -628,7 +701,7 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
   <div class="wrap">
     <div class="final rv">
       <h2>Spremna da tvoj cilj <em>stavimo na papir?</em></h2>
-      <p>Sistem 180 - dovodimo te do forme koja traje. Popuni kratku prijavu i izaberi termin za besplatan razgovor.</p>
+      <p>Sistem 180 - dovodimo te do forme koja traje. Popuni kratku prijavu i izaberi termin za uvodni razgovor.</p>
       <form class="mini" novalidate><input name="ime" placeholder="Ime" autocomplete="given-name" aria-label="Ime"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Zakaži poziv <span class="arr">→</span></button></form>
     </div>
   </div>
@@ -643,7 +716,7 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
   </div>
 </footer>
 
-<div class="mcta" id="mcta"><a class="btn" href="#prijava" data-apply>Zakaži besplatan poziv <span class="arr">→</span></a></div>
+<div class="mcta" id="mcta"><a class="btn" href="#prijava" data-apply>Zakaži uvodni poziv <span class="arr">→</span></a></div>
 
 <!-- prijava -->
 <div class="modal" id="prijava" role="dialog" aria-modal="true" aria-labelledby="pq-title">
@@ -658,9 +731,7 @@ figure:hover .ph svg{transform:translateY(-4px) scale(1.1);opacity:1}
         <label>Instagram ili telefon<input id="p-kontakt" placeholder="@profil ili +381..."></label>
       </div>
       <div class="q" data-step="1" hidden>
-        <h3>Koliko imaš godina?</h3>
-        <div class="opts two" data-name="Godine"><button type="button">Do 35</button><button type="button">35-44</button><button type="button">45-54</button><button type="button">55+</button></div>
-        <h3 style="margin-top:10px">Koliko sada treniraš?</h3>
+        <h3>Koliko sada treniraš?</h3>
         <div class="opts two" data-name="Treninzi"><button type="button">Trenutno ne treniram</button><button type="button">1-2 puta nedeljno</button><button type="button">3-4 puta nedeljno</button><button type="button">5 i više puta</button></div>
       </div>
       <div class="q" data-step="2" hidden>
@@ -725,7 +796,7 @@ document.documentElement.classList.add('js');
   $$('.pillar,.step,.fit>div,.apply-card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
   // magnetna dugmad (desktop)
   if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-    $$('.hero-cta .btn,.final .btn,.nav .btn').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)';});b.addEventListener('pointerleave',function(){b.style.transform='';});});
+    [].forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)';});b.addEventListener('pointerleave',function(){b.style.transform='';});});
     // blagi paralaks na VSL
     var v=$('#vsl');addEventListener('scroll',function(){var r=v.getBoundingClientRect();if(r.bottom<0)return;v.querySelector('.vsl-bg').style.transform='translateY('+(r.top*-.06)+'px) scale(1.06)';},{passive:true});
   }
@@ -740,13 +811,25 @@ document.documentElement.classList.add('js');
   // tamne trake: sjaj prati kursor
   $$('.band').forEach(function(bd){var g=bd.querySelector('.glow');bd.addEventListener('pointermove',function(e){var r=bd.getBoundingClientRect();g.style.setProperty('--gx',(e.clientX-r.left)+'px');g.style.setProperty('--gy',(e.clientY-r.top)+'px');});});
   // 3D nagib kartica
-  if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  if(false){
     $$('.pillar,.step,.gal figure,.strip figure,.fit>div').forEach(function(c){c.classList.add('tilt');
       c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*6)+'deg) rotateY('+(x*7)+'deg) translateY(-4px)';});
       c.addEventListener('pointerleave',function(){c.style.transform='';});});
   }
   // broj 180 se broji
   var deg=$('.deg');if(deg){var done=false;new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!done){done=true;o.disconnect();var t0=null;(function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400);deg.textContent=Math.round(180*(1-Math.pow(1-k,3)))+'°';if(k<1)requestAnimationFrame(f);})(performance.now());}},{threshold:.5}).observe(deg);}
+
+
+  // mobilni meni
+  var bg=$('#burger'),ms=$('#msheet');
+  function menu(o){bg.setAttribute('aria-expanded',o?'true':'false');ms.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
+  bg.addEventListener('click',function(){menu(bg.getAttribute('aria-expanded')!=='true');});
+  $$('a',ms).forEach(function(a){a.addEventListener('click',function(){menu(false);});});
+  // bocne tacke: aktivna sekcija i tamna pozadina
+  var dots=$('.dots'),dl=$$('a',dots);
+  function dotsUpd(){var mid=innerHeight/2,cur=0;dl.forEach(function(a,i){var t=$(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<mid)cur=i;});dl.forEach(function(a,i){a.classList.toggle('on',i===cur);});
+    var dark=$$('.band,.final').some(function(b){var r=b.getBoundingClientRect();return r.top<mid&&r.bottom>mid;});dots.classList.toggle('on-dark',dark);}
+  addEventListener('scroll',dotsUpd,{passive:true});dotsUpd();
 
   // VSL
   $('#vsl .play').addEventListener('click',function(){

@@ -3,786 +3,458 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Plan snage, kondicije i ishrane za žene koje žele merljiv napredak, više snage i bolje zdravlje. Natalija i Anđela.">
 <title>NA FITNESS | Natalija i Anđela</title>
+<meta name="description" content="Snaga, kondicija i ishrana u jednom planu za uspešne žene koje već treniraju. Da budeš snažnija, pokretljivija, ustaješ odmorna i radiš bistrog uma.">
+<meta name="theme-color" content="#FBF8F5">
+<meta property="og:title" content="NA FITNESS | Natalija i Anđela">
+<meta property="og:description" content="Sistem 180 - dovodimo te do forme koja traje.">
+<meta property="og:image" content="img/zajedno-pas.jpg">
 <link rel="icon" type="image/png" sizes="256x256" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<style>:root{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.hl{background:linear-gradient(transparent 62%,rgba(201,150,126,.35) 62%) no-repeat;background-size:0 100%;color:var(--ink);padding:0 2px;transition:background-size .9s var(--ease)}
-.in .hl,.hl.in{background-size:100% 100%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* NA FITNESS - svetla verzija: topla krem podloga, tamno slovo, roze zlato za akciju. Instagram ostaje taman. */
+:root{
+  --bg:#FBF8F5; --surface:#FFFFFF; --sand:#F4EDE6; --sand-2:#EDE3DA;
+  --ink:#211A1B; --ink-2:#3B3133; --muted:#6E625E; --line:#E7DDD4;
+  --gold-text:#94604C; --gold-1:#F2D6C4; --gold-2:#C9967E; --gold-3:#E4BBA4; --gold-4:#A8735E;
+  --gold:linear-gradient(120deg,var(--gold-1),var(--gold-2) 48%,var(--gold-3) 72%,var(--gold-4));
+  --dark:#1A1314; --on-dark:#F6EDE6;
+  --display:"Jost",ui-sans-serif,system-ui,sans-serif;
+  --body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px; --maxw:1140px; --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.4vw,4.4rem);font-weight:300}
+h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:300}
+h3{font-size:1.4rem}
+p{margin:0}
+em{font-style:normal;color:var(--gold-text)}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold-2)}
+.lead{font-size:1.12rem;color:var(--muted);max-width:60ch}
+section{padding:clamp(64px,9vw,120px) 0}
+.head{display:grid;gap:16px;max-width:760px;margin-bottom:clamp(32px,5vw,56px)}
+.center{text-align:center;margin-inline:auto;justify-items:center}
+
+/* dugmad */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:700 .95rem var(--body);color:var(--ink);background:var(--gold);background-size:170% 100%;background-position:left;box-shadow:0 10px 26px -14px rgba(148,96,76,.75);transition:background-position .6s var(--ease),transform .2s,box-shadow .3s}
+.btn:hover{background-position:right;box-shadow:0 16px 32px -14px rgba(148,96,76,.85);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+.btn.dark{background:var(--ink);color:var(--on-dark);box-shadow:none}.btn.dark:hover{background:#3a2e30}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none}.btn.ghost:hover{border-color:var(--gold-2)}
+.btn.sm{min-height:42px;padding:10px 18px;font-size:.86rem}
+.micro{font-size:.84rem;color:var(--muted)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:400 1rem var(--display);letter-spacing:.26em}
+.logo svg{width:50px;height:24px;overflow:visible}
+.links{display:flex;align-items:center;gap:28px}
+.links a:not(.btn){text-decoration:none;font-size:.9rem;color:var(--muted);transition:color .2s}
+.links a:not(.btn):hover{color:var(--ink)}
+@media(max-width:860px){.links a:not(.btn){display:none}}
+
+/* hero + VSL */
+.hero{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(56px,7vw,96px);text-align:center;position:relative}
+.hero::before{content:"";position:absolute;inset:-80px 0 auto;height:620px;background:radial-gradient(600px 300px at 50% 30%,rgba(242,214,196,.55),transparent 70%);z-index:-1}
+.hero .head{margin-bottom:34px}
+.hero h1 .w{display:inline-block;transition:transform .45s var(--ease),color .45s}
+@media(hover:hover){.hero h1 .w:hover{transform:translateY(-4px);color:var(--gold-text)}}
+.vsl{position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#1a1314;box-shadow:0 40px 80px -40px rgba(60,35,30,.55),0 0 0 1px rgba(201,150,126,.35)}
+.vsl img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vsl .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,15,.05),rgba(20,14,15,.55))}
+.vsl .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:none;cursor:pointer;color:#fff}
+.vsl .play span{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.45);transition:transform .35s var(--ease),background .3s}
+.vsl .play:hover span{transform:scale(1.07);background:rgba(255,255,255,.28)}
+.vsl .cap{position:absolute;left:22px;bottom:18px;right:22px;display:flex;justify-content:space-between;gap:12px;color:#fff;font-size:.88rem;text-align:left}
+.vsl .cap b{font-weight:600}
+.hero-cta{display:grid;justify-items:center;gap:12px;margin-top:30px}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:34px;color:var(--muted);font-size:.9rem}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-2)}
+
+/* forma izmedju sekcija */
+.apply{padding:0}
+.apply-card{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:var(--r);background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
+.apply-card::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,150,126,.28),transparent)}
+.apply-card h3{font-family:var(--display);font-weight:300;font-size:clamp(1.5rem,2.6vw,2rem)}
+.apply-card p{color:#CBB9AE;margin-top:8px}
+.mini{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;position:relative;z-index:1}
+.mini input{min-height:52px;border-radius:14px;border:1px solid #3d3134;background:#251c1e;color:var(--on-dark);padding:0 16px}
+.mini input::placeholder{color:#958178}
+.mini input:focus{outline:none;border-color:var(--gold-2)}
+@media(max-width:900px){.apply-card{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+
+/* program */
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:grid;gap:12px;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.pillar:hover{transform:translateY(-4px);border-color:var(--gold-3);box-shadow:0 24px 44px -30px rgba(120,80,60,.45)}
+.pillar .ic{width:52px;height:52px;border-radius:16px;background:var(--sand);display:grid;place-items:center}
+.pillar .ic svg{width:28px;height:28px}
+.pillar p{color:var(--muted)}
+.pillar .goal{font-size:.9rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.pillar .goal b{color:var(--gold-text);font-weight:600}
+@media(max-width:760px){.pillars{grid-template-columns:1fr}}
+.quote{margin:clamp(40px,6vw,64px) auto 0;max-width:820px;text-align:center;font:300 clamp(1.4rem,2.6vw,2rem)/1.35 var(--display)}
+.quote small{display:block;margin-top:12px;font:500 .9rem var(--body);color:var(--muted)}
+
+/* kako radimo */
+.how{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:var(--surface);border-radius:var(--r);padding:26px;display:grid;gap:8px;border:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font:300 2rem var(--display);color:var(--gold-text)}
+.step p{color:var(--muted);font-size:.96rem}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.timeline{margin-top:46px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:linear-gradient(90deg,var(--gold-2),var(--gold-3))}
+.tl{padding-right:18px;position:relative}
+.tl::before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:var(--bg);border:1.5px solid var(--gold-2);margin-bottom:14px}
+.tl b{display:block;font-weight:600;margin-bottom:4px}
+.tl p{color:var(--muted);font-size:.92rem}
+@media(max-width:900px){.timeline{grid-template-columns:1fr;gap:18px}.timeline::before{left:9px;right:auto;top:0;bottom:0;width:1px;height:auto}.tl{padding-left:36px}.tl::before{position:absolute;left:0;top:2px}}
+
+/* o nama */
+.duo-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:46px}
+@media(max-width:860px){.duo-intro{grid-template-columns:1fr}}
+.person{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(22px,4vw,48px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.person.rev{grid-template-columns:1.05fr 1fr}.person.rev .gal{order:2}
+.gal{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(420px,46vw,560px)}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;position:relative;background:var(--sand)}
+.gal figure:first-child{grid-row:1/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(251,248,245,.9);backdrop-filter:blur(6px);padding:6px 11px;border-radius:999px;font-size:.78rem;font-weight:600}
+.person .txt{display:grid;gap:14px}
+.person .role{font:600 .8rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.person h3{font:300 clamp(2rem,3.6vw,2.8rem) var(--display)}
+.person p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tags span{font-size:.82rem;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+@media(max-width:860px){.person,.person.rev{grid-template-columns:1fr}.person.rev .gal{order:0}}
+.strip{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px;margin-top:clamp(48px,6vw,80px)}
+.strip figure{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.strip figure:nth-child(2){aspect-ratio:auto}
+.strip img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.strip{grid-template-columns:1fr 1fr}.strip figure:nth-child(2){grid-column:1/3;aspect-ratio:4/3;order:-1}}
+
+/* za koga */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fit div{border-radius:var(--r);padding:30px;background:var(--surface);border:1px solid var(--line)}
+.fit div.no{background:transparent}
+.fit h3{margin-bottom:14px}
+.fit ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--ink-2)}
+.fit li::before{content:"✓";color:var(--gold-text);font-weight:700}
+.fit .no li::before{content:"–";color:var(--muted)}
+.fit .no li{color:var(--muted)}
+@media(max-width:760px){.fit{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font:400 1.18rem/1.35 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;color:var(--gold-text);transition:transform .35s var(--ease),background .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--sand)}
+.faq details p{padding:0 4px 24px;color:var(--muted);max-width:70ch}
+
+/* zavrsni CTA i footer */
+.final{text-align:center;background:var(--dark);color:var(--on-dark);border-radius:32px;padding:clamp(44px,7vw,84px) clamp(20px,5vw,60px);position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:-200px;width:700px;height:400px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(201,150,126,.3),transparent)}
+.final h2{position:relative}.final em{color:var(--gold-3)}
+.final p{color:#CBB9AE;margin:16px auto 28px;max-width:52ch;position:relative}
+.final .mini{max-width:760px;margin:0 auto}
+footer{padding:48px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+/* prijava (modal) */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(26,19,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{width:min(620px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);border-radius:26px;padding:clamp(22px,4vw,36px);box-shadow:0 40px 90px -30px rgba(0,0,0,.5);transform:translateY(18px);transition:transform .4s var(--ease)}
+.modal.open .sheet{transform:none}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bar{height:4px;border-radius:4px;background:var(--sand-2);margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:var(--gold);transition:width .45s var(--ease)}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:1.2rem}
+.q{display:grid;gap:14px}
+.q h3{font:300 1.7rem/1.2 var(--display)}
+.q label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+.q input,.q textarea{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;font-weight:400}
+.q textarea{min-height:110px;resize:vertical}
+.q input:focus,.q textarea:focus{outline:none;border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(201,150,126,.2)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{min-height:52px;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .2s,background .2s}
+.opts button:hover{border-color:var(--gold-3)}
+.opts button[aria-pressed="true"]{border-color:var(--gold-2);background:#FBF0E9;font-weight:600}
+@media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+.nav-q{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.err{color:#A3392F;font-size:.88rem}
+.done{text-align:center;display:grid;gap:14px;justify-items:center}
+.done pre{white-space:pre-wrap;text-align:left;font:13px/1.5 var(--body);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:200px;overflow:auto;width:100%}
+
+/* mobilni CTA */
+.mcta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:none}
+@media(max-width:600px){.vsl .cap #vsl-len{display:none}.center .eyebrow::before{display:none}}
+body.modal-open .mcta{display:none}
+@media(max-width:700px){.mcta{display:flex}.mcta .btn{flex:1}}
+.mcta.hide{transform:translateY(120%);transition:transform .35s}
+
+/* animacije */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js .rv{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:10px}
 </style>
 </head>
 <body>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;1,300&family=Manrope:wght@400;500;600;700;800&display=swap">
-<style>
-/* Layout: svetle sekcije presečene crnim trakama; malina za akciju, menta za napredak; sve reaguje na dodir i klik. */
-:root{
-  /* NA FITNESS: topla skoro crna podloga, roze zlato za akciju, sampanj za napredak. */
-  --bg:#0F0B0C; --surface:#18120F; --ink:#F4E9E1; --muted:#B3A196; --line:#2F2522; --tint:#221A18;
-  --rasp:#C9967E; --rasp-soft:#3A2822; --on-rasp:#120D0E;
-  --mint:#E9C9A8; --mint-ink:#F0D6BB; --mint-soft:#2E2520;
-  --band:#0A0708; --band-2:#15100F; --band-fg:#F6EBE3; --band-muted:#A89488; --band-line:#2C221F;
-  --gold:linear-gradient(120deg,#F6DCCB,#C9967E 45%,#E9C2AC 70%,#A8735E);
-  --display:"Jost",var(--body);
-  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --maxw:1120px; --ease:cubic-bezier(.2,.7,.2,1); color-scheme:dark;
-}
-
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:radial-gradient(1200px 700px at 25% -10%,#241A1A 0%,transparent 60%) fixed,var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-.wrap{max-width:var(--maxw);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--display);font-weight:300;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:.005em}
-h1{font-size:clamp(2.6rem,6.6vw,5.3rem)}
-h2{font-size:clamp(2.05rem,4.4vw,3.4rem)}
-h3{font-size:1.65rem}
-em{font-style:normal;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-p{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
-.eyebrow{font-family:var(--body);font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--muted)}
-.lead{font-size:1.12rem;color:var(--muted);max-width:58ch}
-section{padding-block:clamp(56px,9vw,120px)}
-section[id]:not(.hero){padding-top:clamp(24px,3.4vw,42px)}
-section:not(.hero){position:relative}
-section:not(.hero)::before{content:"";position:absolute;top:0;left:50%;width:min(1120px,calc(100% - 40px));height:2px;transform:translateX(-50%) scaleX(.2);transform-origin:center;background:linear-gradient(90deg,transparent,var(--rasp) 20%,var(--mint) 80%,transparent);background-size:200% 100%;opacity:0;transition:transform 1s var(--ease),opacity .7s ease;pointer-events:none}
-section:not(.hero).in-view::before{transform:translateX(-50%) scaleX(1);opacity:.72;animation:section-sweep 1.1s var(--ease) both}
-@keyframes section-sweep{from{background-position:100% 0}to{background-position:-100% 0}}
-.head{display:grid;gap:18px;margin-bottom:clamp(28px,5vw,56px);max-width:780px}
-#saradnja{padding-top:clamp(24px,2vw,28px)}
-#saradnja .head{margin-bottom:clamp(10px,1.5vw,18px)}
-.hint{font-size:.84rem;color:var(--muted)}
-.tap{font-family:var(--body);font-size:.8rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--rasp);display:inline-flex;align-items:center;gap:6px}
-.tap::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.8s ease-in-out infinite}
-@keyframes blink{50%{opacity:.25}}
-:focus-visible{outline:2px solid var(--rasp);outline-offset:3px;border-radius:8px}
-@media(max-width:600px){ body{font-size:16.5px} .lead{font-size:1.05rem} section{padding-block:56px} h3{font-size:1.5rem} }
-@media(hover:hover){
-  body :is(h2,h3,p,li,label,span,small,strong,b,em,a,button,.price,.per,.metric,.eyebrow,.tag,.mono-a,.chip,.step,.tap,.badge,.open-hint,.turn):hover{text-shadow:0 0 16px color-mix(in srgb,var(--rasp) 48%,transparent)}
-}
-
-/* traka napretka */
-.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:70;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#A8735E,#F6DCCB 50%,#C9967E)}
-
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.nav.scrolled{border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{font-family:var(--display);font-weight:300;font-size:1.05rem;letter-spacing:.24em;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
-.logo b{font-weight:300;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-.logo .mark{width:52px;height:24px;overflow:visible;transition:transform .6s var(--ease)}
-.logo:hover .mark{transform:translateY(-2px)}
-.logo .ring{width:22px;height:22px;border-radius:50%;border:2px solid var(--rasp);border-right-color:var(--mint);transition:transform .8s var(--ease)}
-.logo:hover .ring{transform:rotate(360deg)}
-.logo span{color:var(--rasp);font-style:normal}
-.links{display:flex;gap:26px;align-items:center}
-.links a{font-size:.88rem;text-decoration:none;color:var(--muted);position:relative;transition:color .2s}
-.links a.btn,.links a.btn:hover,.sheet a.btn{color:var(--on-rasp)!important;font-weight:700}
-.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--rasp);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
-.links a:not(.btn):hover,.links a.active{color:var(--ink)}
-.links a:not(.btn):hover::after,.links a.active::after{transform:scaleX(1)}
-.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);place-items:center;position:relative}
-.menu-btn i{position:absolute;left:13px;right:13px;height:2px;background:var(--ink);border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
-.menu-btn i:nth-child(1){top:16px}.menu-btn i:nth-child(2){top:21px}.menu-btn i:nth-child(3){top:26px}
-.menu-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(5px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] i:nth-child(2){opacity:0}
-.menu-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
-.sheet{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(90px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:grid;align-content:start;gap:4px;transform:translateY(-100%);transition:transform .55s var(--ease);visibility:hidden}
-.sheet.open{transform:none;visibility:visible}
-.sheet a{font-family:var(--display);font-size:2.2rem;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.sheet a span{font-family:var(--body);font-size:.8rem;color:var(--rasp)}
-.sheet .btn{margin-top:20px;justify-content:center;font-family:var(--body);font-size:1rem;border-bottom:0;padding:16px 24px}
-@media(max-width:860px){.links{display:none}.menu-btn{display:grid}}
-
-/* dugmad */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;font:700 .92rem var(--body);text-decoration:none;border:1.5px solid transparent;background:var(--gold);background-size:160% 100%;background-position:left;color:var(--on-rasp);padding:14px 24px;min-height:48px;border-radius:999px;cursor:pointer;transition:background .25s,background-position .5s,color .25s,border-color .25s,box-shadow .3s,transform .2s;will-change:transform}
-.btn:active{transform:scale(.97)}
-.btn .arr{display:inline-block;transition:transform .25s}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong,#4A3A34)}
-.btn.mint{background:var(--mint);border-color:var(--mint);color:#0E0C10}
-.btn.sm{padding:9px 17px;font-size:.84rem;min-height:40px}
-@media(hover:hover){
-  .btn:hover{background:var(--gold);background-size:160% 100%;background-position:right;border-color:transparent;color:var(--on-rasp);box-shadow:0 14px 30px -12px rgba(201,150,126,.7)}
-  .btn:hover .arr{transform:translateX(5px)}
-  .btn.ghost:hover{background:transparent;color:var(--rasp);border-color:var(--rasp);box-shadow:none}
-  .btn.mint:hover{background:var(--band-fg);border-color:var(--band-fg);color:#0E0C10;box-shadow:0 14px 30px -14px var(--mint)}
-}
-.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:rip .7s ease-out forwards}
-@keyframes rip{to{transform:scale(1);opacity:0}}
-
-/* ulazne animacije */
-.up{animation:up .9s var(--ease) both;animation-delay:calc(var(--i,0)*110ms)}
-@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.js .reveal{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:calc(var(--d,0)*100ms)}
-.js .reveal.in{opacity:1;transform:none}
-@keyframes copy-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.js .head.in>h1,.js .head.in>h2,.js .head.in>h3{animation:copy-enter .65s var(--ease) .08s both}
-.js .head.in>p{animation:copy-enter .65s var(--ease) .18s both}
-.js .head.in>.tap{animation:copy-enter .65s var(--ease) .28s both}
-
-.head>.eyebrow:first-child{display:inline-flex;align-items:center;gap:10px}
-.head>.eyebrow:first-child::before{content:"";height:2px;width:0;border-radius:2px;background:var(--rasp);transition:width .9s var(--ease) .15s}
-.head.in>.eyebrow:first-child::before,html:not(.js) .head>.eyebrow:first-child::before{width:30px}
-.head:hover>.eyebrow:first-child::before{width:54px}
-.dark .head>.eyebrow:first-child::before,.contact-band .head>.eyebrow:first-child::before{background:var(--mint)}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding-block:clamp(28px,6vw,90px) clamp(48px,7vw,100px)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(32px,5vw,72px);align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero-copy{display:grid;gap:22px;min-width:0}
-.hero h1{font-size:clamp(2.4rem,5.2vw,4.3rem);font-weight:200;line-height:1.08}
-.hero h1 em{display:block;text-decoration:none}
-.hero-title .hw{display:inline-block;position:relative;animation:hw-in .9s var(--ease) both;animation-delay:calc(var(--k)*90ms + 120ms);transition:transform .45s var(--ease),filter .45s;background:linear-gradient(110deg,var(--ink) 0 34%,#F6DCCB 46%,#C9967E 62%,#E9C2AC 80%,#A8735E 100%);background-size:300% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-title em .hw{background:linear-gradient(120deg,#F6DCCB,#C9967E 45%,#E9C2AC 70%,#A8735E);background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
-.hero-title .hw::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:1px;background:linear-gradient(90deg,transparent,#C9967E,transparent);transform:scaleX(0);transition:transform .5s var(--ease)}
-@keyframes hw-in{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@media(hover:hover){
-  .hero-title .hw:hover{transform:translateY(-6px);background-position:100% 0;filter:drop-shadow(0 10px 22px rgba(201,150,126,.45))}
-  .hero-title em .hw{background-size:200% 100%;background-position:0 0}
-  .hero-title em .hw:hover{background-position:100% 0}
-  .hero-title .hw:hover::after{transform:scaleX(1)}
-  .hero-title:hover .hw:not(:hover){opacity:.55;transition:opacity .4s,transform .45s var(--ease)}
-}
-.hero-title .hw{transition:transform .45s var(--ease),filter .45s,background-position .8s var(--ease),opacity .4s}
-
-.hero .lead{max-width:40ch}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
-@media(max-width:600px){.cta-row .btn{flex:1 1 100%;justify-content:center}}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-family:var(--body);font-size:.74rem;letter-spacing:.04em;padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;transition:all .25s var(--ease)}
-@media(hover:hover){.chip:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-3px)}}
-.chip:active{background:var(--ink);color:var(--bg)}
-
-/* primer napretka */
-.board{background:var(--band);color:var(--band-fg);border-radius:24px;padding:22px;display:grid;gap:16px;min-width:0;box-shadow:0 40px 80px -46px var(--rasp);animation:up 1s var(--ease) .35s both;transition:transform .5s var(--ease),box-shadow .4s}
-@media(hover:hover){.board:hover{box-shadow:0 50px 90px -40px var(--rasp)}}
-@media(max-width:600px){.board{padding:18px;animation:up 1s var(--ease) .35s both}}
-.board-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.board-top b{font-family:var(--display);font-weight:700;font-size:1.2rem}
-.tag{font-family:var(--body);font-size:.74rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--mint);border:1px solid var(--band-line);padding:4px 9px;border-radius:999px;white-space:nowrap}
-.tabs{display:flex;gap:6px;background:var(--band-2);padding:4px;border-radius:999px;position:relative}
-.tabs button{flex:1;text-align:center;font-size:.84rem;font-weight:700;padding:10px 8px;min-height:42px;border-radius:999px;color:var(--band-muted);position:relative;z-index:1;transition:color .3s,transform .35s var(--ease)}
-@media(hover:hover){.tabs button:hover{color:var(--band-fg)}}
-.tabs button[aria-selected="true"]{color:#0E0C10}
-.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - 12px)/3);border-radius:999px;background:var(--mint);transition:transform .5s var(--ease)}
-.chart{width:100%;height:auto;display:block;cursor:crosshair;touch-action:pan-y}
-.chart .grid{stroke:var(--band-line);stroke-width:1}
-.chart .ln{fill:none;stroke:var(--rasp);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.chart .area{fill:url(#ga)}
-.chart .dot{fill:var(--mint);stroke:var(--band);stroke-width:3}
-.chart .hov{fill:var(--band-fg);opacity:0;transition:opacity .2s}
-.chart .vline{stroke:var(--band-muted);stroke-dasharray:3 4;opacity:0;transition:opacity .2s}
-.chart text{font-family:var(--body);font-size:9px;fill:var(--band-muted)}
-.chart .tip{fill:var(--band-fg);font-size:10px;opacity:0;transition:opacity .2s}
-.metrics{display:grid}
-.metric{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 8px;margin-inline:-8px;border-top:1px solid var(--band-line);border-radius:8px;transition:opacity .35s,transform .35s var(--ease),background .25s}
-@media(hover:hover){.metric:hover{background:var(--band-2)}.metric:hover i{color:var(--band-fg)}}
-.metrics.swap .metric{opacity:0;transform:translateX(12px)}
-.metric span{font-size:.86rem;color:var(--band-muted)}
-.metric b{font-family:var(--body);font-weight:500;font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-.metric b i{font-style:normal;color:var(--mint);transition:color .25s}
-
-/* marquee */
-.marquee{background:var(--band);color:var(--band-fg);overflow:hidden;padding-block:20px}
-.track{display:flex;width:max-content;animation:scroll 38s linear infinite;will-change:transform}
-.track-set{display:flex;align-items:center}
-.track-set>*{font-family:var(--display);font-size:1.65rem;white-space:nowrap}
-.track a{text-decoration:none;transition:color .25s}
-.track a:hover{color:var(--mint)}
-.track-set>*::after{content:"✦";margin:0 56px;color:var(--rasp);font-size:.9rem;vertical-align:middle}
-.marquee:hover .track{animation-play-state:paused}
-@keyframes scroll{to{transform:translateX(-50%)}}
-@media(max-width:600px){.track-set>*{font-size:1.35rem}.track{animation-duration:30s}.track-set>*::after{margin-inline:34px}}
-
-/* crne sekcije */
-.dark{background:var(--band);color:var(--band-fg)}
-.dark .eyebrow,.dark .lead{color:var(--band-muted)}
-.dark em{color:var(--mint)}
-.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:720px){.versus{grid-template-columns:minmax(0,1fr)}}
-
-/* flip */
-.flip{perspective:1400px;width:100%;display:block;transition:transform .45s var(--ease)}
-.flip-in{display:grid;transition:transform .9s var(--ease);transform-style:preserve-3d}
-.flip.on .flip-in{transform:rotateY(180deg)}
-@media(hover:hover){.flip:hover{transform:translateY(-6px)}}
-.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:clamp(22px,3.6vw,40px);display:grid;gap:14px;align-content:start;transition:border-color .3s,box-shadow .4s}
-.face.back{transform:rotateY(180deg)}
-.versus .face.front{background:var(--band-2);border:1px solid var(--band-line)}
-@media(hover:hover){.versus .flip:hover .face.front{border-color:var(--rasp);box-shadow:0 30px 60px -40px var(--rasp)}}
-.versus .face.back{background:var(--mint);color:#0E0C10}
-.versus .face.back .eyebrow{color:#1D4D3B}
-.versus h3 s{text-decoration-color:var(--rasp);text-decoration-thickness:3px}
-.versus p{color:var(--band-muted)}
-.versus .back p{color:#1C2E27}
-.turn{margin-top:auto;font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:0;text-transform:none;display:inline-flex;gap:8px;align-items:center;color:var(--mint)}
-.back .turn{color:#0E0C10}
-.turn svg{width:16px;height:16px;transition:transform .5s var(--ease)}
-.flip:hover .turn svg{transform:rotate(180deg)}
-
-/* harmonike */
-.results{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-@media(max-width:860px){.results{grid-template-columns:minmax(0,1fr)}}
-.acc{list-style:none;margin:0;padding:0}
-.acc>li{border-top:1px solid var(--line);border-radius:14px;transition:background .3s,transform .4s var(--ease)}
-.acc>li:last-child{border-bottom:1px solid var(--line)}
-@media(hover:hover){.acc>li:hover{background:var(--tint)}}
-.acc>li.open{background:var(--tint)}
-.acc button.row-b{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start;padding:18px 10px;min-height:56px}
-.check{width:28px;height:28px;border-radius:50%;background:var(--mint-soft);display:grid;place-items:center;margin-top:2px;transition:background .3s,transform .4s var(--ease)}
-.check svg{width:14px;height:14px}
-.check path{fill:none;stroke:var(--mint-ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .7s ease .2s}
-.in .check path,html:not(.js) .check path{stroke-dashoffset:0}
-@media(hover:hover){.acc>li:hover .check{transform:scale(1.12) rotate(-8deg)}}
-.acc li.open .check{background:var(--mint);transform:scale(1.1)}
-.acc li.open .check path{stroke:#0E0C10}
-.acc b{font-family:var(--display);font-weight:400;font-size:1.4rem;line-height:1.2;display:block}
-.acc small{color:var(--muted);font-size:.94rem;display:block;margin-top:2px}
-.plus{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--body);color:var(--rasp);transition:transform .4s var(--ease),background .3s,border-color .3s;flex:none}
-.open .plus{transform:rotate(45deg);background:var(--rasp);color:var(--on-rasp);border-color:var(--rasp)}
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
-.more>div,.more>span{overflow:hidden;min-height:0}
-.open>.more,.open .more{grid-template-rows:1fr}
-.acc .more p{padding:0 10px 20px 54px;font-size:.95rem}
-@media(max-width:600px){.acc .more p{padding-left:10px}}
-.more .eyebrow{display:block;color:var(--rasp);margin-bottom:4px}
-.note{font-size:.84rem;color:var(--muted);margin-top:18px}
-
-/* kvadrati */
-.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(320px,1fr));gap:18px;align-items:stretch}
-.q{width:100%;height:100%;min-height:320px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:grid;gap:14px;align-content:start;position:relative;overflow:hidden;transition:transform .55s var(--ease),border-color .3s,box-shadow .4s}
-@media(hover:hover){.q:hover{border-color:var(--ink);box-shadow:0 30px 60px -40px color-mix(in srgb,var(--ink) 50%,transparent)}}
-.q::before{content:"";position:absolute;inset:auto -40px -40px auto;width:200px;height:200px;border-radius:50%;background:var(--c-soft,var(--rasp-soft));transform:scale(.3);opacity:0;transition:transform .7s var(--ease),opacity .4s}
-.q:hover::before,.q.open::before{transform:scale(1.2);opacity:1}
-.q>*{position:relative;z-index:1}
-.q[aria-expanded="true"]{border-color:var(--c,var(--rasp))}
-.q .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c,var(--rasp));transition:transform .5s var(--ease)}
-.q:hover .ico{transform:rotate(-6deg) scale(1.06)}
-.q .ico svg{width:30px;height:30px}
-.q .ico svg *{fill:none;stroke:var(--c-on,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.q.m{--c:var(--mint);--c-soft:var(--mint-soft);--c-on:#0E0C10}
-.q p{color:var(--muted)}
-.q ul.tags{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.q ul.tags li{font-family:var(--body);font-size:.7rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg);transition:border-color .3s,color .3s}
-.q:hover ul.tags li{border-color:var(--c,var(--rasp));color:var(--ink)}
-.q .open-hint{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--rasp)}
-.q.m .open-hint{color:var(--mint-ink)}
-.q .detail{display:grid;gap:10px;padding-top:12px;border-top:1px dashed var(--line);margin-top:4px}
-.q .detail>span{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:.93rem}
-.q .detail>span>span{font-family:var(--body);font-size:.76rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);padding-top:3px}
-.q:hover .bar{animation:grow 1s ease both}
-@keyframes grow{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-.bar{transform-origin:bottom;transform-box:fill-box}
-.q:hover .pulse{stroke-dasharray:90;animation:draw2 1.2s ease both}
-@keyframes draw2{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
-.q:hover .spin{animation:spin 1.6s var(--ease) both;transform-origin:center;transform-box:fill-box}
-@keyframes spin{to{transform:rotate(360deg)}}
-.dots{display:none;justify-content:center;gap:8px;margin-top:16px}
-.dots button{width:8px;height:8px;border-radius:999px;background:var(--line);transition:all .35s var(--ease)}
-.dots button[aria-current="true"]{width:26px;background:var(--rasp)}
-@media(max-width:720px){
-  .quad{display:flex;align-items:stretch;grid-template-rows:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:6px;margin-inline:calc(-1*max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));scrollbar-width:none}
-  .quad::-webkit-scrollbar{display:none}
-  .quad .q{flex:0 0 86%;height:auto;scroll-snap-align:center}
-  .dots{display:flex}
-}
-
-/* kako */
-.how{display:block;max-width:760px}
-.steps{position:relative;display:grid;padding-left:38px}
-.steps::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:2px;background:var(--line);border-radius:2px}
-.steps .fill{position:absolute;left:9px;top:12px;width:2px;height:calc((100% - 24px)*var(--p,0));background:linear-gradient(var(--rasp),var(--mint));border-radius:2px;transition:height .7s var(--ease)}
-.step{width:100%;position:relative;display:block;padding:6px 0 22px;min-height:48px;transition:transform .4s var(--ease)}
-.step::before{content:"";position:absolute;left:-36px;top:12px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .4s var(--ease);z-index:1}
-@media(hover:hover){.step:hover::before{border-color:var(--rasp);transform:scale(1.2)}.step:hover b{color:var(--rasp)}}
-.step.done::before{background:var(--mint);border-color:var(--mint)}
-.step.cur::before{background:var(--rasp);border-color:var(--rasp);box-shadow:0 0 0 6px var(--rasp-soft);transform:scale(1.1)}
-.step .eyebrow{display:block;color:var(--rasp)}
-.step b{font-family:var(--display);font-weight:700;font-size:1.35rem;display:block;line-height:1.2;transition:color .3s}
-.step .more p{padding:6px 0 0;color:var(--muted);font-size:.96rem}
-.step.cur .more{grid-template-rows:1fr}
-.step-nav{display:flex;gap:10px;margin-top:6px}
-/* tim */
-.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:720px){.team{grid-template-columns:minmax(0,1fr)}}
-.team .face{border:1px solid var(--line);background:var(--surface)}
-@media(hover:hover){.team .flip:hover .face.front{border-color:var(--rasp);box-shadow:0 30px 60px -40px var(--rasp)}}
-.team .face.back{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.team .face.back ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.team .face.back li{padding-left:22px;position:relative;opacity:.88}
-.team .face.back li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--mint)}
-.team .face.back .turn{color:var(--mint)}
-.team .face.front p{color:var(--muted)}
-.mono-a{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-style:normal;font-size:2.8rem;transition:transform .6s var(--ease)}
-.mono-a.r{background:var(--rasp);color:var(--on-rasp)}
-.mono-a.m{background:var(--mint);color:#0E0C10}
-.flip:hover .mono-a{transform:rotate(-10deg) scale(1.06)}
-.team .turn{color:var(--rasp)}
-.together{margin-top:18px;border-radius:24px;background:var(--band);color:var(--band-fg);padding:clamp(24px,4vw,48px);display:grid;gap:24px;transition:transform .45s var(--ease),box-shadow .4s}
-@media(hover:hover){.together:hover{transform:translateY(-4px);box-shadow:0 30px 60px -40px var(--mint)}}
-@media(max-width:760px){.together{grid-template-columns:minmax(0,1fr)}}
-.together h3{font-size:clamp(1.7rem,3.2vw,2.5rem)}
-.together em{color:var(--mint)}
-.together p{color:var(--band-muted);max-width:56ch;margin-top:12px}
-/* cene */
-.bill-row{display:flex;justify-content:center;width:100vw;margin:0 0 clamp(14px,2vw,20px)}
-.bill{display:flex;align-items:center;justify-content:center;gap:clamp(20px,3vw,32px);width:max-content;margin:0 auto;padding:0;background:transparent;border:0}
-.bill button{position:relative;padding:8px 0;min-height:42px;font-weight:700;font-size:.9rem;color:var(--muted);white-space:nowrap;transition:color .3s}
-.bill button[aria-pressed="true"]{color:var(--rasp)}
-.bill button:hover{text-shadow:none}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:820px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3.4vw,40px);display:grid;gap:18px;align-content:start;background:var(--surface);transition:transform .45s var(--ease),border-color .3s,box-shadow .4s;position:relative;overflow:hidden}
-@media(hover:hover){.plan:hover{border-color:var(--rasp);box-shadow:0 30px 60px -40px var(--rasp)}.plan.feat:hover{border-color:var(--mint);box-shadow:0 30px 60px -40px var(--mint)}.plan:hover .badge{animation:wig .6s ease}}
-@keyframes wig{30%{transform:rotate(-6deg)}60%{transform:rotate(4deg)}}
-.plan.feat{background:var(--band);color:var(--band-fg);border-color:var(--band)}
-.plan.feat .eyebrow,.plan.feat .per,.plan.feat li{color:var(--band-muted)}
-.badge{position:absolute;top:22px;right:22px;font-family:var(--body);font-size:.76rem;font-weight:700;letter-spacing:0;text-transform:none;background:var(--mint);color:#0E0C10;padding:5px 10px;border-radius:999px}
-@media(max-width:420px){.badge{position:static;justify-self:start}}
-.plan>div{text-align:center;min-width:0}
-.price{font-family:var(--display);font-size:clamp(3rem,6vw,4.4rem);line-height:1;font-variant-numeric:tabular-nums;text-align:center}
-.price small{font-size:.4em;color:var(--muted);font-family:var(--body)}
-.plan.feat .price small{color:var(--band-muted)}
-.per{font-size:.9rem;line-height:1.35;color:var(--muted);text-align:center;max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:.95rem;color:var(--muted)}
-.plan li{padding-left:22px;position:relative;transition:transform .3s var(--ease),color .3s}
-@media(hover:hover){.plan li:hover{transform:translateX(6px);color:var(--ink)}.plan.feat li:hover{color:var(--band-fg)}}
-.plan li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--rasp)}
-.plan.feat li::before{background:var(--mint)}
-.plan .btn{justify-content:center}
-
-/* faq */
-.faq{max-width:860px;padding:0;margin:0}
-.faq>li{list-style:none;border-top:1px solid var(--line);border-radius:12px;transition:background .3s,transform .45s var(--ease)}
-.faq>li:last-child{border-bottom:1px solid var(--line)}
-@media(hover:hover){.faq>li:hover{background:var(--tint);transform:translateX(6px)}.faq>li:hover .row-b{color:var(--rasp)}}
-.faq>li.open{background:var(--tint)}
-.faq button.row-b{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 10px;min-height:60px;font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.4rem);line-height:1.25;transition:color .25s}
-.faq .more p{color:var(--muted);padding:0 10px 22px;max-width:66ch;font-size:1rem}
-
-/* forma */
-.contact-band{background:var(--band);color:var(--band-fg)}
-.contact-band .eyebrow,.contact-band .lead{color:var(--band-muted)}
-.contact-band em{color:var(--mint)}
-.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
-@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
-.contact-points{display:grid;gap:8px;margin-top:22px}
-.contact-points button{display:flex;gap:12px;align-items:center;color:var(--band-muted);font-size:.96rem;min-height:44px;padding:4px 8px;margin-left:-8px;border-radius:12px;transition:color .25s,background .25s,transform .35s var(--ease)}
-@media(hover:hover){.contact-points button:hover{color:var(--band-fg);background:var(--band-2);transform:translateX(6px)}.contact-points button:hover i{background:var(--mint);color:#0E0C10}}
-.contact-points i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--body);font-size:.75rem;background:var(--band-2);color:var(--mint);border:1px solid var(--band-line);flex:none;transition:background .25s,background-position .5s,color .25s}
-form,.done{display:grid;gap:16px;background:var(--surface);color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,34px)}
-.form-card{border:1px solid color-mix(in srgb,var(--band-fg) 8%,transparent);box-shadow:0 28px 70px -42px rgba(0,0,0,.72)}
-.form-head{display:grid;gap:9px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.form-kicker{display:flex;align-items:center;gap:8px;color:var(--rasp);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.form-kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
-.form-head h3{font-size:clamp(1.35rem,2vw,1.8rem)}
-.form-head p{color:var(--muted);font-size:.9rem}
-.required-note{font-size:.76rem;color:var(--muted)}
-.required-mark{font-style:normal;color:var(--rasp)}
-.goal-field{display:grid;gap:8px}
-.goal-label{font-size:.85rem;font-weight:800}
-.goal-hint{font-size:.8rem;color:var(--muted);margin-top:-6px}
-.form-privacy{border-top:1px solid var(--line);padding-top:12px;line-height:1.5}
-.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:560px){.frow{grid-template-columns:minmax(0,1fr)}}
-label{display:grid;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.01em}
-input,select,textarea{font:400 16px var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;min-height:52px;width:100%;transition:border-color .25s,box-shadow .25s,background .25s}
-@media(hover:hover){input:not([type=range]):hover,select:hover,textarea:hover,.select-trigger:hover{border-color:var(--rasp)}}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus,.select-trigger:focus-visible{outline:none;border-color:var(--rasp);box-shadow:0 0 0 4px var(--rasp-soft)}
-.select-control{position:relative;width:100%}
-.select-control>.native-select{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;padding:0!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
-.select-trigger{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:52px;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:500 16px var(--body);text-align:left;cursor:pointer;transition:border-color .25s,box-shadow .25s,background .25s}
-.select-trigger[aria-expanded="true"]{border-color:var(--rasp);box-shadow:0 0 0 4px var(--rasp-soft)}
-.select-chevron{width:9px;height:9px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s var(--ease);flex:none}
-.select-control.open .select-chevron{transform:rotate(225deg) translate(-2px,-1px)}
-.select-menu{position:absolute;z-index:35;top:calc(100% + 8px);left:0;right:0;display:grid;gap:4px;padding:6px;max-height:min(260px,42vh);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 48px -22px rgba(0,0,0,.55);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-9px) scale(.985);transform-origin:top center;transition:opacity .2s ease,transform .28s var(--ease),visibility .2s}
-.select-control.open .select-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
-.select-option{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;color:var(--muted);font:500 .92rem var(--body);text-align:left;transition:background .2s,color .2s,transform .2s}
-.select-option[aria-selected="true"]{background:var(--mint-soft);color:var(--mint-ink);font-weight:700}
-.select-option[aria-selected="true"]::after{content:"✓";font-weight:800;color:var(--rasp)}
-@media(hover:hover){.select-option:hover{background:var(--tint);color:var(--ink);transform:translateX(3px)}}
-.goal{display:flex;flex-wrap:wrap;gap:9px}
-.goal button{font-size:.84rem;font-weight:700;padding:10px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);transition:all .3s var(--ease)}
-@media(hover:hover){.goal button:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-2px)}}
-.goal button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.err{color:var(--rasp);font-size:.88rem;font-weight:700}
-form .btn{justify-content:center}
-@media(max-width:600px){form .btn{width:100%}}
-.done{border:2px solid var(--mint);animation:up .6s ease both}
-.done pre{font-family:var(--body);font-size:.84rem;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;max-height:260px;overflow:auto}
-.done .cta-row{margin:0}
-.done em{color:var(--rasp)}
-@media(max-width:600px){form,.done{padding:18px;border-radius:20px;gap:14px}.form-head{padding-bottom:14px}.goal button{flex:1 1 calc(50% - 9px);text-align:center}.bill button{padding-inline:14px;font-size:.82rem}}
-
-footer{background:var(--band);color:var(--band-muted);padding-block:36px calc(52px + env(safe-area-inset-bottom,0px));font-size:.86rem;border-top:1px solid var(--band-line)}
-footer .wrap{display:grid;gap:10px}
-footer .logo{color:var(--band-fg)}
-footer .logo span{color:var(--mint)}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
-footer nav a{text-decoration:none;color:var(--band-muted);transition:color .2s}
-footer nav a:hover{color:var(--mint)}
-
-.totop{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .45s var(--ease),bottom .4s var(--ease);text-decoration:none}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
-@media(hover:hover){.totop:hover{background:var(--rasp)}}
-.totop svg{position:absolute;inset:0;width:52px;height:52px;transform:rotate(-90deg)}
-.totop circle{fill:none;stroke:var(--mint);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:calc(151 - 151*var(--sp,0))}
-.totop span{font-size:1.1rem;font-weight:800}
-
-@media(hover:hover){
-  .board:hover,.q:hover,.plan:hover{transform:translateY(-5px) scale(1.01)}
-  .step:hover,.acc>li:hover{transform:translateX(5px)}
-  .tabs button:hover{transform:translateY(-2px) scale(1.03)}
-}
-
-/* donja traka na telefonu */
-.mcta{display:none}
-@media(max-width:720px){
-  .mcta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:56;gap:10px;align-items:center;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
-  .mcta.show{transform:none}
-  .mcta .btn{flex:1;justify-content:center;min-height:50px}
-  .mcta .btn.ghost{flex:0 0 auto}
-  .totop.lift{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-}
-
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .js .reveal{opacity:1;transform:none}
-  section:not(.hero)::before{display:none}
-  .marquee{overflow-x:auto}
-  .marquee .track{width:100%;animation:none;will-change:auto}
-  .marquee .track-set:first-child{flex-wrap:wrap;gap:0 10px}
-  .marquee .track-set[aria-hidden="true"]{display:none}
-  .marquee .track-set>*::after{margin-inline:10px}
-  .check path{stroke-dashoffset:0}
-  .hl{background-size:100% 100%}
-  .head>.eyebrow:first-child::before{width:30px}
-}
-</style>
-
-<div class="progress" id="prog" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A98F"/><stop offset=".5" stop-color="#A8735E"/><stop offset="1" stop-color="#C9967E"/></linearGradient>
+    <symbol id="mark" viewBox="20 30 650 290"><g fill="url(#gd)"><path d="M40 300 C120 255 175 150 250 142 C310 136 345 215 378 270 C390 288 400 296 412 300 C394 298 380 290 366 272 C334 228 306 162 252 160 C186 158 130 252 40 300Z"/><path d="M318 300 C392 262 425 160 488 146 C540 136 574 210 600 262 C608 278 616 290 626 298 C610 294 598 282 588 266 C560 222 536 164 490 164 C436 166 404 262 318 300Z"/><path d="M612 296 C660 260 676 170 640 96 C622 62 596 48 572 44 C602 52 624 72 636 104 C662 170 650 248 612 296Z"/></g></symbol>
+  </defs>
+</svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#vrh"><svg class="mark" viewBox="20 30 650 290" aria-hidden="true"><defs><linearGradient id="nag" gradientUnits="userSpaceOnUse" x1="40" y1="80" x2="640" y2="320"><stop offset="0" stop-color="#F6DCCB"/><stop offset=".45" stop-color="#C9967E"/><stop offset=".7" stop-color="#E9C2AC"/><stop offset="1" stop-color="#A8735E"/></linearGradient></defs><g fill="url(#nag)"><path d="M40 300 C120 255 175 150 250 142 C310 136 345 215 378 270 C390 288 400 296 412 300 C394 298 380 290 366 272 C334 228 306 162 252 160 C186 158 130 252 40 300Z"/><path d="M318 300 C392 262 425 160 488 146 C540 136 574 210 600 262 C608 278 616 290 626 298 C610 294 598 282 588 266 C560 222 536 164 490 164 C436 166 404 262 318 300Z"/><path d="M612 296 C660 260 676 170 640 96 C622 62 596 48 572 44 C602 52 624 72 636 104 C662 170 650 248 612 296Z" opacity=".9"/></g></svg><b>NA FITNESS</b></a>
-    <nav class="links" aria-label="Glavna navigacija">
+    <a class="logo" href="#vrh" aria-label="NA FITNESS, na vrh"><svg><use href="#mark"/></svg>NA FITNESS</a>
+    <nav class="links">
       <a href="#program">Program</a>
-      <a href="#kako">Kako radimo</a>
-      <a href="#tim">Ko te vodi</a>
-      <a href="#saradnja">Saradnja</a>
-      <a class="btn sm" href="#prijava">Zakaži razgovor</a>
+      <a href="#o-nama">O nama</a>
+      <a href="#pitanja">Pitanja</a>
+      <a class="btn sm" href="#prijava" data-apply>Zakaži poziv</a>
     </nav>
-    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="sheet" aria-label="Meni"><i></i><i></i><i></i></button>
   </div>
 </header>
-<nav class="sheet" id="sheet" aria-label="Meni za telefon">
-  <a href="#program">Program <span>01</span></a>
-  <a href="#kako">Kako radimo <span>02</span></a>
-  <a href="#tim">Ko te vodi <span>03</span></a>
-  <a href="#saradnja">Saradnja <span>04</span></a>
-  <a href="#pitanja">Pitanja <span>05</span></a>
-  <a class="btn" href="#prijava">Zakaži razgovor <span class="arr">→</span></a>
-</nav>
 
 <main id="vrh">
-<section class="hero" id="hero">
+<!-- 1. VSL -->
+<section class="hero">
   <div class="wrap">
-    <div class="hero-copy">
-      <span class="eyebrow up" style="--i:0">Natalija i Anđela</span>
-      <h1 id="h1" class="hero-title"><span class="hw" style="--k:0">Snaga,</span> <span class="hw" style="--k:1">kondicija,</span> <span class="hw" style="--k:2">ishrana.</span> <em><span class="hw" style="--k:3">Jedan</span> <span class="hw" style="--k:4">plan.</span></em></h1>
-      <p class="lead up" style="--i:3">Napravljen po tvom ritmu, sa merljivim napretkom svake nedelje.</p>
-      <div class="cta-row up" style="--i:4">
-        <a class="btn" href="#prijava">Zakaži razgovor <span class="arr">→</span></a>
-        <a class="btn ghost" href="#kako">Kako radimo</a>
-      </div>
-
+    <div class="head center">
+      <span class="eyebrow">Za uspešne žene koje već treniraju</span>
+      <h1><span class="w">U</span> <span class="w">biznisu</span> <span class="w">imaš</span> <span class="w">sistem.</span><br><em><span class="w">Vreme</span> <span class="w">je</span> <span class="w">da</span> <span class="w">ga</span> <span class="w">imaš</span> <span class="w">i</span> <span class="w">u</span> <span class="w">treningu.</span></em></h1>
+      <p class="lead">Snaga, kondicija i ishrana u jednom planu. Da budeš snažnija, pokretljivija, ustaješ odmorna i radiš bistrog uma. Pogledaj video i vidi da li je ovo za tebe.</p>
     </div>
-
-    <aside class="board" aria-label="Primer praćenja napretka">
-      <div class="board-top"><b>Primer praćenja napretka</b><span class="tag">Primer</span></div>
-      <div class="tabs" role="tablist" aria-label="Oblast napretka">
-        <i class="pill" aria-hidden="true"></i>
-        <button role="tab" aria-selected="true" data-tab="0" id="t0">Snaga</button>
-        <button role="tab" aria-selected="false" data-tab="1" id="t1">Kondicija</button>
-        <button role="tab" aria-selected="false" data-tab="2" id="t2">Energija</button>
-      </div>
-      <svg class="chart" id="chart" viewBox="0 0 340 170" role="img" aria-label="Primer grafika napretka kroz 12 nedelja">
-        <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--rasp)" stop-opacity=".35"/><stop offset="1" stop-color="var(--rasp)" stop-opacity="0"/></linearGradient></defs>
-        <line class="grid" x1="20" y1="30" x2="330" y2="30"/><line class="grid" x1="20" y1="80" x2="330" y2="80"/><line class="grid" x1="20" y1="130" x2="330" y2="130"/>
-        <path class="area" id="area" d=""/>
-        <path class="ln" id="line" d=""/>
-        <line class="vline" id="vl" x1="0" y1="20" x2="0" y2="145"/>
-        <circle class="hov" id="hv" r="4" cx="0" cy="0"/>
-        <circle class="dot" id="dot" r="6" cx="320" cy="40"/>
-        <text class="tip" id="tip" x="0" y="14">Nedelja 1</text>
-        <text x="20" y="162">Nedelja 1</text><text x="150" y="162">Nedelja 6</text><text x="276" y="162">Nedelja 12</text>
-      </svg>
-      <div class="metrics" id="metrics"></div>
-    </aside>
+    <div class="vsl" id="vsl">
+      <img src="img/zajedno-pas.jpg" alt="Natalija i Anđela sa psom na stazi" fetchpriority="high">
+      <div class="shade"></div>
+      <button class="play" type="button" aria-label="Pusti video"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+      <div class="cap"><span><b>Sistem 180</b> - kako dolazimo do forme koja traje</span><span id="vsl-len">8 min</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#prijava" data-apply>Zakaži besplatan poziv <span class="arr">→</span></a>
+      <span class="micro">Kratka prijava od 2 minuta. Posle biraš termin koji ti odgovara.</span>
+    </div>
+    <div class="proof">
+      <span>Snaga + kondicija + ishrana</span>
+      <span>Plan po tvom rasporedu</span>
+      <span>Nedeljni pregled i podrška</span>
+    </div>
   </div>
 </section>
 
-
-
-
-
-
-
-<div class="marquee" role="region" aria-label="Oblasti u kojima ti pomažemo">
-  <div class="track">
-    <div class="track-set">
-      <a href="#program">Plan snage</a><a href="#program">Kondicija i trčanje</a><a href="#program">Priprema za trku</a><a href="#program">Ishrana i obroci</a><a href="#program">Hormonsko zdravlje</a><a href="#program">Oporavak i san</a><a href="#program">Mobilnost</a><a href="#kako">Praćenje napretka</a><a href="#kako">Plan za gust raspored</a><a href="#tim">Podrška stručnjaka</a>
-    </div>
-    <div class="track-set" aria-hidden="true">
-      <span>Plan snage</span><span>Kondicija i trčanje</span><span>Priprema za trku</span><span>Ishrana i obroci</span><span>Hormonsko zdravlje</span><span>Oporavak i san</span><span>Mobilnost</span><span>Praćenje napretka</span><span>Plan za gust raspored</span><span>Podrška stručnjaka</span>
+<!-- forma 1 -->
+<section class="apply" aria-label="Prijava">
+  <div class="wrap">
+    <div class="apply-card rv">
+      <div><h3>Ne fali ti disciplina. Fali ti plan.</h3><p>Ostavi ime i email, odgovori na par pitanja i izaberi termin za razgovor.</p></div>
+      <form class="mini" novalidate><input name="ime" placeholder="Ime" autocomplete="given-name" aria-label="Ime"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Nastavi <span class="arr">→</span></button></form>
     </div>
   </div>
-</div>
+</section>
 
+<!-- 2. Program -->
 <section id="program">
   <div class="wrap">
-    <div class="head reveal">
+    <div class="head rv">
       <span class="eyebrow">Program</span>
       <h2>Plan koji povezuje <em>snagu, kondiciju i ishranu.</em></h2>
-      <p class="lead">Snaga, kondicija i ishrana nisu tri odvojena projekta. Kod nas su <mark class="hl">jedan plan</mark>, usklađen sa tvojim telom, kalendarom i ciljem.</p>
-      <span class="tap">Pogledaj primere ciljeva</span>
+      <p class="lead">Samo trčanje je loše za kosti. Samo tegovi su loši za srce. A hrana koja ne prati trening koči oba. Zato ih ne radimo odvojeno: jedan plan, jedan cilj i dve osobe koje svake nedelje gledaju kako napreduješ.</p>
     </div>
-    <div class="quad" id="quad">
-      <button class="q reveal" aria-expanded="false" style="--d:0">
-        <span class="ico"><svg viewBox="0 0 44 44"><rect class="bar" x="7" y="25" width="7" height="12" rx="1.5"/><rect class="bar" x="18.5" y="17" width="7" height="20" rx="1.5"/><rect class="bar" x="30" y="8" width="7" height="29" rx="1.5"/></svg></span>
-        <h3>Snaga</h3>
-        <p>Postepeno gradiš snagu i mišiće, uz plan koji čuva i tvoje kosti.</p>
-        <ul class="tags"><li>Prvi zgib</li><li>Prvi sklek</li><li>Jače kosti</li><li>Postepeno jačanje</li></ul>
-        <span class="open-hint">Primer +</span>
-        <span class="more"><span><span class="detail"><span><span>Primer cilja</span>Prvi zgib za 12 nedelja</span><span><span>Šta merimo</span>Kilaže, ponavljanja i procenjeni maksimum</span><span><span>Nedeljno</span>2–3 treninga snage</span></span></span></span>
-      </button>
-      <button class="q m reveal" aria-expanded="false" style="--d:1">
-        <span class="ico"><svg viewBox="0 0 44 44"><path class="pulse" d="M3 24h9l4-12 6 22 5-16 3 6h11"/></svg></span>
+    <div class="pillars">
+      <article class="pillar rv">
+        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#94604C" stroke-width="1.6" stroke-linecap="round"><path d="M10 16h12"/><rect x="6" y="10" width="4" height="12" rx="1.2"/><rect x="22" y="10" width="4" height="12" rx="1.2"/><path d="M3.5 13v6M28.5 13v6"/></svg></div>
+        <h3>Snaga bez bola</h3>
+        <p>Mišići i jake kosti kroz trening snage sa progresijom. Znaš tačno kada da dodaš kilažu, a koleno, leđa i ramena prestaju da te koče.</p>
+        <div class="goal">Cilj: <b>prvi zgib, teži čučanj, sama skidaš kofer sa ormara</b></div>
+      </article>
+      <article class="pillar rv">
+        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#94604C" stroke-width="1.6" stroke-linecap="round"><path d="M7 26c5-2 11-3 12-7s-7-4-7-8c0-3 5-4 13-6"/><path d="M12 27c4-1.5 11-3 12-8s-7-5-6-8c.5-2 4-3 8-3.5" stroke-dasharray="1.5 2.5"/></svg></div>
         <h3>Kondicija za dug život</h3>
-        <p>Gradiš kondiciju za trčanje, duge šetnje i stepenice bez zadihanosti.</p>
-        <ul class="tags"><li>Maraton</li><li>Polumaraton</li><li>HYROX</li><li>Bicikl</li><li>Plivanje</li></ul>
-        <span class="open-hint">Primer +</span>
-        <span class="more"><span><span class="detail"><span><span>Primer cilja</span>10 km ispod 55 minuta</span><span><span>Šta merimo</span>Tempo, puls u mirovanju i oporavak pulsa</span><span><span>Nedeljno</span>2–3 kondiciona treninga</span></span></span></span>
-      </button>
-      <button class="q m reveal" aria-expanded="false" style="--d:0">
-        <span class="ico"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="14"/><path class="spin" d="M22 8a14 14 0 0 1 14 14"/><circle cx="22" cy="22" r="3.5"/></svg></span>
+        <p>Srce, pluća i izdržljivost kroz pametan balans trčanja i snage. Bez povreda i bez pauza od dva meseca posle svake trke.</p>
+        <div class="goal">Cilj: <b>brža trka, polumaraton ili HYROX, uzbrdo bez zadihivanja</b></div>
+      </article>
+      <article class="pillar rv">
+        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#94604C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h22c0 5.5-4.9 9-11 9S5 21.5 5 16z"/><path d="M19 15.5 24 7"/><path d="M11 15.5c-.6-2.6.8-4.6 3.4-5 .4 2.6-1 4.4-3.4 5z"/></svg></div>
         <h3>Ishrana i hormoni</h3>
-        <p>Učiš kako da jedeš u skladu sa treningom i svojim danom. O zdravstvenim pitanjima radimo uz tvog lekara.</p>
-        <ul class="tags"><li>Insulinska</li><li>PCOS</li><li>Hašimoto</li><li>Ciklus</li></ul>
-        <span class="open-hint">Primer +</span>
-        <span class="more"><span><span class="detail"><span><span>Primer cilja</span>Energija 8/10, bez pada posle ručka</span><span><span>Šta merimo</span>Protein, energija, san i ciklus</span><span><span>Uz to</span>Nalazi kod tvog lekara</span></span></span></span>
-      </button>
-      <button class="q reveal" aria-expanded="false" style="--d:1">
-        <span class="ico"><svg viewBox="0 0 44 44"><rect x="7" y="7" width="30" height="30" rx="4"/><path class="pulse" d="M12 30l7-8 6 4 8-11"/></svg></span>
-        <h3>Plan i napredak</h3>
-        <p>Postavljamo cilj, pravimo nedeljni plan i pratimo napredak zajedno.</p>
-        <ul class="tags"><li>Testovi</li><li>Nedeljni pregled</li><li>Analiza podataka</li><li>Praćenje napretka</li></ul>
-        <span class="open-hint">Primer +</span>
-        <span class="more"><span><span class="detail"><span><span>Primer cilja</span>Cilj sa brojem i datumom</span><span><span>Šta merimo</span>Trend kroz nedelje, ne jedan dan</span><span><span>Ritam</span>Test na svakih 6 nedelja</span></span></span></span>
-      </button>
+        <p>Šta, koliko i kada da jedeš za svoj trening, ciklus i perimenopauzu, uz suplemente koji imaju svrhu. Energija od jutarnjeg sastanka do večere sa porodicom.</p>
+        <div class="goal">Cilj: <b>dovoljno proteina, stabilna energija, budiš se odmorna</b></div>
+      </article>
+      <article class="pillar rv">
+        <div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#94604C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26h22"/><path d="M5 20l7-6 5 3 9-9"/><path d="M21 8h5v5"/></svg></div>
+        <h3>Napredak u brojkama</h3>
+        <p>Cilj na papiru od prvog dana i board na kom vidiš gde si i kuda ideš. Snaga, vreme na trci, obimi, san i energija, sve merljivo. Čitamo i tvoj sat, prsten i nalaze.</p>
+        <div class="goal">Cilj: <b>svake nedelje znaš šta radiš i zašto</b></div>
+      </article>
     </div>
-    <div class="dots" id="dots" aria-label="Kartice"></div>
+    <p class="quote rv">„Posle 40 ne treniraš za izgled. Treniraš za 70-tu.“<small>Da sa 60 budeš jača nego sa 40.</small></p>
   </div>
 </section>
 
-<section id="kako">
+<section class="how" id="kako">
   <div class="wrap">
-    <div class="head reveal">
+    <div class="head rv">
       <span class="eyebrow">Kako radimo</span>
-      <h2>Kako te <em>vodimo ka cilju.</em></h2>
-      <p class="lead">Dogovorimo cilj, napravimo plan i redovno proveravamo kako ti ide.</p>
-      <span class="tap">Pogledaj faze rada</span>
+      <h2>Jasan proces, <em>od prvog razgovora do cilja.</em></h2>
     </div>
-    <div class="how">
-      <div>
-        <div class="steps reveal" id="steps">
-          <i class="fill" aria-hidden="true"></i>
-          <button class="step cur" aria-expanded="true"><span class="eyebrow">Prva nedelja</span><b>Uvodna procena i tvoj plan</b><span class="more"><span><p>Pričamo o tvom cilju, iskustvu, zdravlju i rasporedu. Zajedno postavljamo početnu tačku.</p></span></span></button>
-          <button class="step" aria-expanded="false"><span class="eyebrow">Nedelje 1–4</span><b>Temelj</b><span class="more"><span><p>Uvodimo plan treninga i ishranu koja ga podržava.</p></span></span></button>
-          <button class="step" aria-expanded="false"><span class="eyebrow">Nedelje 5–8</span><b>Izgradnja</b><span class="more"><span><p>Prilagođavamo plan tvom napretku i obavezama.</p></span></span></button>
-          <button class="step" aria-expanded="false"><span class="eyebrow">Nedelje 9–12</span><b>Rezultat i sledeći cilj</b><span class="more"><span><p>Pregledamo šta se promenilo i dogovaramo sledeći cilj.</p></span></span></button>
-        </div>
-        <div class="step-nav"><button class="btn ghost sm" id="s-prev" type="button">← Nazad</button><button class="btn sm" id="s-next" type="button">Sledeća faza →</button></div>
-      </div>
-
+    <div class="steps">
+      <div class="step rv"><h3>Početna procena</h3><p>Krećemo od tvog treninga, ishrane, sna, bolova i nalaza. Gledamo i podatke sa sata.</p></div>
+      <div class="step rv"><h3>Cilj i plan</h3><p>Postavljamo jedan merljiv cilj i plan do njega, koji i sama možeš da pratiš.</p></div>
+      <div class="step rv"><h3>Trening 3-4 puta nedeljno</h3><p>Snaga, trčanje i pokretljivost, uz opterećenje koje raste da bi stalno napredovala.</p></div>
+      <div class="step rv"><h3>Ishrana po tvom životu</h3><p>Plan koji prati posao, porodicu i putovanja. Znaš i koji suplementi su za tebe.</p></div>
+      <div class="step rv"><h3>Nedeljni pregled</h3><p>Pošalješ kratak izveštaj o snu, energiji, treninzima i ishrani, a mi ti vraćamo konkretan feedback.</p></div>
+      <div class="step rv"><h3>Nisi sama</h3><p>Kad nešto iskoči, pišeš nam. Plan se menja sa tobom, a ne posle tri meseca.</p></div>
     </div>
-
-
-  </div>
-</section>
-
-<section id="tim">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">Ko te vodi</span>
-      <h2>Dva stručnjaka. <em>Jedan plan.</em></h2>
-      <p class="lead">Natalija i Anđela povezuju ishranu, snagu i kondiciju. Dobijaš jedan plan, a ne dva različita saveta.</p>
-    </div>
-    <div class="team">
-      <button class="flip reveal" aria-pressed="false" style="--d:0">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="mono-a r" aria-hidden="true">N</div>
-            <div><span class="eyebrow">Ishrana · hormoni · navike</span><h3>Natalija</h3></div>
-            <p>Natalija ti pomaže da uskladiš ishranu sa treningom, energijom i svakodnevicom.</p>
-            <span class="turn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8a6 6 0 0 1 10.5-4M14 8a6 6 0 0 1-10.5 4M12 1v3h-3M4 15v-3h3"/></svg>Okreni: šta radi za tebe</span>
-          </div>
-          <div class="face back">
-            <span class="eyebrow" style="color:var(--mint)">Natalija za tebe</span>
-            <ul><li>Ishrana za tvoj trening i opterećenje</li><li>Insulinska, ciklus i štitna, uz tvog lekara</li><li>San, stres, energija i suplementi</li><li>Plan za restorane, putovanja i guste nedelje</li></ul>
-            <span class="turn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8a6 6 0 0 1 10.5-4M14 8a6 6 0 0 1-10.5 4M12 1v3h-3M4 15v-3h3"/></svg>Vrati</span>
-          </div>
-        </div>
-      </button>
-      <button class="flip reveal" aria-pressed="false" style="--d:1">
-        <div class="flip-in">
-          <div class="face front">
-            <div class="mono-a m" aria-hidden="true">A</div>
-            <div><span class="eyebrow">Snaga · kondicija · podaci</span><h3>Anđela</h3></div>
-            <p>Anđela pravi tvoj plan snage i kondicije i prati kako napreduješ.</p>
-            <span class="turn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8a6 6 0 0 1 10.5-4M14 8a6 6 0 0 1-10.5 4M12 1v3h-3M4 15v-3h3"/></svg>Okreni: šta radi za tebe</span>
-          </div>
-          <div class="face back">
-            <span class="eyebrow" style="color:var(--mint)">Anđela za tebe</span>
-            <ul><li>Plan snage i trčanja u blokovima</li><li>Testovi, tehnika i priprema za trku</li><li>Tvoj plan i tumačenje podataka sa sata</li><li>Progresija koja prati tvoj oporavak</li></ul>
-            <span class="turn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8a6 6 0 0 1 10.5-4M14 8a6 6 0 0 1-10.5 4M12 1v3h-3M4 15v-3h3"/></svg>Vrati</span>
-          </div>
-        </div>
-      </button>
-    </div>
-    <div class="together reveal">
-      <div>
-        <span class="eyebrow" style="color:var(--band-muted)">Zašto zajedno</span>
-        <h3>Hrana treba da podrži <em>tvoj trening.</em></h3>
-        <p>Zato zajedno prilagođavamo trening, obroke i oporavak tvom cilju i rasporedu.</p>
-      </div>
+    <div class="timeline">
+      <div class="tl rv"><b>Prve nedelje</b><p>Lakše se budiš i nemaš nagle padove energije.</p></div>
+      <div class="tl rv"><b>Zatim</b><p>Trening i ishrana postaju jasni: znaš šta, koliko i zašto.</p></div>
+      <div class="tl rv"><b>Kako ideš dalje</b><p>Eksplozivnija si, trčiš duže, dišeš lakše i brže se oporavljaš.</p></div>
+      <div class="tl rv"><b>Glava se bistri</b><p>Više fokusa i ideja u danima kad biznis traži najviše.</p></div>
+      <div class="tl rv"><b>Na kraju</b><p>To više nije program, nego tvoj način života.</p></div>
     </div>
   </div>
 </section>
 
-<section id="zakoga">
+<!-- forma 2 -->
+<section class="apply" aria-label="Prijava" style="padding-top:clamp(48px,7vw,80px)">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">Za koga je</span>
-      <h2>Za ženu koja želi da se <em>oseća bolje i bude snažnija.</em></h2>
-      <p class="lead">Da lakše savladavaš stepenice, gradiš jake kosti i ostaneš zdrava i funkcionalna. Uz plan i napredak koji možeš da pratiš.</p>
+    <div class="apply-card rv">
+      <div><h3>Cilj bez plana je samo želja. Hajde da tvoj stavimo na papir.</h3><p>Prijava traje 2 minuta. Na pozivu dobijaš procenu i predlog plana za svoj slučaj.</p></div>
+      <form class="mini" novalidate><input name="ime" placeholder="Ime" autocomplete="given-name" aria-label="Ime"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Nastavi <span class="arr">→</span></button></form>
     </div>
   </div>
 </section>
 
-<section id="saradnja">
+<!-- 3. O nama -->
+<section id="o-nama">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">Saradnja</span>
-      <h2>Izaberi svoj <em>ritam.</em></h2>
-      <p class="lead">Oba paketa uključuju plan treninga i ishrane, nedeljni pregled i podršku. Izaberi tri ili šest meseci.</p>
+    <div class="duo-intro">
+      <div class="head rv" style="margin:0">
+        <span class="eyebrow">O nama</span>
+        <h2>Dva stručnjaka. <em>Jedan plan.</em></h2>
+      </div>
+      <p class="lead rv">Natalija vodi ishranu, hormone i navike, Anđela snagu, kondiciju i podatke. Zajedno treniramo, trčimo i jedemo onako kako to tražimo od tebe. I da, pas je skoro uvek sa nama.</p>
     </div>
-  </div>
-    <div class="bill-row reveal">
-      <div class="bill" id="bill" role="group" aria-label="Način plaćanja">
-        <button aria-pressed="true" data-bill="one">Jednokratno</button>
-        <button aria-pressed="false" data-bill="two">U 2 rate</button>
+
+    <div class="person rv">
+      <div class="gal">
+        <figure><img src="img/natalija-pas.jpg" alt="Natalija sa psom" loading="lazy"><figcaption>Najverniji partner za trening</figcaption></figure>
+        <figure><img src="img/natalija-trcanje.jpg" alt="Natalija tokom trčanja" loading="lazy"><figcaption>Jutarnji kilometri</figcaption></figure>
+        <figure><img src="img/natalija-osmeh.jpg" alt="Natalija na stazi" loading="lazy"></figure>
+      </div>
+      <div class="txt">
+        <span class="role">Ishrana · hormoni · navike</span>
+        <h3>Natalija</h3>
+        <p>Natalija ti pomaže da hrana konačno prati tvoj trening, ciklus i raspored. Bez dijeta, bez zabrana i bez spiskova koje ne možeš da ispratiš na poslovnom ručku.</p>
+        <p>Smirena je, precizna i ne pušta te dok ne razumeš zašto nešto radiš. Kad joj kažeš da nemaš vremena da kuvaš, dobiješ plan koji to uzima u obzir.</p>
+        <div class="tags"><span>Ishrana za performans</span><span>Insulinska rezistencija</span><span>Perimenopauza</span><span>Suplementi sa svrhom</span></div>
       </div>
     </div>
-  <div class="wrap">
-    <div class="plans">
-      <article class="plan reveal" style="--d:0">
-        <span class="eyebrow">3 meseca · jedan blok</span>
-        <div><div class="price"><span class="pv" data-one="450" data-two="225">450</span> € <small class="pr" data-two="× 2 rate"></small></div><div class="per" data-one="jednokratno, ili 2 rate po 225 €" data-two="dve rate, ukupno 450 €">jednokratno, ili 2 rate po 225 €</div></div>
-        <ul><li>Uvodna procena, testovi i tvoj plan</li><li>Plan snage i kondicije</li><li>Ishrana i suplementi</li><li>Nedeljni pregled i podrška</li></ul>
-        <a class="btn" href="#prijava" data-plan="3 meseca">Izaberi 3 meseca <span class="arr">→</span></a>
-      </article>
-      <article class="plan feat reveal" style="--d:1">
-        <span class="badge">Za duži cilj</span>
-        <span class="eyebrow">6 meseci · dva bloka</span>
-        <div><div class="price"><span class="pv" data-one="750" data-two="375">750</span> € <small class="pr" data-two="× 2 rate"></small></div><div class="per" data-one="jednokratno, ili 2 rate po 375 €" data-two="dve rate, ukupno 750 €">jednokratno, ili 2 rate po 375 €</div></div>
-        <ul><li>Sve iz programa od 3 meseca</li><li>Nastavak rada ka većem cilju, poput trke ili novog nivoa snage</li><li>Plan se prilagođava tvom napretku</li><li>Ponovni testovi na svakih 6 nedelja</li></ul>
-        <a class="btn mint" href="#prijava" data-plan="6 meseci">Izaberi 6 meseci <span class="arr">→</span></a>
-      </article>
+
+    <div class="person rev rv">
+      <div class="gal">
+        <figure><img src="img/andjela-trcanje.jpg" alt="Anđela tokom trčanja" loading="lazy"><figcaption>Kilometri pre posla</figcaption></figure>
+        <figure><img src="img/andjela-pas.jpg" alt="Anđela sa psom" loading="lazy"><figcaption>Pauza za mazu</figcaption></figure>
+        <figure><img src="img/andjela-osmeh.jpg" alt="Anđela na stazi" loading="lazy"></figure>
+      </div>
+      <div class="txt">
+        <span class="role">Snaga · kondicija · podaci</span>
+        <h3>Anđela</h3>
+        <p>Anđela pravi tvoj plan snage i kondicije i prati svaku brojku: kilaže, tempo, puls i san. Sertifikovani je personalni trener i nutricionista (NASM, Clean Health Institute), a u poslu radi sa podacima, pa zna šta tvoj sat zaista govori.</p>
+        <p>Trči svaki dan i voli kad se trud vidi u brojkama. Od tebe ne traži da treniraš više, nego pametnije.</p>
+        <div class="tags"><span>Trening snage</span><span>Polumaraton i HYROX</span><span>Prvi zgib</span><span>Analiza podataka</span></div>
+      </div>
+    </div>
+
+    <div class="strip rv">
+      <figure><img src="img/teretana.jpg" alt="Natalija i Anđela u teretani, iskorak sa šipkom" loading="lazy"></figure>
+      <figure><img src="img/zajedno-staza.jpg" alt="Natalija i Anđela na stazi" loading="lazy"></figure>
+      <figure><img src="img/trcanje-zajedno.jpg" alt="Natalija i Anđela trče u parku" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<section id="pitanja">
+<!-- forma 3 -->
+<section class="apply" aria-label="Prijava">
   <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">Pitanja</span>
-      <h2>Ono što nas <em>najčešće pitaju.</em></h2>
+    <div class="apply-card rv">
+      <div><h3>Upoznajmo se na razgovoru.</h3><p>Pričamo o tvom cilju, iskustvu i rasporedu, pa zajedno vidimo da li smo prave za tebe.</p></div>
+      <form class="mini" novalidate><input name="ime" placeholder="Ime" autocomplete="given-name" aria-label="Ime"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Nastavi <span class="arr">→</span></button></form>
     </div>
-    <ul class="faq reveal" id="faq">
-      <li><button class="row-b" aria-expanded="false">Imam insulinsku, Hašimoto ili neredovan ciklus. Da li je ovo za mene?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Da, i to je mnogo češće nego što misliš. Veliki broj žena sa kojima radimo ima insulinsku rezistenciju, Hašimoto ili ciklus koji ne prati kalendar. Plan zato pravimo tako da prati tvoju energiju kroz mesec: u danima kad se osećaš jako guramo jače, a kad telo traži odmor, malo spustimo intenzitet i ne osećaš krivicu zbog toga. Ishranu slažemo tako da ti šećer bude stabilniji, a obroci zasitni i ukusni. Dijagnozu i terapiju i dalje vodi tvoj lekar, a mi se trudimo da sve što radimo sa tobom bude u skladu sa tim.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Imam jako malo vremena. Hoću li stići?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Stići ćeš, jer plan ne pravimo za idealnu nedelju, nego za tvoju. Na početku zajedno pogledamo kad realno imaš vremena, pa biramo broj treninga koji možeš da ispratiš i kad je posao lud. Za svaki trening dobiješ i kraću verziju od 25 do 30 minuta, da ne bi preskakala ceo dan samo zato što nemaš sat vremena. Iskreno, dva dobro odrađena treninga nedeljno donose više od četiri koja stalno odlažeš.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Moram li da trčim?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Ne moraš, obećavamo. Trčanje volimo, ali kondicija može da se gradi i brzim hodanjem, biciklom, plivanjem, stepenicama ili kratkim intervalima kod kuće. Bitno je da to bude nešto što ti prija i što ćeš raditi i za tri meseca. Ako ipak poželiš da probaš trčanje, krećemo polako, uz smenu hoda i trčanja, pa mnoge naše klijentkinje posle nekoliko nedelja same traže da prijave prvu trku od 5 km.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Često putujem. Šta onda?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Onda plan putuje sa tobom. Pre puta nam javiš gde ideš i šta ćeš tamo imati, hotelsku teretanu, samo sobu ili park. Mi ti pripremimo kraće treninge koje možeš da odradiš sa sopstvenom težinom ili onim što zateknemo, i nekoliko jednostavnih pravila za obroke u restoranu ili na aerodromu. Cilj nije da put bude savršen, nego da se po povratku ne vraćaš na nulu.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Kako izgleda nedeljni pregled?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Jednom nedeljno u aplikaciji popuniš kratak izveštaj, za to ti treba oko pet minuta. Upišeš kako su prošli treninzi, kako spavaš, koliko imaš energije i kako se osećaš, a po želji dodaš i mere ili slike. Mi sve to pročitamo, pogledamo tvoje brojke i javimo ti se sa konkretnim komentarom, šta ide odlično i šta menjamo sledeće nedelje. Tako plan stalno raste zajedno sa tobom, umesto da stoji isti tri meseca.</p></div></div></li>
-      <li><button class="row-b" aria-expanded="false">Šta ako me nešto boli?<span class="plus" aria-hidden="true">+</span></button><div class="more"><div><p>Prvo, javi nam odmah, ne čekaj nedeljni pregled. Bol nije nešto što treba da trpiš da bi napredovala. Ako je u pitanju običan zamor ili blaga napetost, menjamo vežbe, smanjimo opterećenje ili ubacimo dan za oporavak, a trening nastavljamo bez onoga što smeta. Ako bol traje, pojačava se ili ti deluje ozbiljnije, preporučićemo da se javiš lekaru ili fizioterapeutu, pa plan prilagodimo onome što oni kažu.</p></div></div></li>
-    </ul>
   </div>
 </section>
 
-<section id="prijava" class="contact-band">
-  <div class="wrap contact">
-    <div class="head reveal" style="margin:0">
-      <span class="eyebrow">Prijava</span>
-      <h2>Hajde da tvoj cilj stavimo <em>na papir.</em></h2>
-      <p class="lead">Popuni kratku prijavu. Javićemo ti se u roku od 24 sata da dogovorimo razgovor i čujemo šta ti treba.</p>
-      <div class="contact-points">
-        <button type="button" data-f="f-ime"><i>1</i>Popuniš prijavu</button>
-        <button type="button" data-f="f-kontakt"><i>2</i>Javimo ti se u roku od 24h</button>
-        <button type="button" data-f="f-poruka"><i>3</i>Razgovaramo o tvom cilju</button>
-      </div>
+<section id="za-koga">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">Za koga je</span><h2>Radimo sa ženama <em>koje drže reč datu sebi.</em></h2></div>
+    <div class="fit">
+      <div class="rv"><h3>Ovo je za tebe ako</h3><ul>
+        <li>već treniraš i želiš da vidiš koliko još možeš da napreduješ</li>
+        <li>si izgradila život po svojim pravilima i treba ti plan koji se uklapa u njega</li>
+        <li>želiš da znaš šta radiš i zašto, a ne samo spisak vežbi</li>
+        <li>ceniš stručnost i spremna si da primeniš ono što dogovorimo</li>
+        <li>želiš da sa 60 budeš jača nego sa 40</li></ul></div>
+      <div class="no rv"><h3>Nije za tebe ako</h3><ul>
+        <li>očekuješ brz rezultat bez redovnog rada</li>
+        <li>želiš samo spisak vežbi, bez praćenja i prilagođavanja</li>
+        <li>trenutno nisi spremna da promeniš način na koji treniraš ili se hraniš</li></ul></div>
     </div>
-    <div class="reveal">
-      <form id="forma" class="form-card" novalidate>
-        <div class="form-head">
-          <span class="form-kicker">Kratka prijava</span>
-          <h3>Šta želiš da postigneš?</h3>
-          <p>Odgovori na nekoliko pitanja da bismo razgovor prilagodile tebi.</p>
-          <span class="required-note">Polja označena zvezdicom su obavezna.</span>
-        </div>
-        <div class="frow">
-          <label for="f-ime"><span>Ime i prezime <i class="required-mark">*</i></span><input id="f-ime" name="ime" autocomplete="name" required></label>
-          <label for="f-kontakt"><span>Email ili Instagram <i class="required-mark">*</i></span><input id="f-kontakt" name="kontakt" placeholder="ime@email.com ili @profil" autocomplete="email" required></label>
-        </div>
-        <div class="frow">
-          <label for="f-grad">Grad<input id="f-grad" name="grad" autocomplete="address-level2"></label>
-          <label for="f-paket">Paket
-            <select id="f-paket" name="paket"><option>Još nisam sigurna</option><option>3 meseca</option><option>6 meseci</option></select>
-          </label>
-        </div>
-        <label for="f-trening">Kakva je tvoja trenutna aktivnost?
-          <select id="f-trening" name="trening"><option>Trenutno ne treniram</option><option>1–2 puta nedeljno</option><option>3–4 puta nedeljno</option><option>5 i više puta nedeljno</option></select>
-        </label>
-        <div class="goal-field">
-          <span class="goal-label">Na čemu želiš da radiš?</span>
-          <span class="goal-hint">Izaberi sve što ti je važno.</span>
-          <div class="goal" id="goal" role="group" aria-label="Cilj">
-            <button type="button" aria-pressed="false">Snaga i prvi zgib</button>
-            <button type="button" aria-pressed="false">Trka ili HYROX</button>
-            <button type="button" aria-pressed="false">Zdravlje i hormoni</button>
-            <button type="button" aria-pressed="false">Energija i san</button>
-            <button type="button" aria-pressed="false">Čvršće telo</button>
-          </div>
-        </div>
-        <label for="f-poruka">Šta još treba da znamo? (bolovi, dijagnoza, raspored, cilj)<textarea id="f-poruka" name="poruka"></textarea></label>
-        <p class="err" id="greska" hidden></p>
-        <div><button class="btn" type="submit">Pripremi prijavu <span class="arr">→</span></button></div>
-        <p class="hint form-privacy">Tvoji podaci ostaju privatni. Prijava se šalje tek nakon što je pregledaš.</p>
-      </form>
-      <div class="done" id="gotovo" hidden>
-        <span class="eyebrow">Prijava je spremna</span>
-        <h3>Još samo jedan korak: <em>pošalji nam je.</em></h3>
-        <p class="hint">Pošalji prijavu Nataliji ili Anđeli. Javićemo ti se u roku od 24 sata.</p>
-        <pre id="tekst" tabindex="0"></pre>
-        <div class="cta-row">
-          <button class="btn" type="button" id="kopiraj">Kopiraj poruku</button>
-          <button class="btn ghost" type="button" id="izmeni">Izmeni prijavu</button>
-        </div>
-      </div>
+  </div>
+</section>
+
+<!-- 4. FAQ -->
+<section id="pitanja" style="padding-top:0">
+  <div class="wrap">
+    <div class="head center rv"><span class="eyebrow">Pitanja</span><h2>Ono što nas <em>najčešće pitaju.</em></h2></div>
+    <div class="faq rv">
+      <details><summary>Da li ću se nabildovati od tegova?<i>+</i></summary><p>Nećeš, i to je verovatno najčešći strah koji čujemo. Žensko telo nema hormonsku sliku za velike mišiće bez godina ciljanog rada i posebne ishrane. Ono što dobiješ je čvršće telo, bolje držanje i snaga da sama nosiš kese i skidaš kofer sa ormara. Posle 40 tegovi su ti najbolji saveznik za kosti i oblik, baš zato što čuvaju ono što bi inače polako gubila.</p></details>
+      <details><summary>Imam insulinsku, Hašimoto ili neredovan ciklus. Da li je ovo za mene?<i>+</i></summary><p>Da, i to je mnogo češće nego što misliš. Veliki broj žena sa kojima radimo ima insulinsku rezistenciju, Hašimoto ili ciklus koji ne prati kalendar. Plan pravimo tako da prati tvoju energiju kroz mesec: u danima kad se osećaš jako guramo jače, a kad telo traži odmor, malo spustimo intenzitet i ne osećaš krivicu zbog toga. Ishranu slažemo tako da ti šećer bude stabilniji, a obroci zasitni i ukusni. Dijagnozu i terapiju i dalje vodi tvoj lekar, a mi se trudimo da sve što radimo bude u skladu sa tim.</p></details>
+      <details><summary>Ušla sam u perimenopauzu. Da li treba da treniram drugačije?<i>+</i></summary><p>Treba, i to je dobra vest, jer znači da ima šta da se promeni. Perimenopauza nije samo valunzi: menja san, oporavak, raspoloženje i brzinu kojom gubiš mišiće i kosti. Zato u plan ubacujemo više snage sa pravim opterećenjem, pametnije raspoređene teške i lake dane i više pažnje na oporavak. Ishranu podešavamo da ima dovoljno proteina i energije za tvoje opterećenje. Mnoge žene tek tada prvi put osete da im se telo vraća na njihovu stranu.</p></details>
+      <details><summary>Imam jako malo vremena. Hoću li stići?<i>+</i></summary><p>Stići ćeš, jer plan ne pravimo za idealnu nedelju, nego za tvoju. Na početku zajedno pogledamo kad realno imaš vremena, pa biramo broj treninga koji možeš da ispratiš i kad je posao lud. Za svaki trening dobiješ i kraću verziju od 25 do 30 minuta, da ne bi preskakala ceo dan samo zato što nemaš sat vremena. Iskreno, dva dobro odrađena treninga nedeljno donose više od četiri koja stalno odlažeš.</p></details>
+      <details><summary>Moram li da trčim?<i>+</i></summary><p>Ne moraš, obećavamo. Trčanje volimo, ali kondicija može da se gradi i brzim hodanjem, biciklom, plivanjem, stepenicama ili kratkim intervalima kod kuće. Bitno je da to bude nešto što ti prija i što ćeš raditi i za tri meseca. Ako ipak poželiš da probaš trčanje, krećemo polako, uz smenu hoda i trčanja, pa mnoge naše klijentkinje posle nekoliko nedelja same traže da prijave prvu trku od 5 km.</p></details>
+      <details><summary>Često putujem. Šta onda?<i>+</i></summary><p>Onda plan putuje sa tobom. Pre puta nam javiš gde ideš i šta ćeš tamo imati: hotelsku teretanu, samo sobu ili park. Mi ti pripremimo kraće treninge koje možeš da odradiš sa sopstvenom težinom ili onim što zatekneš, i nekoliko jednostavnih pravila za obroke u restoranu ili na aerodromu. Cilj nije da put bude savršen, nego da se po povratku ne vraćaš na nulu.</p></details>
+      <details><summary>Kako izgleda nedeljni pregled?<i>+</i></summary><p>Jednom nedeljno u aplikaciji popuniš kratak izveštaj, za to ti treba oko pet minuta. Upišeš kako su prošli treninzi, kako spavaš, koliko imaš energije i kako se osećaš, a po želji dodaš i mere ili slike. Mi sve to pročitamo, pogledamo tvoje brojke i javimo ti se sa konkretnim komentarom, šta ide odlično i šta menjamo sledeće nedelje. Tako plan stalno raste zajedno sa tobom, umesto da stoji isti tri meseca.</p></details>
+      <details><summary>Šta ako me nešto boli?<i>+</i></summary><p>Prvo, javi nam odmah, ne čekaj nedeljni pregled. Bol nije nešto što treba da trpiš da bi napredovala. Ako je u pitanju običan zamor ili blaga napetost, menjamo vežbe, smanjimo opterećenje ili ubacimo dan za oporavak, a trening nastavljamo bez onoga što smeta. Ako bol traje, pojačava se ili ti deluje ozbiljnije, preporučićemo da se javiš lekaru ili fizioterapeutu, pa plan prilagodimo onome što oni kažu.</p></details>
+      <details><summary>Šta se dešava na besplatnom pozivu?<i>+</i></summary><p>Razgovor traje oko 30 minuta i nije prodajni pritisak. Pitamo te za cilj, iskustvo, raspored i sve što te do sada kočilo, a ti dobiješ našu iskrenu procenu i predlog kako bi izgledao tvoj plan. Na kraju zajedno vidimo da li smo prave za tebe. Ako nismo, reći ćemo ti to otvoreno i uputiti te na nešto što ti više odgovara.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- zavrsni CTA + forma 4 -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>Spremna da tvoj cilj <em>stavimo na papir?</em></h2>
+      <p>Sistem 180 - dovodimo te do forme koja traje. Popuni kratku prijavu i izaberi termin za besplatan razgovor.</p>
+      <form class="mini" novalidate><input name="ime" placeholder="Ime" autocomplete="given-name" aria-label="Ime"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><button class="btn" type="submit">Zakaži poziv <span class="arr">→</span></button></form>
     </div>
   </div>
 </section>
@@ -790,241 +462,142 @@ footer nav a:hover{color:var(--mint)}
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#vrh"><svg class="mark" viewBox="20 30 650 290" aria-hidden="true"><defs><linearGradient id="nag2" gradientUnits="userSpaceOnUse" x1="40" y1="80" x2="640" y2="320"><stop offset="0" stop-color="#F6DCCB"/><stop offset=".45" stop-color="#C9967E"/><stop offset=".7" stop-color="#E9C2AC"/><stop offset="1" stop-color="#A8735E"/></linearGradient></defs><g fill="url(#nag2)"><path d="M40 300 C120 255 175 150 250 142 C310 136 345 215 378 270 C390 288 400 296 412 300 C394 298 380 290 366 272 C334 228 306 162 252 160 C186 158 130 252 40 300Z"/><path d="M318 300 C392 262 425 160 488 146 C540 136 574 210 600 262 C608 278 616 290 626 298 C610 294 598 282 588 266 C560 222 536 164 490 164 C436 166 404 262 318 300Z"/><path d="M612 296 C660 260 676 170 640 96 C622 62 596 48 572 44 C602 52 624 72 636 104 C662 170 650 248 612 296Z" opacity=".9"/></g></svg><b>NA FITNESS</b></a>
-    <p>Natalija i Anđela · snaga, kondicija i ishrana u jednom planu.</p>
-    <nav aria-label="Podnožje"><a href="#program">Program</a><a href="#kako">Kako radimo</a><a href="#tim">Ko te vodi</a><a href="#saradnja">Saradnja</a><a href="#prijava">Prijava</a></nav>
+    <a class="logo" href="#vrh"><svg><use href="#mark"/></svg>NA FITNESS</a>
+    <span>Natalija i Anđela · snaga, kondicija i ishrana u jednom planu</span>
+    <a href="https://instagram.com/nafitness.rs" target="_blank" rel="noopener">Instagram @nafitness.rs</a>
   </div>
 </footer>
 
-<div class="mcta" id="mcta"><a class="btn" href="#prijava">Zakaži razgovor <span class="arr">→</span></a><a class="btn ghost" href="#saradnja">Cene</a></div>
-<a class="totop" id="totop" href="#vrh" aria-label="Na vrh stranice"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg><span aria-hidden="true">↑</span></a>
+<div class="mcta" id="mcta"><a class="btn" href="#prijava" data-apply>Zakaži besplatan poziv <span class="arr">→</span></a></div>
+
+<!-- prijava -->
+<div class="modal" id="prijava" role="dialog" aria-modal="true" aria-labelledby="pq-title">
+  <div class="sheet">
+    <div class="sheet-top"><span class="eyebrow">Prijava za razgovor</span><button class="x" type="button" data-close aria-label="Zatvori">×</button></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <form id="pform" novalidate>
+      <div class="q" data-step="0">
+        <h3 id="pq-title">Kako da te zovemo?</h3>
+        <label>Ime i prezime *<input id="p-ime" autocomplete="name" required></label>
+        <label>Email *<input id="p-email" type="email" autocomplete="email" required></label>
+        <label>Instagram ili telefon<input id="p-kontakt" placeholder="@profil ili +381..."></label>
+      </div>
+      <div class="q" data-step="1" hidden>
+        <h3>Koliko imaš godina?</h3>
+        <div class="opts two" data-name="Godine"><button type="button">Do 35</button><button type="button">35-44</button><button type="button">45-54</button><button type="button">55+</button></div>
+        <h3 style="margin-top:10px">Koliko sada treniraš?</h3>
+        <div class="opts two" data-name="Treninzi"><button type="button">Trenutno ne treniram</button><button type="button">1-2 puta nedeljno</button><button type="button">3-4 puta nedeljno</button><button type="button">5 i više puta</button></div>
+      </div>
+      <div class="q" data-step="2" hidden>
+        <h3>Šta ti je najvažnije u narednih 6 meseci?</h3>
+        <p class="micro">Možeš da izabereš više.</p>
+        <div class="opts" data-name="Cilj" data-multi><button type="button">Snaga i prvi zgib</button><button type="button">Trka, polumaraton ili HYROX</button><button type="button">Bolji oblik tela, manje sala na stomaku</button><button type="button">Energija, san i bistra glava</button><button type="button">Zdravlje: nalazi, IR, Hašimoto, perimenopauza</button><button type="button">Trening bez bola i povreda</button></div>
+      </div>
+      <div class="q" data-step="3" hidden>
+        <h3>Šta te je do sada kočilo?</h3>
+        <label>Napiši par rečenica, što iskrenije to bolje<textarea id="p-kocnica" placeholder="Npr. treniram redovno, ali već mesecima tapkam u mestu. Boli me koleno kad trčim..."></textarea></label>
+      </div>
+      <div class="q" data-step="4" hidden>
+        <h3>Kada želiš da kreneš?</h3>
+        <div class="opts" data-name="Početak"><button type="button">Odmah</button><button type="button">U narednih mesec dana</button><button type="button">Za nekoliko meseci</button></div>
+        <h3 style="margin-top:10px">Program traje 3 ili 6 meseci i košta od 450 €. Da li ti to odgovara?</h3>
+        <div class="opts" data-name="Ulaganje"><button type="button">Da, spremna sam da uložim u sebe</button><button type="button">Želim prvo da čujem detalje na pozivu</button><button type="button">Trenutno mi to nije prioritet</button></div>
+      </div>
+      <p class="err" id="perr" hidden></p>
+      <div class="nav-q"><button class="btn ghost" type="button" id="pback" hidden>← Nazad</button><span></span><button class="btn" type="submit" id="pnext">Dalje <span class="arr">→</span></button></div>
+    </form>
+    <div class="done" id="pdone" hidden>
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="27" stroke="#C9967E"/><path d="M18 29l7 7 13-15" stroke="#94604C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3 style="font:300 1.8rem var(--display)">Hvala, prijava je spremna.</h3>
+      <p class="micro" id="pdone-msg">Sledeći korak je da izabereš termin za razgovor. Tvoji odgovori idu uz termin, da se pripremimo za tebe.</p>
+      <a class="btn" id="pcal" href="#" target="_blank" rel="noopener">Izaberi termin <span class="arr">→</span></a>
+      <div id="pfallback" hidden style="display:grid;gap:10px;width:100%">
+        <p class="micro">Kopiraj prijavu i pošalji nam je u poruci na Instagramu, javljamo ti se u roku od 24 sata.</p>
+        <pre id="pout"></pre>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn ghost sm" type="button" id="pcopy">Kopiraj prijavu</button><a class="btn sm" href="https://ig.me/m/nafitness.rs" target="_blank" rel="noopener">Pošalji na Instagram</a></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
+/* ===== PODEŠAVANJA =====
+   VSL_URL: link za embed videa, npr. "https://www.youtube.com/embed/ID?autoplay=1&rel=0" ili "https://player.vimeo.com/video/ID?autoplay=1".
+   CAL_URL: vaš Cal.com ili Calendly link, npr. "https://cal.com/nafitness/poziv" ili "https://calendly.com/nafitness/poziv".
+   Dok su prazni, video dugme vodi na prijavu, a prijava se šalje preko Instagram poruke. */
+var VSL_URL = "";
+var CAL_URL = "";
+
+document.documentElement.classList.add('js');
 (function(){
-  var root=document.documentElement; root.classList.add('js');
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-  function vib(){try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
-  // dostupni, animirani izbori za formu
-  var selectControls=[];
-  function closeSelect(control,returnFocus){
-    control.wrap.classList.remove('open');
-    control.trigger.setAttribute('aria-expanded','false');
-    control.menu.setAttribute('aria-hidden','true');
-    if(returnFocus)control.trigger.focus();
-  }
-  $$('form select').forEach(function(sel){
-    var label=sel.closest('label'),labelText=label?label.childNodes[0].textContent.trim():sel.name;
-    var wrap=document.createElement('div');wrap.className='select-control';
-    sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);sel.classList.add('native-select');sel.tabIndex=-1;sel.setAttribute('aria-hidden','true');
-    var trigger=document.createElement('button');trigger.type='button';trigger.className='select-trigger';trigger.id=sel.id+'-trigger';trigger.setAttribute('aria-label',labelText);trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-controls',sel.id+'-options');trigger.setAttribute('aria-expanded','false');
-    var value=document.createElement('span');value.className='select-value';
-    var chevron=document.createElement('i');chevron.className='select-chevron';chevron.setAttribute('aria-hidden','true');trigger.appendChild(value);trigger.appendChild(chevron);
-    var menu=document.createElement('div');menu.className='select-menu';menu.id=sel.id+'-options';menu.setAttribute('role','listbox');menu.setAttribute('aria-label',labelText);menu.setAttribute('aria-hidden','true');
-    Array.prototype.forEach.call(sel.options,function(opt,i){
-      var item=document.createElement('button');item.type='button';item.className='select-option';item.tabIndex=-1;item.setAttribute('role','option');item.setAttribute('aria-selected','false');item.dataset.index=i;item.id=sel.id+'-option-'+i;item.textContent=opt.textContent;
-      item.addEventListener('click',function(){sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));closeSelect(control,true);});menu.appendChild(item);
-    });
-    wrap.appendChild(trigger);wrap.appendChild(menu);
-    if(label)label.htmlFor=trigger.id;
-    var control={wrap:wrap,trigger:trigger,menu:menu,items:$$('.select-option',menu)};selectControls.push(control);
-    function render(){value.textContent=sel.options[sel.selectedIndex].textContent;control.items.forEach(function(item,i){item.setAttribute('aria-selected',i===sel.selectedIndex?'true':'false');});}
-    control.render=render;render();sel.addEventListener('change',render);
-    trigger.addEventListener('click',function(){
-      var open=!wrap.classList.contains('open');selectControls.forEach(function(other){if(other!==control)closeSelect(other,false);});
-      wrap.classList.toggle('open',open);trigger.setAttribute('aria-expanded',open?'true':'false');menu.setAttribute('aria-hidden',open?'false':'true');
-      if(open&&control.items[sel.selectedIndex])control.items[sel.selectedIndex].focus();
-    });
-    trigger.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!wrap.classList.contains('open'))trigger.click();else if(control.items[sel.selectedIndex])control.items[sel.selectedIndex].focus();}});
-    menu.addEventListener('keydown',function(e){
-      var active=e.target.closest('[role="option"]');if(!active)return;var i=Number(active.dataset.index),next=i;
-      if(e.key==='ArrowDown')next=(i+1)%control.items.length;else if(e.key==='ArrowUp')next=(i+control.items.length-1)%control.items.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=control.items.length-1;else if(e.key==='Escape'){e.preventDefault();closeSelect(control,true);return;}else return;
-      e.preventDefault();control.items[next].focus();
-    });
+  // ulazne animacije
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  $$('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);});
+
+  // nav i mobilni CTA
+  var nav=$('#nav'),mcta=$('#mcta');
+  function onScroll(){nav.classList.toggle('scrolled',scrollY>8);var f=$('.final').getBoundingClientRect();mcta.classList.toggle('hide',scrollY<500||f.top<innerHeight);}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // VSL
+  $('#vsl .play').addEventListener('click',function(){
+    if(!VSL_URL){openModal();return;}
+    var f=document.createElement('iframe');f.src=VSL_URL;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='NA FITNESS video';
+    $('#vsl').appendChild(f);
   });
-  document.addEventListener('pointerdown',function(e){selectControls.forEach(function(control){if(!control.wrap.contains(e.target))closeSelect(control,false);});});
+  if(!VSL_URL)$('#vsl-len').textContent='Video uskoro';
 
-  // animirani sjaj na tekstu pri hoveru
-  if(fine && !reduce && Element.prototype.animate){
-    var textHover='h1,h2,h3,p,li,label,span,small,strong,b,em,a,button,.price,.per,.metric,.eyebrow,.tag,.mono-a,.chip,.step,.tap,.badge,.open-hint,.turn,.row-b';
-    var hoverAnimations=new WeakMap();
-    document.addEventListener('pointerover',function(e){
-      var el=e.target.closest&&e.target.closest(textHover);if(!el||el.closest('.bill')||(e.relatedTarget&&el.contains(e.relatedTarget)))return;
-      var old=hoverAnimations.get(el);if(old)old.cancel();
-      var rasp=getComputedStyle(root).getPropertyValue('--rasp').trim();
-      hoverAnimations.set(el,el.animate([{textShadow:'0 0 0 transparent'},{textShadow:'0 0 22px '+rasp+'AA',offset:.65},{textShadow:'0 0 16px '+rasp+'88'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}));
-    });
-    document.addEventListener('pointerout',function(e){
-      var el=e.target.closest&&e.target.closest(textHover);if(!el||el.closest('.bill')||(e.relatedTarget&&el.contains(e.relatedTarget)))return;
-      var fx=hoverAnimations.get(el);if(!fx)return;
-      fx.onfinish=function(){fx.cancel();hoverAnimations.delete(el);};fx.reverse();
-    });
+  // prijava
+  var modal=$('#prijava'),form=$('#pform'),steps=$$('.q',form),k=0,last=null;
+  var back=$('#pback'),next=$('#pnext'),bar=$('#pbar'),err=$('#perr');
+  function show(i){k=i;steps.forEach(function(s,j){s.hidden=j!==i;});back.hidden=i===0;next.innerHTML=i===steps.length-1?'Pošalji prijavu <span class="arr">→</span>':'Dalje <span class="arr">→</span>';bar.style.width=((i+1)/steps.length*100)+'%';err.hidden=true;}
+  function openModal(pre){
+    last=document.activeElement;
+    if(pre){if(pre.ime)$('#p-ime').value=pre.ime;if(pre.email)$('#p-email').value=pre.email;}
+    form.hidden=false;$('#pdone').hidden=true;$('.bar').hidden=false;
+    show(pre&&pre.ime&&pre.email&&/.+@.+\..+/.test(pre.email)?1:0);
+    modal.classList.add('open');document.body.style.overflow='hidden';document.body.classList.add('modal-open');
+    setTimeout(function(){var el=steps[k].querySelector('input,button');if(el)el.focus();},250);
   }
-
-  // meni za telefon
-  var mb=$('#menu-btn'),sheet=$('#sheet');
-  function menu(o){mb.setAttribute('aria-expanded',o?'true':'false');sheet.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}
-  mb.addEventListener('click',function(){menu(mb.getAttribute('aria-expanded')!=='true');});
-  $$('#sheet a').forEach(function(a){a.addEventListener('click',function(){menu(false);});});
-
-  // reveal
-  var els=$$('.reveal');
-  if('IntersectionObserver' in window && !reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(el){io.observe(el);});
-  } else els.forEach(function(el){el.classList.add('in');});
-  if('IntersectionObserver' in window && !reduce){
-    var sectionIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in-view',e.isIntersecting);});},{threshold:.05});
-    $$('main section:not(.hero)').forEach(function(s){sectionIO.observe(s);});
+  function closeModal(){modal.classList.remove('open');document.body.style.overflow='';document.body.classList.remove('modal-open');if(last)last.focus();}
+  $$('[data-apply]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openModal();});});
+  $$('[data-close]').forEach(function(b){b.addEventListener('click',closeModal);});
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();});
+  $$('form.mini').forEach(function(m){m.addEventListener('submit',function(e){e.preventDefault();openModal({ime:m.ime.value.trim(),email:m.email.value.trim()});});});
+  $$('.opts').forEach(function(g){var multi=g.hasAttribute('data-multi');$$('button',g).forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){
+    if(!multi)$$('button',g).forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'&&multi?'false':'true');
+  });});});
+  function picked(g){return $$('button[aria-pressed="true"]',g).map(function(b){return b.textContent;});}
+  function valid(i){
+    if(i===0){if(!$('#p-ime').value.trim())return 'Upiši ime i prezime.';if(!/.+@.+\..+/.test($('#p-email').value.trim()))return 'Upiši ispravan email, da možemo da ti potvrdimo termin.';}
+    if(i===1||i===2||i===4){var bad=$$('.opts',steps[i]).some(function(g){return !picked(g).length;});if(bad)return 'Izaberi odgovor da bismo nastavile.';}
+    return '';
   }
-
-  // ripple, magnetna dugmad, nagib
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('.btn'); if(!b||reduce)return;
-    var r=b.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2, sp=document.createElement('span');
-    sp.className='ripple'; sp.style.width=sp.style.height=s+'px'; sp.style.left=(e.clientX-r.left-s/2)+'px'; sp.style.top=(e.clientY-r.top-s/2)+'px';
-    b.appendChild(sp); setTimeout(function(){sp.remove();},700);
+  back.addEventListener('click',function(){if(k>0)show(k-1);});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var m=valid(k);if(m){err.textContent=m;err.hidden=false;return;}
+    if(k<steps.length-1){show(k+1);return;}
+    var ime=$('#p-ime').value.trim(),email=$('#p-email').value.trim(),kon=$('#p-kontakt').value.trim();
+    var lines=['Prijava za NA FITNESS','Ime: '+ime,'Email: '+email];if(kon)lines.push('Kontakt: '+kon);
+    $$('.opts',form).forEach(function(g){lines.push(g.getAttribute('data-name')+': '+picked(g).join(', '));});
+    var koc=$('#p-kocnica').value.trim();if(koc)lines.push('Šta me je kočilo: '+koc);
+    var text=lines.join('\n');
+    form.hidden=true;$('.bar').hidden=true;$('#pdone').hidden=false;$('#pout').textContent=text;
+    var notPriority=picked($('[data-name="Ulaganje"]')).join('').indexOf('nije prioritet')>-1;
+    if(notPriority)$('#pdone-msg').textContent='Hvala na iskrenosti. Možeš i dalje da zakažeš razgovor, a možeš i da nas pratiš na Instagramu dok ne dođe pravi trenutak.';
+    if(CAL_URL){
+      var u=new URL(CAL_URL);u.searchParams.set('name',ime);u.searchParams.set('email',email);
+      u.searchParams.set(/calendly\.com/.test(CAL_URL)?'a1':'notes',text);
+      $('#pcal').href=u.toString();$('#pcal').hidden=false;$('#pfallback').hidden=true;
+    }else{$('#pcal').hidden=true;$('#pfallback').hidden=false;if(!notPriority)$('#pdone-msg').textContent='Pošalji nam odgovore u poruci, pa ti predlažemo termin za razgovor.';}
   });
-  if(fine && !reduce){
-    $$('.btn').forEach(function(b){
-      b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.16)+'px,'+((e.clientY-r.top-r.height/2)*.26-2)+'px) scale(1.035)';});
-      b.addEventListener('mouseleave',function(){b.style.transform='';});
-    });
-    $$('.q,.plan').forEach(function(c){
-      c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-6px) scale(1.015)';});
-      c.addEventListener('mouseleave',function(){c.style.transform='';});
-    });
-  }
-
-  // grafikon napretka
-  var sets=[
-    {pts:[.10,.13,.19,.24,.29,.35,.40,.47,.55,.62,.70,.82],m:[['Mrtvo dizanje','60','85 kg'],['Čučanj','45','65 kg'],['Zgibovi','0','3'],['Sklekovi sa poda','2','12']]},
-    {pts:[.12,.15,.18,.22,.27,.31,.37,.42,.48,.55,.61,.70],m:[['10 km','62:00','55:30'],['Puls u mirovanju','68','61'],['Oporavak pulsa, 1 min','18','27'],['Lagano trčanje, tempo','7:10','6:35']]},
-    {pts:[.22,.30,.28,.38,.43,.50,.47,.57,.62,.67,.72,.79],m:[['San, prosek','6,1 h','7,4 h'],['Energija, 1–10','5','8'],['Odrađeni treninzi u mesecu','8','15'],['Dani sa padom posle 15h','5','1']]}
-  ];
-  var line=$('#line'),area=$('#area'),dot=$('#dot'),mets=$('#metrics'),pill=$('.tabs .pill'),cur=0;
-  function xy(i,v){return [20+i*(300/11),140-v*115];}
-  function pathFor(p){var d='',i;for(i=0;i<p.length;i++){var a=xy(i,p[i]);if(i===0){d+='M'+a[0]+' '+a[1];}else{var b=xy(i-1,p[i-1]),cx=(a[0]+b[0])/2;d+=' C'+cx+' '+b[1]+' '+cx+' '+a[1]+' '+a[0]+' '+a[1];}}return d;}
-  function render(k,animate){
-    var s=sets[k], d=pathFor(s.pts), last=xy(11,s.pts[11]);
-    line.setAttribute('d',d); area.setAttribute('d',d+' L320 145 L20 145Z'); dot.setAttribute('cx',last[0]); dot.setAttribute('cy',last[1]);
-    if(animate && !reduce && line.getTotalLength){
-      var L=line.getTotalLength(); line.style.transition='none'; line.style.strokeDasharray=L; line.style.strokeDashoffset=L; line.getBoundingClientRect();
-      line.style.transition='stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)'; line.style.strokeDashoffset=0;
-      area.style.transition='none'; area.style.opacity=0; area.getBoundingClientRect(); area.style.transition='opacity 1s ease .8s'; area.style.opacity=1;
-      dot.style.transition='none'; dot.style.opacity=0; dot.getBoundingClientRect(); dot.style.transition='opacity .4s ease 1.4s'; dot.style.opacity=1;
-    }
-    var html=s.m.map(function(r){return '<div class="metric"><span>'+r[0]+'</span><b>'+r[1]+' → <i>'+r[2]+'</i></b></div>';}).join('');
-    if(animate && !reduce){mets.classList.add('swap');setTimeout(function(){mets.innerHTML=html;mets.getBoundingClientRect();mets.classList.remove('swap');},250);} else mets.innerHTML=html;
-  }
-  function selectTab(k){
-    cur=k; pill.style.transform='translateX(calc('+k+' * (100% + 6px)))';
-    $$('.tabs button').forEach(function(b,i){b.setAttribute('aria-selected',i===k?'true':'false');b.tabIndex=i===k?0:-1;});
-    render(k,true);
-  }
-  var auto=reduce?null:setInterval(function(){selectTab((cur+1)%3);},5200);
-  function stopAuto(){if(auto){clearInterval(auto);auto=null;}}
-  $$('.tabs button').forEach(function(b,i){
-    b.addEventListener('click',function(){stopAuto();selectTab(i);vib();});
-    b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){stopAuto();var n=(cur+(e.key==='ArrowRight'?1:2))%3;selectTab(n);$('#t'+n).focus();}});
-  });
-  render(0,true);
-  var chart=$('#chart'),vl=$('#vl'),hv=$('#hv'),tip=$('#tip');
-  function hoverAt(clientX){
-    var r=chart.getBoundingClientRect(), x=(clientX-r.left)/r.width*340, i=Math.max(0,Math.min(11,Math.round((x-20)/(300/11)))), p=xy(i,sets[cur].pts[i]);
-    vl.setAttribute('x1',p[0]);vl.setAttribute('x2',p[0]);hv.setAttribute('cx',p[0]);hv.setAttribute('cy',p[1]);
-    tip.textContent='Nedelja '+(i+1); tip.setAttribute('x',Math.max(2,Math.min(p[0]-22,282))); vl.style.opacity=hv.style.opacity=tip.style.opacity=1;
-  }
-  chart.addEventListener('mousemove',function(e){hoverAt(e.clientX);});
-  chart.addEventListener('click',function(e){stopAuto();hoverAt(e.clientX);});
-  chart.addEventListener('touchmove',function(e){stopAuto();hoverAt(e.touches[0].clientX);},{passive:true});
-  chart.addEventListener('mouseleave',function(){vl.style.opacity=hv.style.opacity=tip.style.opacity=0;});
-  // prevlačenje prstom menja prikaz napretka
-  var bx=null; $('.board').addEventListener('touchstart',function(e){bx=e.touches[0].clientX;},{passive:true});
-  $('.board').addEventListener('touchend',function(e){if(bx===null)return;var dx=e.changedTouches[0].clientX-bx;if(Math.abs(dx)>60&&!e.target.closest('.chart')){stopAuto();selectTab((cur+(dx<0?1:2))%3);}bx=null;},{passive:true});
-
-  // flip
-  $$('.flip').forEach(function(f){f.addEventListener('click',function(){var on=!f.classList.contains('on');f.classList.toggle('on',on);f.setAttribute('aria-pressed',on?'true':'false');vib();});});
-
-  // harmonike
-  function acc(sel){$$(sel+' > li > button.row-b').forEach(function(b){b.addEventListener('click',function(){var li=b.parentNode,o=!li.classList.contains('open');li.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');});});}
-  acc('#faq');
-
-  // kvadrati + tačkice na telefonu
-  var qs=$$('.q'),quad=$('#quad'),dots=$('#dots');
-  qs.forEach(function(q,i){
-    q.addEventListener('click',function(){var o=q.getAttribute('aria-expanded')!=='true';q.setAttribute('aria-expanded',o?'true':'false');q.classList.toggle('open',o);var h=q.querySelector('.open-hint');if(h)h.textContent=o?'Zatvori −':'Primer +';});
-    var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Kartica '+(i+1));d.addEventListener('click',function(){quad.scrollTo({left:q.offsetLeft-quad.offsetLeft-20,behavior:reduce?'auto':'smooth'});});dots.appendChild(d);
-  });
-  function markDot(){var c=quad.scrollLeft+quad.clientWidth/2,best=0,bd=1e9;qs.forEach(function(q,i){var m=q.offsetLeft-quad.offsetLeft+q.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;best=i;}});$$('button',dots).forEach(function(b,i){b.setAttribute('aria-current',i===best?'true':'false');});}
-  quad.addEventListener('scroll',markDot,{passive:true}); markDot();
-
-  // klizači: popuna
-  function fill(r){r.style.setProperty('--fill',((r.value-r.min)/(r.max-r.min)*100)+'%');}
-  $$('input[type=range]').forEach(function(r){fill(r);r.addEventListener('input',function(){fill(r);});});
-
-
-  // faze
-  var stepsEl=$('#steps'),stepBtns=$$('.step'),sk=0;
-  function setStep(k){sk=k;stepBtns.forEach(function(s,i){s.classList.toggle('cur',i===k);s.classList.toggle('done',i<k);s.setAttribute('aria-expanded',i===k?'true':'false');});stepsEl.style.setProperty('--p',(k/(stepBtns.length-1)).toFixed(3));$('#s-prev').disabled=k===0;$('#s-prev').style.opacity=k===0?.4:1;$('#s-next').textContent=k===stepBtns.length-1?'Na početak ↺':'Sledeća faza →';}
-  stepBtns.forEach(function(s,i){s.addEventListener('click',function(){setStep(i);});});
-  $('#s-prev').addEventListener('click',function(){if(sk>0)setStep(sk-1);});
-  $('#s-next').addEventListener('click',function(){setStep(sk<stepBtns.length-1?sk+1:0);});
-  setStep(0);
-
-
-  // cene
-  var bill=$('#bill'),mode='one';
-  function animNum(el,to){var from=+el.textContent||0,t0=null;if(reduce){el.textContent=to;return;}function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/600);k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
-  $$('#bill button').forEach(function(b){b.addEventListener('click',function(){
-    mode=b.getAttribute('data-bill');
-    $$('#bill button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    $$('.pv').forEach(function(p){animNum(p,+p.getAttribute('data-'+mode));});
-    $$('.pr').forEach(function(p){p.textContent=mode==='two'?p.getAttribute('data-two'):'';});
-    $$('.per').forEach(function(p){p.textContent=p.getAttribute('data-'+mode);});
-    vib();
-  });});
-  $$('[data-plan]').forEach(function(a){a.addEventListener('click',function(){var s=$('#f-paket');if(s){s.value=a.getAttribute('data-plan');s.dispatchEvent(new Event('change',{bubbles:true}));}});});
-
-  // forma
-  $$('#goal button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');vib();});});
-  $$('.contact-points button').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-f'));if(!el||el.offsetParent===null)return;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});setTimeout(function(){el.focus({preventScroll:true});},reduce?0:450);});});
-  var f=$('#forma'),done=$('#gotovo'),out=$('#tekst'),err=$('#greska');
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=function(id){return document.getElementById(id).value.trim();};
-    if(!v('f-ime')||!v('f-kontakt')){err.textContent='Upiši ime i kontakt, da znamo kome da se javimo.';err.hidden=false;document.getElementById(!v('f-ime')?'f-ime':'f-kontakt').focus();return;}
-    err.hidden=true;
-    var goals=$$('#goal button').filter(function(b){return b.getAttribute('aria-pressed')==='true';}).map(function(b){return b.textContent;});
-    var lines=['Prijava za NA FITNESS','','Ime: '+v('f-ime'),'Kontakt: '+v('f-kontakt')];
-    if(v('f-grad'))lines.push('Grad: '+v('f-grad'));
-    lines.push('Paket: '+v('f-paket'),'Trening: '+v('f-trening'),'Najvažnije: '+(goals.length?goals.join(', '):'nisam izabrala'));
-    if(v('f-poruka'))lines.push('','Poruka: '+v('f-poruka'));
-    out.textContent=lines.join('\n');
-    f.hidden=true; done.hidden=false; done.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
-  });
-  $('#izmeni').addEventListener('click',function(){done.hidden=true;f.hidden=false;});
-  var kb=$('#kopiraj');
-  kb.addEventListener('click',function(){
-    function sel(){var r=document.createRange();r.selectNodeContents(out);var s=window.getSelection();s.removeAllRanges();s.addRange(r);kb.textContent='Označeno, kopiraj ručno';}
-    try{navigator.clipboard.writeText(out.textContent).then(function(){kb.textContent='Kopirano ✓';vib();setTimeout(function(){kb.textContent='Kopiraj poruku';},2200);},sel);}catch(x){sel();}
-  });
-
-  // skrol
-  var nav=$('#nav'),prog=$('#prog'),top=$('#totop'),mcta=$('#mcta'),hero=$('#hero'),form=$('#prijava'),links=$$('.links a:not(.btn)'),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  function onScroll(){
-    var h=document.documentElement.scrollHeight-window.innerHeight, p=h>0?window.scrollY/h:0;
-    prog.style.transform='scaleX('+p+')'; top.style.setProperty('--sp',p.toFixed(3));
-    nav.classList.toggle('scrolled',window.scrollY>8); top.classList.toggle('show',window.scrollY>600);
-    var hb=hero.getBoundingClientRect().bottom, fr=form.getBoundingClientRect(), showM=hb<0 && fr.top>window.innerHeight*.9;
-    mcta.classList.toggle('show',showM); top.classList.toggle('lift',showM);
-    var mid=window.innerHeight*.35; links.forEach(function(a,i){var r=secs[i]&&secs[i].getBoundingClientRect();a.classList.toggle('active',!!r&&r.top<mid&&r.bottom>mid);});
-  }
-  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+  $('#pcopy').addEventListener('click',function(){var t=$('#pout').textContent,b=this;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Kopirano ✓';},function(){var r=document.createRange();r.selectNodeContents($('#pout'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Označeno, kopiraj';});});
+  if(location.hash==='#prijava')openModal();
 })();
 </script>
-
 </body>
 </html>

@@ -1,0 +1,1216 @@
+/* ==========================================================================
+   NA FITNESS × 180 - Kinetic 180 Motion, Interactive Process & Duo Studio
+   ========================================================================== */
+
+var VSL_URL = "";
+var CAL_URL = "";
+var MEDIA_CONFIG = {
+  videos: {
+    strength: "",
+    running1: "",
+    running2: "",
+  },
+  photos: {
+    natalija: [],
+    andjela: [],
+  },
+};
+
+document.documentElement.classList.add("js");
+
+(function () {
+  "use strict";
+
+  var $ = function (sel, root) {
+    return (root || document).querySelector(sel);
+  };
+  var $$ = function (sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  };
+  var clamp = function (v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  };
+  var lerp = function (a, b, t) {
+    return a + (b - a) * t;
+  };
+  var easeInOut = function (t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  };
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ------------------------------------------------------------------------
+     1. Drop-in Authentic Media Loader
+     ------------------------------------------------------------------------ */
+  Object.keys(MEDIA_CONFIG.videos).forEach(function (key) {
+    var src = MEDIA_CONFIG.videos[key];
+    if (!src) return;
+    var slot = $('[data-video-slot="' + key + '"]');
+    if (!slot) return;
+    var vid = document.createElement("video");
+    vid.src = src;
+    vid.autoplay = true;
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.setAttribute("aria-hidden", "true");
+    slot.insertBefore(vid, slot.firstChild);
+    slot.classList.add("has-video");
+    var art = $(".motion-card-art", slot);
+    if (art) art.hidden = true;
+  });
+
+  function mountPhotoIntoFrame(slot, src, altText) {
+    if (!slot || !src) return;
+    var existingImg = $("img", slot);
+    if (existingImg) {
+      existingImg.src = src;
+      existingImg.alt = altText || existingImg.alt;
+    } else {
+      var img = document.createElement("img");
+      img.src = src;
+      img.alt = altText || slot.getAttribute("data-alt") || "";
+      img.loading = "lazy";
+      slot.insertBefore(img, slot.firstChild);
+    }
+    var ph = $(".fg-placeholder", slot);
+    if (ph) ph.hidden = true;
+    slot.classList.add("has-photo");
+  }
+
+  Object.keys(MEDIA_CONFIG.photos).forEach(function (key) {
+    var val = MEDIA_CONFIG.photos[key];
+    if (Array.isArray(val)) {
+      var list = val.filter(Boolean);
+      if (!list.length) return;
+      var gallery = $('[data-founder-gallery="' + key + '"]');
+      var frames = [
+        $('[data-photo-slot="' + key + '-1"]'),
+        $('[data-photo-slot="' + key + '-2"]'),
+        $('[data-photo-slot="' + key + '-3"]'),
+      ];
+      list.forEach(function (item, idx) {
+        if (!frames[idx]) return;
+        var src = typeof item === "string" ? item : item.src;
+        var alt = typeof item === "object" && item.alt ? item.alt : frames[idx].getAttribute("data-alt");
+        var caption = typeof item === "object" && item.caption ? item.caption : "";
+        mountPhotoIntoFrame(frames[idx], src, alt);
+        if (caption) {
+          var tag = $(".fg-tag", frames[idx]);
+          if (tag) tag.textContent = caption;
+          frames[idx].setAttribute("data-caption", caption);
+        }
+      });
+      if (gallery && list.length === 2 && frames[2]) {
+        frames[2].hidden = true;
+        gallery.classList.add("is-pair");
+      }
+      return;
+    }
+    if (typeof val === "string" && val) {
+      var slot = $('[data-photo-slot="' + key + '"]') || $('[data-photo-slot="' + key + '-1"]');
+      mountPhotoIntoFrame(slot, val, slot && slot.getAttribute("data-alt"));
+    }
+  });
+
+  /* Interactive click-to-feature swap inside Natalija & Anđela photo galleries */
+  $$("[data-founder-gallery]").forEach(function (gallery) {
+    var mainFrame = $(".fg-main", gallery);
+    var subFrames = $$(".fg-sub", gallery);
+    if (!mainFrame || !subFrames.length) return;
+
+    subFrames.forEach(function (sub) {
+      sub.addEventListener("click", function () {
+        mainFrame.classList.add("is-swapping");
+        sub.classList.add("is-swapping");
+
+        setTimeout(function () {
+          var mainImg = $("img", mainFrame);
+          var subImg = $("img", sub);
+          var mainPh = $(".fg-placeholder", mainFrame);
+          var subPh = $(".fg-placeholder", sub);
+          var mainTag = $(".fg-tag", mainFrame);
+          var subTag = $(".fg-tag", sub);
+
+          if (mainImg && subImg) {
+            var tmpSrc = mainImg.src;
+            var tmpAlt = mainImg.alt;
+            mainImg.src = subImg.src;
+            mainImg.alt = subImg.alt;
+            subImg.src = tmpSrc;
+            subImg.alt = tmpAlt;
+          } else if (mainImg && !subImg) {
+            sub.insertBefore(mainImg, sub.firstChild);
+            if (subPh) subPh.hidden = true;
+            if (mainPh) mainPh.hidden = false;
+            mainFrame.classList.remove("has-photo");
+            sub.classList.add("has-photo");
+          } else if (!mainImg && subImg) {
+            mainFrame.insertBefore(subImg, mainFrame.firstChild);
+            if (mainPh) mainPh.hidden = true;
+            if (subPh) subPh.hidden = false;
+            mainFrame.classList.add("has-photo");
+            sub.classList.remove("has-photo");
+          } else if (mainPh && subPh) {
+            var tmpHtml = mainPh.innerHTML;
+            var tmpCls = mainPh.className;
+            mainPh.innerHTML = subPh.innerHTML;
+            mainPh.className = subPh.className;
+            subPh.innerHTML = tmpHtml;
+            subPh.className = tmpCls;
+          }
+
+          if (mainTag && subTag) {
+            var tmpTag = mainTag.textContent;
+            mainTag.textContent = subTag.textContent;
+            subTag.textContent = tmpTag;
+          }
+
+          mainFrame.classList.remove("is-swapping");
+          sub.classList.remove("is-swapping");
+        }, 150);
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     2. Signature 3D 180° Turning-Point Hero Card (Real 0° -> 180° Flip)
+     ------------------------------------------------------------------------ */
+  var heroTurn = $("#hero-turn");
+  var heroTurnTilt = $("#hero-turn-tilt");
+  var turnSetBtns = $$("[data-turn-set]", heroTurn);
+  var turnToggleBtns = $$("[data-turn-toggle]", heroTurn);
+  var htDegFront = $("#ht-deg-front");
+  var isZeroSide = false;
+
+  function animateFrontDegree(from, to, duration) {
+    if (!htDegFront) return;
+    if (reducedMotion) {
+      htDegFront.textContent = to + "°";
+      return;
+    }
+    var start = performance.now();
+    (function tick(now) {
+      var k = clamp((now - start) / duration, 0, 1);
+      var eased = 1 - Math.pow(1 - k, 3);
+      htDegFront.textContent = Math.round(from + (to - from) * eased) + "°";
+      if (k < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  function setTurnSide(zeroMode, skipAnim) {
+    if (!heroTurn) return;
+    isZeroSide = Boolean(zeroMode);
+    if (skipAnim) heroTurn.classList.add("is-instant");
+    heroTurn.classList.toggle("is-zero", isZeroSide);
+    turnSetBtns.forEach(function (btn) {
+      var targetZero = btn.getAttribute("data-turn-set") === "0";
+      var active = targetZero === isZeroSide;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (skipAnim) {
+      heroTurn.getBoundingClientRect();
+      heroTurn.classList.remove("is-instant");
+    } else if (!isZeroSide) {
+      animateFrontDegree(0, 180, 900);
+      heroTurn.classList.remove("is-drawn");
+      setTimeout(function () {
+        if (!isZeroSide) heroTurn.classList.add("is-drawn");
+      }, 280);
+    }
+  }
+
+  if (heroTurn) {
+    if (reducedMotion) {
+      setTurnSide(false, true);
+      heroTurn.classList.add("is-drawn");
+    } else {
+      // Start cleanly on 0° face for one beat, then perform a true 180° 3D turn onto Program 180
+      setTurnSide(true, true);
+      setTimeout(function () {
+        setTurnSide(false, false);
+      }, 520);
+    }
+
+    turnSetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetZero = btn.getAttribute("data-turn-set") === "0";
+        if (targetZero !== isZeroSide) {
+          setTurnSide(targetZero, false);
+        }
+      });
+    });
+
+    turnToggleBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setTurnSide(!isZeroSide, false);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Interactive Cursor Sheen, 3D Tilt & Directional Button Fill Wave
+     ------------------------------------------------------------------------ */
+  if (finePointer && !reducedMotion) {
+    $$(".btn").forEach(function (btn) {
+      btn.addEventListener("pointerenter", function (e) {
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty("--bx", e.clientX - r.left + "px");
+        btn.style.setProperty("--by", e.clientY - r.top + "px");
+      });
+    });
+
+    $$(".hero-turn-face, .motion-card, .process-stage, .founder-spread").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - r.left + "px");
+        card.style.setProperty("--my", e.clientY - r.top + "px");
+      });
+    });
+
+    if (heroTurnTilt) {
+      heroTurnTilt.addEventListener("pointermove", function (e) {
+        var r = heroTurnTilt.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        heroTurnTilt.style.transform =
+          "rotateX(" + (-ny * 4.5).toFixed(2) + "deg) rotateY(" + (nx * 5.5).toFixed(2) + "deg)";
+      });
+      heroTurnTilt.addEventListener("pointerleave", function () {
+        heroTurnTilt.style.transform = "";
+      });
+    }
+
+    var weekPhone = $("#week-iphone");
+    if (weekPhone) {
+      weekPhone.addEventListener("pointermove", function (e) {
+        var r = weekPhone.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        weekPhone.style.transform =
+          "rotateX(" + (-ny * 7).toFixed(2) + "deg) rotateY(" + (nx * 9).toFixed(2) + "deg)";
+      });
+      weekPhone.addEventListener("pointerleave", function () {
+        weekPhone.style.transform = "";
+      });
+    }
+  }
+
+  /* Interactive Day Strip inside Week Overview iPhone */
+  var dayBtns = $$(".app-day");
+  var todayItems = $$("#today-list .today-item");
+  dayBtns.forEach(function (dayBtn) {
+    dayBtn.addEventListener("click", function () {
+      dayBtns.forEach(function (d) {
+        d.classList.toggle("today", d === dayBtn);
+      });
+      var focusIdx = parseInt(dayBtn.getAttribute("data-day-focus") || "0", 10);
+      todayItems.forEach(function (item, idx) {
+        item.classList.toggle("active-card", idx === focusIdx);
+      });
+    });
+  });
+
+  /* Interactive 180° Flip Cards (Click & Keyboard Support alongside Hover) */
+  $$(".flip-card").forEach(function (card) {
+    function toggleFlip() {
+      var flipped = !card.classList.contains("flipped");
+      card.classList.toggle("flipped", flipped);
+      card.setAttribute("aria-pressed", flipped ? "true" : "false");
+    }
+    card.addEventListener("click", toggleFlip);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+  });
+
+  /* Replayable Calligraphic 180 Signature Stroke in Final CTA */
+  var sig180 = $("#sig-180");
+  if (sig180 && !reducedMotion) {
+    var sigPath = $(".sig-180-path", sig180);
+    sig180.addEventListener("click", function () {
+      if (!sigPath) return;
+      sigPath.style.transition = "none";
+      sigPath.style.strokeDashoffset = "1000";
+      sigPath.getBoundingClientRect();
+      sigPath.style.transition = "";
+      sigPath.style.strokeDashoffset = "0";
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Scroll-Driven & Clickable Process Console (Chapter 4 - Kako radimo)
+     ------------------------------------------------------------------------ */
+  var processTrack = $("#process-scroll-track");
+  var processConsole = $("#process-console");
+  var updateProcessOnScroll = function () {};
+
+  if (processConsole) {
+    var processNav = $(".process-nav", processConsole);
+    var pStepBtns = $$(".p-step-btn", processConsole);
+    var pPanes = $$(".p-stage-pane", processConsole);
+    var pDots = $$(".p-dot", processConsole);
+    var pPrev = $("#p-prev");
+    var pNext = $("#p-next");
+    var activePStep = 0;
+
+    function setProcessStep(idx) {
+      var nextIdx = (idx + pPanes.length) % pPanes.length;
+      if (nextIdx === activePStep && pPanes[nextIdx].classList.contains("active")) return;
+      activePStep = nextIdx;
+      if (processNav) {
+        processNav.style.setProperty("--step-idx", String(activePStep));
+      }
+      pStepBtns.forEach(function (btn, i) {
+        var on = i === activePStep;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      pPanes.forEach(function (pane, i) {
+        pane.classList.toggle("active", i === activePStep);
+      });
+      pDots.forEach(function (dot, i) {
+        dot.classList.toggle("active", i === activePStep);
+      });
+    }
+
+    function jumpToProcessStep(idx) {
+      var targetIdx = (idx + pPanes.length) % pPanes.length;
+      if (processTrack && window.innerWidth >= 961 && !reducedMotion) {
+        var top = processTrack.getBoundingClientRect().top + window.scrollY;
+        var scrollable = Math.max(1, processTrack.offsetHeight - window.innerHeight);
+        var ratio = (targetIdx + 0.18) / pPanes.length;
+        window.scrollTo({
+          top: top + scrollable * clamp(ratio, 0, 0.96),
+          behavior: "smooth",
+        });
+      }
+      setProcessStep(targetIdx);
+    }
+
+    updateProcessOnScroll = function () {
+      if (!processTrack || window.innerWidth < 961 || reducedMotion) return;
+      var rect = processTrack.getBoundingClientRect();
+      var scrollable = Math.max(1, rect.height - window.innerHeight);
+      var p = clamp(-rect.top / scrollable, 0, 1);
+      if (processNav) {
+        processNav.style.setProperty("--p-scroll", p.toFixed(4));
+      }
+      var step = Math.min(pPanes.length - 1, Math.floor(p * pPanes.length));
+      if (step !== activePStep) {
+        setProcessStep(step);
+      }
+    };
+
+    pStepBtns.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        jumpToProcessStep(i);
+      });
+    });
+
+    pDots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () {
+        jumpToProcessStep(i);
+      });
+    });
+
+    if (pPrev) {
+      pPrev.addEventListener("click", function () {
+        jumpToProcessStep(activePStep - 1);
+      });
+    }
+    if (pNext) {
+      pNext.addEventListener("click", function () {
+        jumpToProcessStep(activePStep + 1);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Creative "Jedna situacija, dva ugla" Live Coaching Board (Chapter 5)
+     ------------------------------------------------------------------------ */
+  var SCENARIOS = [
+    {
+      natalija:
+        "Proveravam unos proteina i energije za tvoju kilometražu i uvodim ciljanu podršku za oporavak tetiva i zglobova.",
+      andjela:
+        "Smanjujemo brze deonice, dodajemo snagu za kvadriceps, kukove i listove i podešavamo obim trčanja da zglob ojača.",
+      result:
+        "Vraćaš se trčanju bez straha od novih pauza.",
+    },
+    {
+      natalija:
+        "Pre puta prolazimo jednostavne izbore za restoran i aerodrom - dovoljno proteina i mirno varenje, bez krivice.",
+      andjela:
+        "U aplikaciju stižu kratki treninzi od 25 min za hotelsku sobu ili salu, dovoljno da snaga i kondicija ne padnu.",
+      result:
+        "Vraćaš se sa puta u ritmu, bez kretanja od nule.",
+    },
+    {
+      natalija:
+        "Podižemo proteine, slažemo večeru da ne budi šećer noću i biramo suplemente za san po tvojim nalazima.",
+      andjela:
+        "Menjamo odnos teških i lakih dana: jasan stimulus za kosti i mišiće 2-3× nedeljno, bez iscrpljivanja.",
+      result:
+        "Spavaš mirnije i budiš se bistrije glave.",
+    },
+    {
+      natalija:
+        "Spajam nalaze (insulin, štitna, gvožđe, vitamin D) sa dnevnikom ishrane, pa odmah vidimo odakle dolazi umor.",
+      andjela:
+        "Čitam san, puls u miru i GPX/FIT podatke sa sata i prevodim ih u jasnu odluku da li pojačavamo ili spuštamo obim.",
+      result:
+        "Brojke koje već skupljaš napokon rade za tebe.",
+    },
+    {
+      natalija:
+        "Planiramo gorivo za duge treninge i dan trke unapred, uz dovoljno proteina za snagu leđa i trupa.",
+      andjela:
+        "Spajam progresiju za prvi zgib sa pametnim ciklusom trčanja da jedno drugo pojačava umesto da te umara.",
+      result:
+        "U istoj sezoni radiš zgib bez gume i prolaziš cilj trke jača.",
+    },
+  ];
+
+  var angleBtns = $$(".angle-btn");
+  var angleBoard = $("#angle-board");
+  var angleNat = $("#angle-natalija");
+  var angleAnd = $("#angle-andjela");
+  var angleRes = $("#angle-result");
+
+  if (angleBtns.length && angleBoard) {
+    angleBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-scenario") || "0", 10);
+        var data = SCENARIOS[idx];
+        if (!data) return;
+
+        angleBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+
+        angleBoard.classList.add("swapping");
+        setTimeout(function () {
+          if (angleNat) angleNat.textContent = data.natalija;
+          if (angleAnd) angleAnd.textContent = data.andjela;
+          if (angleRes) angleRes.textContent = data.result;
+          angleBoard.classList.remove("swapping");
+        }, 170);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Fluid Section-to-Section Sheet Transitions, Scroll Reveals & Week Rings
+     ------------------------------------------------------------------------ */
+  var sheets = $$(".sec-sheet");
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    var sheetIo = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("sheet-in");
+            sheetIo.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.04, rootMargin: "0px 0px -6% 0px" }
+    );
+    sheets.forEach(function (sec) {
+      sheetIo.observe(sec);
+    });
+
+    var rvIo = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            rvIo.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
+    $$(".rv").forEach(function (el) {
+      rvIo.observe(el);
+    });
+  } else {
+    sheets.forEach(function (sec) {
+      sec.classList.add("sheet-in");
+    });
+    $$(".rv").forEach(function (el) {
+      el.classList.add("in");
+    });
+  }
+
+  var ringEls = $$("[data-ring-pct]");
+  function fillRings() {
+    ringEls.forEach(function (circle) {
+      var r = parseFloat(circle.getAttribute("r")) || 40;
+      var pct = parseFloat(circle.getAttribute("data-ring-pct")) || 0;
+      var c = 2 * Math.PI * r;
+      circle.style.strokeDasharray = String(c);
+      circle.style.strokeDashoffset = String(c * (1 - clamp(pct, 0, 1)));
+    });
+  }
+
+  var ringsHost = $("#week-rings-card");
+  if (ringsHost && !reducedMotion && "IntersectionObserver" in window) {
+    ringEls.forEach(function (circle) {
+      var r = parseFloat(circle.getAttribute("r")) || 40;
+      var c = 2 * Math.PI * r;
+      circle.style.strokeDasharray = String(c);
+      circle.style.strokeDashoffset = String(c);
+    });
+    var ringIo = new IntersectionObserver(
+      function (entries) {
+        if (entries[0].isIntersecting) {
+          requestAnimationFrame(fillRings);
+          ringIo.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    ringIo.observe(ringsHost);
+  } else {
+    fillRings();
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Light-First Navigation: Scroll Progress & Dark Section Detection
+     ------------------------------------------------------------------------ */
+  var nav = $("#nav");
+  var prog = $("#prog");
+  var navLinks = $$('.nav-links a[href^="#"]');
+  var darkSections = $$(".dark-sec, .cinema-stage");
+
+  function updateChrome() {
+    var doc = document.documentElement;
+    var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (prog) {
+      prog.style.transform = "scaleX(" + clamp(window.scrollY / maxScroll, 0, 1) + ")";
+    }
+
+    var navProbeY = 37;
+    var onDark = darkSections.some(function (sec) {
+      var r = sec.getBoundingClientRect();
+      return r.top <= navProbeY && r.bottom >= navProbeY;
+    });
+    if (nav) nav.classList.toggle("on-dark", onDark);
+    if (prog) prog.classList.toggle("on-dark", onDark);
+
+    var mid = window.innerHeight * 0.35;
+    navLinks.forEach(function (a) {
+      var target = $(a.getAttribute("href"));
+      if (!target) return;
+      var r = target.getBoundingClientRect();
+      a.classList.toggle("active", r.top <= mid && r.bottom > mid);
+    });
+  }
+
+  /* Mobile Menu */
+  var burger = $("#burger");
+  var msheet = $("#msheet");
+  function setMenu(open) {
+    if (!burger || !msheet) return;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    msheet.classList.toggle("open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (burger && msheet) {
+    burger.addEventListener("click", function () {
+      setMenu(burger.getAttribute("aria-expanded") !== "true");
+    });
+    $$("a", msheet).forEach(function (a) {
+      a.addEventListener("click", function () {
+        setMenu(false);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Spring-Damped Cinematic Scroll-Driven 3D iPhone Stage
+     ------------------------------------------------------------------------ */
+  var track = $("#cinema-track");
+  var rig = $("#phone-rig");
+  var screenViews = $$(".screen-view");
+  var storyPanels = $$(".story-panel");
+  var chapBtns = $$(".chap-btn");
+  var mobileTabs = $$(".m-tab");
+  var callouts = $("#stage-callouts");
+  var phoneNavItems = $$(".stage-nav-it");
+  var bigMetricEl = $("#big-1rm");
+  var metricAnimated = false;
+  var currentScene = 0;
+
+  var KEYFRAMES = [
+    { p: 0.0, px: 195, py: 18, rx: 22, ry: -24, rz: 10, sc: 0.96 },
+    { p: 0.14, px: 120, py: 0, rx: 10, ry: -14, rz: 3, sc: 1.04 },
+    { p: 0.25, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
+    { p: 0.48, px: 195, py: 0, rx: 6, ry: -12, rz: 0, sc: 1.0 },
+    { p: 0.56, px: -195, py: 0, rx: 6, ry: 14, rz: -1, sc: 1.0 },
+    { p: 0.74, px: -195, py: 0, rx: 6, ry: 12, rz: 0, sc: 1.0 },
+    { p: 0.82, px: -205, py: 0, rx: 4, ry: 12, rz: 0, sc: 0.99 },
+    { p: 1.0, px: -205, py: 0, rx: 3, ry: 10, rz: 0, sc: 0.99 },
+  ];
+
+  var curPose = { px: 195, py: 18, rx: 22, ry: -24, rz: 10, sc: 0.96 };
+  var tgtPose = { px: 195, py: 18, rx: 22, ry: -24, rz: 10, sc: 0.96 };
+  var springRunning = false;
+
+  function animateBigMetric() {
+    if (!bigMetricEl || metricAnimated) return;
+    metricAnimated = true;
+    if (reducedMotion) {
+      bigMetricEl.innerHTML = '72,5<span>kg</span>';
+      return;
+    }
+    var start = performance.now();
+    var from = 58.0;
+    var to = 72.5;
+    var duration = 900;
+    (function tick(now) {
+      var k = clamp((now - start) / duration, 0, 1);
+      var eased = 1 - Math.pow(1 - k, 3);
+      var val = (from + (to - from) * eased).toFixed(1).replace(".", ",");
+      bigMetricEl.innerHTML = val + "<span>kg</span>";
+      if (k < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  function setScene(index) {
+    currentScene = index;
+    screenViews.forEach(function (el, i) {
+      el.classList.toggle("active", i === index);
+    });
+    storyPanels.forEach(function (el, i) {
+      el.classList.toggle("active", i === index);
+    });
+    chapBtns.forEach(function (btn, i) {
+      btn.classList.toggle("active", i === index);
+      btn.setAttribute("aria-current", i === index ? "step" : "false");
+    });
+    mobileTabs.forEach(function (tab, i) {
+      tab.classList.toggle("active", i === index);
+      tab.setAttribute("aria-selected", i === index ? "true" : "false");
+    });
+    phoneNavItems.forEach(function (it, i) {
+      it.classList.toggle("on", i === index);
+    });
+    if (index === 3) {
+      animateBigMetric();
+    }
+  }
+
+  function sampleKeyframes(p) {
+    var scaleX = clamp((window.innerWidth - 1024) / 380, 0.72, 1.05);
+    for (var i = 0; i < KEYFRAMES.length - 1; i++) {
+      var a = KEYFRAMES[i];
+      var b = KEYFRAMES[i + 1];
+      if (p >= a.p && p <= b.p) {
+        var local = b.p === a.p ? 0 : easeInOut((p - a.p) / (b.p - a.p));
+        return {
+          px: lerp(a.px, b.px, local) * scaleX,
+          py: lerp(a.py, b.py, local),
+          rx: lerp(a.rx, b.rx, local),
+          ry: lerp(a.ry, b.ry, local),
+          rz: lerp(a.rz, b.rz, local),
+          sc: lerp(a.sc, b.sc, local),
+        };
+      }
+    }
+    var last = KEYFRAMES[KEYFRAMES.length - 1];
+    return {
+      px: last.px * scaleX,
+      py: last.py,
+      rx: last.rx,
+      ry: last.ry,
+      rz: last.rz,
+      sc: last.sc,
+    };
+  }
+
+  function applyPose(pose) {
+    if (!rig) return;
+    rig.style.setProperty("--px", pose.px.toFixed(2) + "px");
+    rig.style.setProperty("--py", pose.py.toFixed(2) + "px");
+    rig.style.setProperty("--rx", pose.rx.toFixed(2) + "deg");
+    rig.style.setProperty("--ry", pose.ry.toFixed(2) + "deg");
+    rig.style.setProperty("--rz", pose.rz.toFixed(2) + "deg");
+    rig.style.setProperty("--sc", pose.sc.toFixed(4));
+  }
+
+  function stepSpring() {
+    var ease = 0.14;
+    var diff = 0;
+    ["px", "py", "rx", "ry", "rz", "sc"].forEach(function (k) {
+      var d = tgtPose[k] - curPose[k];
+      curPose[k] += d * ease;
+      diff += Math.abs(d);
+    });
+    applyPose(curPose);
+    if (diff > 0.08) {
+      requestAnimationFrame(stepSpring);
+    } else {
+      curPose = {
+        px: tgtPose.px,
+        py: tgtPose.py,
+        rx: tgtPose.rx,
+        ry: tgtPose.ry,
+        rz: tgtPose.rz,
+        sc: tgtPose.sc,
+      };
+      applyPose(curPose);
+      springRunning = false;
+    }
+  }
+
+  function updateCinemaTarget(immediate) {
+    if (!track || !rig || window.innerWidth < 1024 || reducedMotion) return;
+    var rect = track.getBoundingClientRect();
+    var scrollable = Math.max(1, rect.height - window.innerHeight);
+    var p = clamp(-rect.top / scrollable, 0, 1);
+
+    tgtPose = sampleKeyframes(p);
+    if (immediate) {
+      curPose = {
+        px: tgtPose.px,
+        py: tgtPose.py,
+        rx: tgtPose.rx,
+        ry: tgtPose.ry,
+        rz: tgtPose.rz,
+        sc: tgtPose.sc,
+      };
+      applyPose(curPose);
+    } else if (!springRunning) {
+      springRunning = true;
+      requestAnimationFrame(stepSpring);
+    }
+
+    var sceneIdx = p < 0.26 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
+    if (sceneIdx !== currentScene) {
+      setScene(sceneIdx);
+    }
+
+    if (callouts) {
+      callouts.classList.toggle("active", p > 0.06 && p < 0.23);
+    }
+  }
+
+  var CHAPTER_TARGETS = [0.12, 0.36, 0.64, 0.9];
+  chapBtns.forEach(function (btn, i) {
+    btn.addEventListener("click", function () {
+      if (!track || window.innerWidth < 1024 || reducedMotion) {
+        setScene(i);
+        return;
+      }
+      var top = track.getBoundingClientRect().top + window.scrollY;
+      var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({
+        top: top + scrollable * CHAPTER_TARGETS[i],
+        behavior: "smooth",
+      });
+    });
+  });
+
+  mobileTabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      setScene(i);
+    });
+  });
+
+  /* Interactive Set Checkboxes inside WorkoutLogger */
+  var restReadout = $("#wl-rest-time");
+  var restSeconds = 105;
+  var restInterval = null;
+
+  function formatSec(s) {
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function startRestTimer() {
+    if (!restReadout) return;
+    if (restInterval) clearInterval(restInterval);
+    restSeconds = 120;
+    restReadout.textContent = formatSec(restSeconds);
+    restInterval = setInterval(function () {
+      restSeconds = Math.max(0, restSeconds - 1);
+      restReadout.textContent = restSeconds === 0 ? "Gotovo" : formatSec(restSeconds);
+      if (restSeconds === 0) {
+        clearInterval(restInterval);
+        restInterval = null;
+      }
+    }, 1000);
+  }
+
+  $$(".wl-chk").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var on = !btn.classList.contains("on");
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var row = btn.closest(".wl-row");
+      if (row) row.classList.toggle("done", on);
+      if (on) startRestTimer();
+    });
+  });
+
+  setScene(0);
+
+  var rafPending = false;
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () {
+      rafPending = false;
+      updateChrome();
+      updateCinemaTarget(false);
+      updateProcessOnScroll();
+    });
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener(
+    "resize",
+    function () {
+      updateChrome();
+      updateCinemaTarget(true);
+      updateProcessOnScroll();
+    },
+    { passive: true }
+  );
+  updateChrome();
+  updateCinemaTarget(true);
+  updateProcessOnScroll();
+
+  /* ------------------------------------------------------------------------
+     9. Hero VSL Player
+     ------------------------------------------------------------------------ */
+  var vslPlay = $("#vsl-play");
+  var vslBox = $("#vsl");
+  var vslLen = $("#vsl-len");
+
+  if (!VSL_URL && vslLen) {
+    vslLen.textContent = "Video uskoro";
+  }
+
+  if (vslPlay && vslBox) {
+    vslPlay.addEventListener("click", function () {
+      if (!VSL_URL) {
+        openModal();
+        return;
+      }
+      if (/\.mp4(\?|$)/i.test(VSL_URL)) {
+        var v = document.createElement("video");
+        v.src = VSL_URL;
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        vslBox.innerHTML = "";
+        vslBox.appendChild(v);
+      } else {
+        var f = document.createElement("iframe");
+        f.src = VSL_URL;
+        f.allow = "autoplay; fullscreen; picture-in-picture";
+        f.allowFullscreen = true;
+        f.title = "NA FITNESS × 180 video";
+        vslBox.innerHTML = "";
+        vslBox.appendChild(f);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Interactive Saradnja Plan Selector (3 meseca / 6 meseci)
+     ------------------------------------------------------------------------ */
+  var selectedPlan = "6 meseci (750 € ili 2× 375 €)";
+  var planCards = $$(".plan-card");
+  planCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      selectedPlan = card.getAttribute("data-plan") || selectedPlan;
+      planCards.forEach(function (c) {
+        var on = c === card;
+        c.classList.toggle("selected", on);
+        c.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     11. Smooth Accessible FAQ Accordion
+     ------------------------------------------------------------------------ */
+  $$(".faq-item").forEach(function (det) {
+    var summary = $("summary", det);
+    var ans = $(".faq-ans", det);
+    if (!summary || !ans) return;
+    summary.addEventListener("click", function (e) {
+      if (reducedMotion) return;
+      e.preventDefault();
+      if (det.open) {
+        ans.style.height = ans.scrollHeight + "px";
+        requestAnimationFrame(function () {
+          ans.style.height = "0px";
+        });
+        setTimeout(function () {
+          det.open = false;
+          ans.style.height = "";
+        }, 340);
+      } else {
+        $$(".faq-item[open]").forEach(function (other) {
+          if (other !== det) {
+            var os = $("summary", other);
+            if (os) os.click();
+          }
+        });
+        det.open = true;
+        var targetH = ans.scrollHeight;
+        ans.style.height = "0px";
+        requestAnimationFrame(function () {
+          ans.style.height = targetH + "px";
+        });
+        setTimeout(function () {
+          ans.style.height = "";
+        }, 350);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     12. Preserved Multi-Step Application Modal (#prijava)
+     ------------------------------------------------------------------------ */
+  var modal = $("#prijava");
+  var form = $("#pform");
+  var steps = $$(".q", form);
+  var backBtn = $("#pback");
+  var nextBtn = $("#pnext");
+  var bar = $("#pbar");
+  var errEl = $("#perr");
+  var doneEl = $("#pdone");
+  var doneMsg = $("#pdone-msg");
+  var pcal = $("#pcal");
+  var pfallback = $("#pfallback");
+  var pout = $("#pout");
+  var pcopy = $("#pcopy");
+  var stepIdx = 0;
+  var lastFocused = null;
+
+  function showStep(i) {
+    stepIdx = i;
+    steps.forEach(function (s, j) {
+      s.hidden = j !== i;
+    });
+    if (backBtn) backBtn.hidden = i === 0;
+    if (nextBtn) {
+      nextBtn.innerHTML =
+        i === steps.length - 1
+          ? 'Pošalji prijavu <span class="arr" aria-hidden="true">→</span>'
+          : 'Dalje <span class="arr" aria-hidden="true">→</span>';
+    }
+    if (bar) {
+      bar.style.width = ((i + 1) / steps.length) * 100 + "%";
+    }
+    if (errEl) errEl.hidden = true;
+  }
+
+  function openModal(prefill) {
+    if (!modal || !form) return;
+    lastFocused = document.activeElement;
+    if (prefill) {
+      if (prefill.ime) $("#p-ime").value = prefill.ime;
+      if (prefill.email) $("#p-email").value = prefill.email;
+    }
+    form.hidden = false;
+    if (doneEl) doneEl.hidden = true;
+    var barWrap = $(".bar", modal);
+    if (barWrap) barWrap.hidden = false;
+    var skipFirst =
+      prefill && prefill.ime && prefill.email && /.+@.+\..+/.test(prefill.email);
+    showStep(skipFirst ? 1 : 0);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(function () {
+      var firstField = steps[stepIdx].querySelector("input, button, textarea");
+      if (firstField) firstField.focus();
+    }, 200);
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus();
+    }
+  }
+
+  $$("[data-apply]").forEach(function (trigger) {
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
+      setMenu(false);
+      openModal();
+    });
+  });
+
+  $$("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", closeModal);
+  });
+
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && modal.classList.contains("open")) {
+      closeModal();
+    }
+  });
+
+  $$("form.mini-form").forEach(function (mini) {
+    mini.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ime = mini.ime ? mini.ime.value.trim() : "";
+      var email = mini.email ? mini.email.value.trim() : "";
+      openModal({ ime: ime, email: email });
+    });
+  });
+
+  $$(".opts", form).forEach(function (group) {
+    var multi = group.hasAttribute("data-multi");
+    $$("button", group).forEach(function (btn) {
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () {
+        if (!multi) {
+          $$("button", group).forEach(function (other) {
+            other.setAttribute("aria-pressed", "false");
+          });
+        }
+        var nextState = btn.getAttribute("aria-pressed") === "true" && multi ? "false" : "true";
+        btn.setAttribute("aria-pressed", nextState);
+      });
+    });
+  });
+
+  function picked(group) {
+    return $$('button[aria-pressed="true"]', group).map(function (b) {
+      return b.textContent;
+    });
+  }
+
+  function validateStep(i) {
+    if (i === 0) {
+      if (!$("#p-ime").value.trim()) return "Upiši ime i prezime.";
+      if (!/.+@.+\..+/.test($("#p-email").value.trim())) {
+        return "Upiši ispravan email da bismo mogle da ti potvrdimo termin.";
+      }
+    }
+    if (i === 1 || i === 2 || i === 4) {
+      var missing = $$(".opts", steps[i]).some(function (g) {
+        return !picked(g).length;
+      });
+      if (missing) return "Izaberi odgovor da bismo nastavile.";
+    }
+    return "";
+  }
+
+  if (backBtn) {
+    backBtn.addEventListener("click", function () {
+      if (stepIdx > 0) showStep(stepIdx - 1);
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = validateStep(stepIdx);
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+        return;
+      }
+      if (stepIdx < steps.length - 1) {
+        showStep(stepIdx + 1);
+        return;
+      }
+      var ime = $("#p-ime").value.trim();
+      var email = $("#p-email").value.trim();
+      var kon = $("#p-kontakt").value.trim();
+      var lines = [
+        "Prijava za NA FITNESS · Program 180",
+        "Ime: " + ime,
+        "Email: " + email,
+        "Interesovanje: " + selectedPlan,
+      ];
+      if (kon) lines.push("Kontakt: " + kon);
+      $$(".opts", form).forEach(function (g) {
+        lines.push(g.getAttribute("data-name") + ": " + picked(g).join(", "));
+      });
+      var koc = $("#p-kocnica").value.trim();
+      if (koc) lines.push("Šta me je kočilo: " + koc);
+      var text = lines.join("\n");
+
+      form.hidden = true;
+      var barWrap = $(".bar", modal);
+      if (barWrap) barWrap.hidden = true;
+      doneEl.hidden = false;
+      pout.textContent = text;
+
+      var investGroup = $('[data-name="Ulaganje"]', form);
+      var notPriority = investGroup && picked(investGroup).join("").indexOf("nije prioritet") > -1;
+      if (notPriority) {
+        doneMsg.textContent =
+          "Hvala na iskrenosti. Možeš i dalje da zakažeš razgovor, a možeš i da nas pratiš na Instagramu dok ne dođe pravi trenutak.";
+      }
+
+      if (CAL_URL) {
+        var u = new URL(CAL_URL);
+        u.searchParams.set("name", ime);
+        u.searchParams.set("email", email);
+        u.searchParams.set(/calendly\.com/.test(CAL_URL) ? "a1" : "notes", text);
+        pcal.href = u.toString();
+        pcal.hidden = false;
+        pfallback.hidden = true;
+      } else {
+        pcal.hidden = true;
+        pfallback.hidden = false;
+        if (!notPriority) {
+          doneMsg.textContent =
+            "Pošalji nam odgovore u poruci na Instagramu i javljamo ti se sa predlogom termina za razgovor.";
+        }
+      }
+    });
+  }
+
+  if (pcopy && pout) {
+    pcopy.addEventListener("click", function () {
+      var text = pout.textContent;
+      var btn = pcopy;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+        function () {
+          btn.textContent = "Kopirano ✓";
+        },
+        function () {
+          var range = document.createRange();
+          range.selectNodeContents(pout);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          btn.textContent = "Označeno, kopiraj";
+        }
+      );
+    });
+  }
+
+  if (window.location.hash === "#prijava") {
+    openModal();
+  }
+})();

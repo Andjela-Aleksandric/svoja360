@@ -20,7 +20,7 @@
 <style id="na-inline-css">
 /* ==========================================================================
    NA FITNESS × 180
-   Alternating Alabaster & Obsidian Editorial System · Champagne Accent (#D6A585)
+   Alternating Alabaster & Obsidian Editorial System · Champagne Accent (#e9dccb)
    Synced with the Program 180 coaching application design language
    ========================================================================== */
 
@@ -50,18 +50,18 @@
   --l-line-strong: rgba(18, 13, 11, 0.24);
 
   /* Single brand accent family (from approved 180 logo & app) */
-  --accent: #d6a585;
-  --accent-hover: #e6bea3;
-  --accent-deep: #a87252;
-  --accent-light-ink: #7d4a2d; /* WCAG AA > 5.5:1 on #FAF8F6 / #FFFFFF */
-  --accent-soft: rgba(214, 165, 133, 0.14);
+  --accent: #e9dccb;
+  --accent-hover: #f6efe4;
+  --accent-deep: #6b1f3a;
+  --accent-light-ink: #6b1f3a; /* WCAG AA > 5.5:1 on #FAF8F6 / #FFFFFF */
+  --accent-soft: rgba(233, 220, 203, 0.14);
   --success: #7dd3a0;
   --warning: #ff9f66;
 
   /* App progress ring tokens */
-  --ring-strength: #d6a585;
-  --ring-cardio: #a87252;
-  --ring-food: #f2e4da;
+  --ring-strength: #e9dccb;
+  --ring-cardio: #6b1f3a;
+  --ring-food: #f3ece2;
 
   /* Typography */
   --display: "Jost", "Futura", ui-sans-serif, system-ui, sans-serif;
@@ -319,7 +319,7 @@ em {
 
 .btn-accent:hover {
   color: #000000;
-  box-shadow: 0 16px 32px -12px rgba(214, 165, 133, 0.45);
+  box-shadow: 0 16px 32px -12px rgba(233, 220, 203, 0.45);
 }
 
 .btn-dark {
@@ -829,19 +829,19 @@ em {
   transform: rotateY(0deg);
   z-index: 2;
   background:
-    radial-gradient(90% 60% at 88% 8%, rgba(214, 165, 133, 0.16), transparent 65%),
+    radial-gradient(90% 60% at 88% 8%, rgba(233, 220, 203, 0.16), transparent 65%),
     linear-gradient(165deg, #14100e 0%, #090707 60%, #040303 100%);
   color: var(--ink);
-  border: 1px solid rgba(214, 165, 133, 0.28);
+  border: 1px solid rgba(233, 220, 203, 0.28);
   box-shadow: 0 30px 64px -34px rgba(18, 13, 11, 0.45);
 }
 
 .hero-turn-front::before {
-  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(214, 165, 133, 0.18), transparent 65%);
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(233, 220, 203, 0.18), transparent 65%);
 }
 
 .hero-turn-front:hover {
-  border-color: rgba(214, 165, 133, 0.5);
+  border-color: rgba(233, 220, 203, 0.5);
   box-shadow: 0 36px 72px -30px rgba(18, 13, 11, 0.54);
 }
 
@@ -850,7 +850,7 @@ em {
   transform: rotateY(180deg);
   pointer-events: none;
   background:
-    radial-gradient(85% 60% at 88% 8%, rgba(168, 114, 82, 0.1), transparent 65%),
+    radial-gradient(85% 60% at 88% 8%, rgba(107, 31, 58, 0.1), transparent 65%),
     linear-gradient(165deg, #ffffff 0%, #f9f5f1 100%);
   color: var(--l-ink);
   border: 1px solid var(--l-line-strong);
@@ -858,7 +858,7 @@ em {
 }
 
 .hero-turn-back::before {
-  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(168, 114, 82, 0.12), transparent 65%);
+  background: radial-gradient(340px circle at var(--mx) var(--my), rgba(107, 31, 58, 0.12), transparent 65%);
 }
 
 .hero-turn-wrap.is-zero .hero-turn-front {
@@ -990,7 +990,7 @@ em {
   margin-top: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(214, 165, 133, 0.45);
+  box-shadow: 0 0 10px rgba(233, 220, 203, 0.45);
 }
 
 .hero-turn-back .ht-dot {
@@ -1049,8 +1049,8 @@ em {
   gap: 8px;
   padding: 9px 15px;
   border-radius: 999px;
-  border: 1px solid rgba(214, 165, 133, 0.42);
-  background: rgba(214, 165, 133, 0.1);
+  border: 1px solid rgba(233, 220, 203, 0.42);
+  background: rgba(233, 220, 203, 0.1);
   color: var(--accent-hover);
   font: 600 0.8rem/1 var(--body);
   white-space: nowrap;
@@ -1126,7 +1126,7 @@ em {
 
 .vsl:hover {
   transform: translateY(-5px);
-  border-color: rgba(168, 114, 82, 0.45);
+  border-color: rgba(107, 31, 58, 0.45);
   box-shadow: 0 40px 76px -34px rgba(18, 13, 11, 0.44);
 }
 
@@ -1148,7 +1148,7 @@ em {
   align-items: center;
   padding: clamp(24px, 5vw, 56px);
   background:
-    radial-gradient(55% 75% at 75% 45%, rgba(214, 165, 133, 0.16), transparent 70%),
+    radial-gradient(55% 75% at 75% 45%, rgba(233, 220, 203, 0.16), transparent 70%),
     linear-gradient(135deg, #0b0908 0%, #16110e 55%, #050404 100%);
 }
 
@@ -1218,7 +1218,7 @@ em {
   display: grid;
   place-items: center;
   background: rgba(12, 10, 9, 0.72);
-  border: 1px solid rgba(214, 165, 133, 0.55);
+  border: 1px solid rgba(233, 220, 203, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: transform 320ms var(--ease), background-color 260ms var(--ease), border-color 260ms, color 260ms;
@@ -1229,7 +1229,7 @@ em {
   position: absolute;
   inset: -10px;
   border-radius: 50%;
-  border: 1px solid rgba(214, 165, 133, 0.35);
+  border: 1px solid rgba(233, 220, 203, 0.35);
   opacity: 0;
   transform: scale(0.86);
   transition: transform 420ms var(--ease), opacity 320ms var(--ease);
@@ -1337,11 +1337,11 @@ em {
 }
 
 .sec-sheet.dark-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(214, 165, 133, 0.55) 50%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(233, 220, 203, 0.55) 50%, transparent);
 }
 
 .sec-sheet.light-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(168, 114, 82, 0.38) 50%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(107, 31, 58, 0.38) 50%, transparent);
 }
 
 .sec-sheet.sheet-in::before {
@@ -1434,8 +1434,8 @@ em {
 
 .week-facts div:hover {
   transform: translateY(-4px);
-  background: rgba(214, 165, 133, 0.06);
-  border-color: rgba(214, 165, 133, 0.28);
+  background: rgba(233, 220, 203, 0.06);
+  border-color: rgba(233, 220, 203, 0.28);
 }
 
 .week-facts strong {
@@ -1499,7 +1499,7 @@ em {
 
 .iphone:hover {
   box-shadow:
-    0 0 0 1px rgba(214, 165, 133, 0.34),
+    0 0 0 1px rgba(233, 220, 203, 0.34),
     inset 0 0 0 1.5px rgba(0, 0, 0, 0.9),
     0 42px 84px -22px rgba(0, 0, 0, 0.92);
 }
@@ -1646,7 +1646,7 @@ em {
 }
 
 .app-card:hover {
-  border-color: rgba(214, 165, 133, 0.45);
+  border-color: rgba(233, 220, 203, 0.45);
 }
 
 .app-card-subtle {
@@ -1658,7 +1658,7 @@ em {
 }
 
 .app-card-subtle:hover {
-  border-color: rgba(214, 165, 133, 0.3);
+  border-color: rgba(233, 220, 203, 0.3);
   transform: translateX(2px);
 }
 
@@ -1684,8 +1684,8 @@ em {
 }
 
 .app-day:hover {
-  background: rgba(214, 165, 133, 0.14);
-  border-color: rgba(214, 165, 133, 0.3);
+  background: rgba(233, 220, 203, 0.14);
+  border-color: rgba(233, 220, 203, 0.3);
   transform: translateY(-1px);
 }
 
@@ -1934,8 +1934,8 @@ em {
 
 .chap-btn.active {
   color: var(--ink);
-  background: rgba(214, 165, 133, 0.14);
-  border-color: rgba(214, 165, 133, 0.42);
+  background: rgba(233, 220, 203, 0.14);
+  border-color: rgba(233, 220, 203, 0.42);
 }
 
 .chap-btn b {
@@ -2007,7 +2007,7 @@ em {
   padding: 7px 10px;
   border-radius: 10px;
   background: #1d1510;
-  border: 1px solid rgba(214, 165, 133, 0.35);
+  border: 1px solid rgba(233, 220, 203, 0.35);
   font-size: 10.5px;
 }
 
@@ -2230,7 +2230,7 @@ em {
 }
 
 .gpx-note:hover {
-  border-color: rgba(214, 165, 133, 0.35);
+  border-color: rgba(233, 220, 203, 0.35);
 }
 
 .gpx-note b {
@@ -2658,7 +2658,7 @@ em {
 .page-intro-light {
   padding: calc(74px + clamp(44px, 6vw, 76px)) 0 clamp(44px, 5vw, 68px);
   background:
-    radial-gradient(60% 45% at 86% 14%, rgba(214, 165, 133, 0.15), transparent 68%),
+    radial-gradient(60% 45% at 86% 14%, rgba(233, 220, 203, 0.15), transparent 68%),
     var(--l-bg);
   color: var(--l-ink);
 }
@@ -2705,7 +2705,7 @@ em {
   border-radius: var(--r-lg);
   text-decoration: none;
   background:
-    radial-gradient(80% 70% at 90% 10%, rgba(214, 165, 133, 0.1), transparent 65%),
+    radial-gradient(80% 70% at 90% 10%, rgba(233, 220, 203, 0.1), transparent 65%),
     #0c0a09;
   border: 1px solid var(--line);
   color: var(--ink);
@@ -2718,7 +2718,7 @@ em {
 
 .home-path-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(214, 165, 133, 0.5);
+  border-color: rgba(233, 220, 203, 0.5);
   background: #130f0c;
   box-shadow: 0 28px 54px -30px rgba(0, 0, 0, 0.85);
 }
@@ -2877,7 +2877,7 @@ em {
 }
 
 .pa-row:hover {
-  background: rgba(214, 165, 133, 0.08);
+  background: rgba(233, 220, 203, 0.08);
   padding-left: 26px;
 }
 
@@ -2936,9 +2936,9 @@ em {
   border-radius: var(--r-lg);
   overflow: hidden;
   background:
-    radial-gradient(85% 70% at 88% 12%, rgba(214, 165, 133, 0.2), transparent 64%),
+    radial-gradient(85% 70% at 88% 12%, rgba(233, 220, 203, 0.2), transparent 64%),
     #0b0908;
-  border: 1px solid rgba(214, 165, 133, 0.26);
+  border: 1px solid rgba(233, 220, 203, 0.26);
   min-height: clamp(420px, 44vw, 500px);
   display: flex;
   flex-direction: column;
@@ -3273,7 +3273,7 @@ em {
   text-align: center;
   gap: 8px;
   background:
-    radial-gradient(75% 70% at 50% 45%, rgba(214, 165, 133, 0.16), transparent 72%),
+    radial-gradient(75% 70% at 50% 45%, rgba(233, 220, 203, 0.16), transparent 72%),
     linear-gradient(155deg, #f6f0ea 0%, #ede4db 100%);
   color: var(--accent-light-ink);
   transition: background-color 280ms var(--ease);
@@ -3318,7 +3318,7 @@ em {
   gap: 10px;
   align-content: center;
   background:
-    radial-gradient(85% 75% at 92% 14%, rgba(214, 165, 133, 0.2), transparent 65%),
+    radial-gradient(85% 75% at 92% 14%, rgba(233, 220, 203, 0.2), transparent 65%),
     #0c0a09;
   color: var(--ink);
 }
@@ -3353,7 +3353,7 @@ em {
 
 .manifesto-row.is-turned .mf-pivot {
   background: linear-gradient(90deg, var(--l-subtle) 50%, #0c0a09 50%);
-  border-right-color: rgba(214, 165, 133, 0.18);
+  border-right-color: rgba(233, 220, 203, 0.18);
 }
 
 .mf-pivot-btn {
@@ -3395,7 +3395,7 @@ em {
   background: var(--accent);
   border-color: var(--accent);
   color: #090706;
-  box-shadow: 0 0 24px rgba(214, 165, 133, 0.45);
+  box-shadow: 0 0 24px rgba(233, 220, 203, 0.45);
 }
 
 .manifesto-row.is-turned .mf-pivot-btn svg {
@@ -3433,7 +3433,7 @@ em {
   }
   .manifesto-row.is-turned .mf-pivot {
     background: linear-gradient(180deg, var(--l-subtle) 50%, #0c0a09 50%);
-    border-bottom-color: rgba(214, 165, 133, 0.16);
+    border-bottom-color: rgba(233, 220, 203, 0.16);
   }
   .mf-veil {
     padding: 24px 20px;
@@ -3483,7 +3483,7 @@ em {
   background: linear-gradient(180deg, var(--accent-hover), var(--accent-deep));
   transform: translateY(calc(var(--step-idx, 0) * 100% + var(--step-idx, 0) * 10px));
   transition: transform 420ms var(--ease);
-  box-shadow: 0 0 14px rgba(214, 165, 133, 0.55);
+  box-shadow: 0 0 14px rgba(233, 220, 203, 0.55);
 }
 
 .p-step-btn {
@@ -3508,7 +3508,7 @@ em {
 
 .p-step-btn:hover {
   transform: translateX(6px);
-  border-color: rgba(214, 165, 133, 0.42);
+  border-color: rgba(233, 220, 203, 0.42);
   background: #14100d;
 }
 
@@ -3516,7 +3516,7 @@ em {
   background: linear-gradient(135deg, #1b1410 0%, #100c0a 100%);
   border-color: var(--accent);
   transform: translateX(8px);
-  box-shadow: 0 22px 44px -26px rgba(214, 165, 133, 0.25);
+  box-shadow: 0 22px 44px -26px rgba(233, 220, 203, 0.25);
 }
 
 .p-step-dot {
@@ -3533,7 +3533,7 @@ em {
   background: var(--accent);
   border-color: var(--accent);
   transform: scale(1.25);
-  box-shadow: 0 0 12px rgba(214, 165, 133, 0.7);
+  box-shadow: 0 0 12px rgba(233, 220, 203, 0.7);
 }
 
 .p-step-meta {
@@ -3571,9 +3571,9 @@ em {
   position: relative;
   border-radius: var(--r-lg);
   background:
-    radial-gradient(85% 70% at 88% 12%, rgba(214, 165, 133, 0.14), transparent 65%),
+    radial-gradient(85% 70% at 88% 12%, rgba(233, 220, 203, 0.14), transparent 65%),
     #0c0a09;
-  border: 1px solid rgba(214, 165, 133, 0.24);
+  border: 1px solid rgba(233, 220, 203, 0.24);
   padding: clamp(26px, 3.6vw, 40px);
   display: flex;
   flex-direction: column;
@@ -3589,14 +3589,14 @@ em {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(214, 165, 133, 0.14), transparent 65%);
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(233, 220, 203, 0.14), transparent 65%);
   opacity: 0;
   transition: opacity 320ms var(--ease);
   pointer-events: none;
 }
 
 .process-stage:hover {
-  border-color: rgba(214, 165, 133, 0.45);
+  border-color: rgba(233, 220, 203, 0.45);
   box-shadow: 0 32px 64px -32px rgba(0, 0, 0, 0.85);
 }
 
@@ -3669,8 +3669,8 @@ em {
 
 .p-artifact-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(214, 165, 133, 0.45);
-  background: rgba(214, 165, 133, 0.08);
+  border-color: rgba(233, 220, 203, 0.45);
+  background: rgba(233, 220, 203, 0.08);
 }
 
 .p-artifact-card strong {
@@ -3689,7 +3689,7 @@ em {
   padding: 16px 18px;
   border-radius: 14px;
   background: #14100d;
-  border: 1px solid rgba(214, 165, 133, 0.28);
+  border: 1px solid rgba(233, 220, 203, 0.28);
   display: grid;
   gap: 12px;
 }
@@ -3987,14 +3987,14 @@ em {
   gap: 8px;
   padding: 20px;
   background:
-    radial-gradient(85% 75% at 50% 25%, rgba(214, 165, 133, 0.24), transparent 72%),
+    radial-gradient(85% 75% at 50% 25%, rgba(233, 220, 203, 0.24), transparent 72%),
     linear-gradient(160deg, #f5eee8 0%, #ebe1d7 100%);
   transition: transform 520ms var(--ease);
 }
 
 .fg-placeholder-warm {
   background:
-    radial-gradient(80% 70% at 70% 25%, rgba(214, 165, 133, 0.28), transparent 72%),
+    radial-gradient(80% 70% at 70% 25%, rgba(233, 220, 203, 0.28), transparent 72%),
     linear-gradient(160deg, #f2e8df 0%, #e5d8cc 100%);
 }
 
@@ -4006,19 +4006,19 @@ em {
 
 .fg-placeholder-dark {
   background:
-    radial-gradient(85% 75% at 50% 22%, rgba(214, 165, 133, 0.22), transparent 70%),
+    radial-gradient(85% 75% at 50% 22%, rgba(233, 220, 203, 0.22), transparent 70%),
     linear-gradient(160deg, #1b1613 0%, #0d0a09 100%);
 }
 
 .fg-placeholder-dark-2 {
   background:
-    radial-gradient(80% 70% at 75% 25%, rgba(214, 165, 133, 0.18), transparent 70%),
+    radial-gradient(80% 70% at 75% 25%, rgba(233, 220, 203, 0.18), transparent 70%),
     linear-gradient(160deg, #211b17 0%, #110d0b 100%);
 }
 
 .fg-placeholder-dark-3 {
   background:
-    radial-gradient(80% 70% at 25% 75%, rgba(214, 165, 133, 0.16), transparent 70%),
+    radial-gradient(80% 70% at 25% 75%, rgba(233, 220, 203, 0.16), transparent 70%),
     linear-gradient(160deg, #181310 0%, #0a0807 100%);
 }
 
@@ -4046,7 +4046,7 @@ em {
 
 .fg-obsidian .fg-monogram,
 .fg-obsidian .fg-monogram-sm {
-  color: rgba(214, 165, 133, 0.42);
+  color: rgba(233, 220, 203, 0.42);
 }
 
 .fg-hint {
@@ -4061,7 +4061,7 @@ em {
 }
 
 .fg-obsidian .fg-frame {
-  border-color: rgba(214, 165, 133, 0.22);
+  border-color: rgba(233, 220, 203, 0.22);
   background: #110d0b;
 }
 
@@ -4294,7 +4294,7 @@ em {
 
 .duo-live-outcome {
   background: #120e0c;
-  border-color: rgba(214, 165, 133, 0.3);
+  border-color: rgba(233, 220, 203, 0.3);
 }
 
 .duo-live-outcome .duo-cell-label {
@@ -4389,7 +4389,7 @@ em {
 
 .faq-item:hover,
 .faq-item[open] {
-  background: rgba(214, 165, 133, 0.035);
+  background: rgba(233, 220, 203, 0.035);
 }
 
 .faq-item:hover::before,
@@ -4438,7 +4438,7 @@ em {
 
 .faq-item summary:hover .faq-plus {
   border-color: var(--accent);
-  background: rgba(214, 165, 133, 0.16);
+  background: rgba(233, 220, 203, 0.16);
   transform: scale(1.06);
 }
 
@@ -4469,7 +4469,7 @@ em {
 
 .final-cta {
   background:
-    radial-gradient(60% 50% at 15% 15%, rgba(214, 165, 133, 0.14), transparent 70%),
+    radial-gradient(60% 50% at 15% 15%, rgba(233, 220, 203, 0.14), transparent 70%),
     var(--l-bg);
   color: var(--l-ink);
   padding: clamp(86px, 10vw, 132px) 0 clamp(32px, 4vw, 48px);
@@ -4646,7 +4646,7 @@ em {
 
 .final-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(168, 114, 82, 0.45);
+  border-color: rgba(107, 31, 58, 0.45);
   box-shadow: 0 36px 70px -34px rgba(18, 13, 11, 0.28);
 }
 
@@ -5585,7 +5585,7 @@ em {
 :root {
   --burgundy: #6b1f3a;
   --burgundy-deep: #4a1428;
-  --purple: #a592cf;
+  --purple: #e9dccb;
 }
 
 strong,
@@ -5599,13 +5599,13 @@ h2 em {
 }
 
 .chap-btn.active {
-  background: var(--burgundy);
-  border-color: var(--burgundy);
+  background: rgba(233, 220, 203, 0.14);
+  border-color: rgba(233, 220, 203, 0.5);
   color: #ffffff;
 }
 
 .chap-btn.active b {
-  color: #ffffff;
+  color: #e9dccb;
 }
 
 /* Mobile cinema. Panels share one grid cell so the phone never shifts when text length changes. */
@@ -5761,6 +5761,62 @@ h2 em {
   .js .sec-sheet > .wrap {
     transform: none;
   }
+}
+
+/* Buttons, flat hover with no circles */
+.btn::before {
+  display: none;
+}
+
+.btn {
+  transition:
+    transform 260ms var(--ease),
+    background-color 220ms linear,
+    color 220ms linear,
+    border-color 220ms linear,
+    box-shadow 300ms var(--ease);
+}
+
+.btn:hover {
+  box-shadow: none;
+}
+
+.btn-dark:hover {
+  background: var(--burgundy);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: none;
+}
+
+.btn-light-ghost:hover {
+  background: var(--l-ink);
+}
+
+.btn-ghost:hover {
+  background: var(--accent);
+  color: #000000;
+}
+
+/* Memory strip on ivory with burgundy type */
+.memo-strip {
+  background: #e9dccb;
+  color: #1a1412;
+}
+
+.memo-item {
+  border-top-color: var(--burgundy);
+}
+
+.memo-item b {
+  color: var(--burgundy);
+}
+
+.memo-item span {
+  color: #4a3f39;
 }
 
 </style>
@@ -6675,7 +6731,7 @@ h2 em {
 
                       <ul class="rings-legend tabular">
                         <li>
-                          <span class="r-swatch" style="background:#d6a585"></span>
+                          <span class="r-swatch" style="background:#e9dccb"></span>
                           <div><span class="r-label">Snaga</span><span class="r-val">2 / 3</span></div>
                           <span class="r-pct">67%</span>
                         </li>

@@ -262,7 +262,7 @@ document.documentElement.classList.add("js");
       });
     });
 
-    $$(".hero-turn-face, .motion-card, .process-stage, .founder-spread").forEach(function (card) {
+    $$(".hero-turn-face, .process-stage, .founder-spread").forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var r = card.getBoundingClientRect();
         card.style.setProperty("--mx", e.clientX - r.left + "px");
@@ -313,42 +313,113 @@ document.documentElement.classList.add("js");
     });
   });
 
-  /* Interactive 180° Flip Cards (Click & Keyboard Support alongside Hover) */
-  $$(".flip-card").forEach(function (card) {
-    function toggleFlip() {
-      var flipped = !card.classList.contains("flipped");
-      card.classList.toggle("flipped", flipped);
-      card.setAttribute("aria-pressed", flipped ? "true" : "false");
+  /* Interactive Editorial Pillars Atelier + 180° Arc Gauge (Program 180 page) */
+  var pillarRows = $$("#pillars-atelier .pa-row");
+  var pillarPanes = $$("#pillars-atelier .pa-pane");
+  var paArcFill = $("#pa-arc-fill");
+  var paArcDeg = $("#pa-arc-deg");
+  var paArcCaption = $("#pa-arc-caption");
+  var PILLAR_ARCS = [
+    { deg: "45°", offset: "75", caption: "Snaga gradi temelj za pun zaokret od 180°" },
+    { deg: "90°", offset: "50", caption: "Snaga + kondicija zajedno čuvaju srce i zglobove" },
+    { deg: "135°", offset: "25", caption: "Ishrana i hormoni zatvaraju krug energije i sna" },
+    { deg: "180°", offset: "0", caption: "Pun zaokret od 180° - merljiv sistem koji traje" },
+  ];
+  if (pillarRows.length && pillarPanes.length) {
+    function setPillar(idx) {
+      pillarRows.forEach(function (row, i) {
+        var on = i === idx;
+        row.classList.toggle("active", on);
+        row.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      pillarPanes.forEach(function (pane, i) {
+        pane.classList.toggle("active", i === idx);
+      });
+      var arc = PILLAR_ARCS[idx];
+      if (arc) {
+        if (paArcFill) paArcFill.style.strokeDashoffset = arc.offset;
+        if (paArcDeg) paArcDeg.textContent = arc.deg;
+        if (paArcCaption) paArcCaption.textContent = arc.caption;
+      }
     }
-    card.addEventListener("click", toggleFlip);
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleFlip();
+    pillarRows.forEach(function (row, i) {
+      row.addEventListener("click", function () {
+        setPillar(i);
+      });
+      if (finePointer) {
+        row.addEventListener("pointerenter", function () {
+          setPillar(i);
+        });
       }
     });
-  });
+  }
 
-  /* Replayable Calligraphic 180 Signature Stroke in Final CTA */
-  var sig180 = $("#sig-180");
-  if (sig180 && !reducedMotion) {
-    var sigPath = $(".sig-180-path", sig180);
-    sig180.addEventListener("click", function () {
-      if (!sigPath) return;
-      sigPath.style.transition = "none";
-      sigPath.style.strokeDashoffset = "1000";
-      sigPath.getBoundingClientRect();
-      sigPath.style.transition = "";
-      sigPath.style.strokeDashoffset = "0";
+  /* Interactive 180° Direction Reversal Manifesto Rows (True 3D Reveal on Click) */
+  var mfRows = $$(".manifesto-row");
+  var mfToggleAll = $("#mf-toggle-all");
+  var mfToggleLabel = $("#mf-toggle-label");
+  if (mfRows.length) {
+    function syncManifestoToggle() {
+      if (!mfToggleAll) return;
+      var allTurned = mfRows.every(function (r) {
+        return r.classList.contains("is-turned");
+      });
+      mfToggleAll.setAttribute("aria-pressed", allTurned ? "true" : "false");
+      if (mfToggleLabel) {
+        mfToggleLabel.textContent = allTurned
+          ? "Vrati sve na 0°"
+          : "Okreni sve za 180°";
+      }
+    }
+
+    mfRows.forEach(function (row) {
+      function toggleRow() {
+        row.classList.toggle("is-turned");
+        syncManifestoToggle();
+      }
+      row.addEventListener("click", toggleRow);
+      row.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleRow();
+        }
+      });
+    });
+
+    if (mfToggleAll) {
+      mfToggleAll.addEventListener("click", function () {
+        var nextState = mfToggleAll.getAttribute("aria-pressed") !== "true";
+        mfRows.forEach(function (row, idx) {
+          var delay = reducedMotion ? 0 : idx * 110;
+          setTimeout(function () {
+            row.classList.toggle("is-turned", nextState);
+            if (idx === mfRows.length - 1) syncManifestoToggle();
+          }, delay);
+        });
+      });
+    }
+    syncManifestoToggle();
+  }
+
+  /* Replayable Calligraphic 180 Signature Stroke in Final CTA (all instances) */
+  if (!reducedMotion) {
+    $$(".sig-180-wrap").forEach(function (sigWrap) {
+      var sigPath = $(".sig-180-path", sigWrap);
+      sigWrap.addEventListener("click", function () {
+        if (!sigPath) return;
+        sigPath.style.transition = "none";
+        sigPath.style.strokeDashoffset = "1000";
+        sigPath.getBoundingClientRect();
+        sigPath.style.transition = "";
+        sigPath.style.strokeDashoffset = "0";
+      });
     });
   }
 
   /* ------------------------------------------------------------------------
-     4. Scroll-Driven & Clickable Process Console (Chapter 4 - Kako radimo)
+     4. Hover & Click Interactive Process Console (Chapter 4 - Kako radimo)
      ------------------------------------------------------------------------ */
-  var processTrack = $("#process-scroll-track");
   var processConsole = $("#process-console");
-  var updateProcessOnScroll = function () {};
 
   if (processConsole) {
     var processNav = $(".process-nav", processConsole);
@@ -379,54 +450,31 @@ document.documentElement.classList.add("js");
       });
     }
 
-    function jumpToProcessStep(idx) {
-      var targetIdx = (idx + pPanes.length) % pPanes.length;
-      if (processTrack && window.innerWidth >= 961 && !reducedMotion) {
-        var top = processTrack.getBoundingClientRect().top + window.scrollY;
-        var scrollable = Math.max(1, processTrack.offsetHeight - window.innerHeight);
-        var ratio = (targetIdx + 0.18) / pPanes.length;
-        window.scrollTo({
-          top: top + scrollable * clamp(ratio, 0, 0.96),
-          behavior: "smooth",
-        });
-      }
-      setProcessStep(targetIdx);
-    }
-
-    updateProcessOnScroll = function () {
-      if (!processTrack || window.innerWidth < 961 || reducedMotion) return;
-      var rect = processTrack.getBoundingClientRect();
-      var scrollable = Math.max(1, rect.height - window.innerHeight);
-      var p = clamp(-rect.top / scrollable, 0, 1);
-      if (processNav) {
-        processNav.style.setProperty("--p-scroll", p.toFixed(4));
-      }
-      var step = Math.min(pPanes.length - 1, Math.floor(p * pPanes.length));
-      if (step !== activePStep) {
-        setProcessStep(step);
-      }
-    };
-
     pStepBtns.forEach(function (btn, i) {
       btn.addEventListener("click", function () {
-        jumpToProcessStep(i);
+        setProcessStep(i);
       });
+      if (finePointer) {
+        btn.addEventListener("pointerenter", function () {
+          setProcessStep(i);
+        });
+      }
     });
 
     pDots.forEach(function (dot, i) {
       dot.addEventListener("click", function () {
-        jumpToProcessStep(i);
+        setProcessStep(i);
       });
     });
 
     if (pPrev) {
       pPrev.addEventListener("click", function () {
-        jumpToProcessStep(activePStep - 1);
+        setProcessStep(activePStep - 1);
       });
     }
     if (pNext) {
       pNext.addEventListener("click", function () {
-        jumpToProcessStep(activePStep + 1);
+        setProcessStep(activePStep + 1);
       });
     }
   }
@@ -551,6 +599,18 @@ document.documentElement.classList.add("js");
   }
 
   var ringEls = $$("[data-ring-pct]");
+  function resetRings() {
+    ringEls.forEach(function (circle) {
+      var r = parseFloat(circle.getAttribute("r")) || 40;
+      var c = 2 * Math.PI * r;
+      circle.style.transition = "none";
+      circle.style.strokeDasharray = String(c);
+      circle.style.strokeDashoffset = String(c);
+      circle.getBoundingClientRect();
+      circle.style.transition = "";
+    });
+  }
+
   function fillRings() {
     ringEls.forEach(function (circle) {
       var r = parseFloat(circle.getAttribute("r")) || 40;
@@ -563,12 +623,7 @@ document.documentElement.classList.add("js");
 
   var ringsHost = $("#week-rings-card");
   if (ringsHost && !reducedMotion && "IntersectionObserver" in window) {
-    ringEls.forEach(function (circle) {
-      var r = parseFloat(circle.getAttribute("r")) || 40;
-      var c = 2 * Math.PI * r;
-      circle.style.strokeDasharray = String(c);
-      circle.style.strokeDashoffset = String(c);
-    });
+    resetRings();
     var ringIo = new IntersectionObserver(
       function (entries) {
         if (entries[0].isIntersecting) {
@@ -576,7 +631,7 @@ document.documentElement.classList.add("js");
           ringIo.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     ringIo.observe(ringsHost);
   } else {
@@ -584,12 +639,125 @@ document.documentElement.classList.add("js");
   }
 
   /* ------------------------------------------------------------------------
-     7. Light-First Navigation: Scroll Progress & Dark Section Detection
+     7. Multi-Page Router, Light-First Navigation & Dark Section Detection
      ------------------------------------------------------------------------ */
   var nav = $("#nav");
   var prog = $("#prog");
-  var navLinks = $$('.nav-links a[href^="#"]');
   var darkSections = $$(".dark-sec, .cinema-stage");
+  var sitePages = $$(".site-page");
+  var routeLinks = $$("[data-route]");
+
+  var ROUTE_META = {
+    home: { path: "/", title: "NA FITNESS × 180 | Natalija i Anđela" },
+    program: { path: "/program", title: "Program 180 | NA FITNESS" },
+    aplikacija: { path: "/aplikacija", title: "Aplikacija Program 180 | NA FITNESS" },
+    "o-nama": { path: "/o-nama", title: "Natalija i Anđela | NA FITNESS" },
+    pitanja: { path: "/pitanja", title: "Pitanja i saradnja | NA FITNESS" },
+  };
+
+  function resolvePageFromLocation() {
+    var p = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+    if (p === "/program") return "program";
+    if (p === "/aplikacija") return "aplikacija";
+    if (p === "/o-nama") return "o-nama";
+    if (p === "/pitanja") return "pitanja";
+    var h = (window.location.hash || "").toLowerCase();
+    if (h === "#program" || h === "#kako" || h === "#za-koga") return "program";
+    if (h === "#aplikacija") return "aplikacija";
+    if (h === "#o-nama") return "o-nama";
+    if (h === "#pitanja") return "pitanja";
+    return "home";
+  }
+
+  function revealImmediateInPage(pageEl) {
+    if (!pageEl) return;
+    $$(".sec-sheet, .rv", pageEl).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96) {
+        if (el.classList.contains("sec-sheet")) el.classList.add("sheet-in");
+        if (el.classList.contains("rv")) el.classList.add("in");
+      }
+    });
+  }
+
+  var activePageKey = "home";
+
+  function activatePage(pageKey, opts) {
+    var key = ROUTE_META[pageKey] ? pageKey : "home";
+    var options = opts || {};
+    activePageKey = key;
+
+    var activeEl = null;
+    sitePages.forEach(function (pageEl) {
+      var isTarget = pageEl.getAttribute("data-page") === key;
+      pageEl.hidden = !isTarget;
+      pageEl.classList.toggle("active", isTarget);
+      if (isTarget) activeEl = pageEl;
+    });
+
+    routeLinks.forEach(function (a) {
+      var target = a.getAttribute("data-route");
+      if (a.classList.contains("brand") || a.classList.contains("closing-mark")) return;
+      a.classList.toggle("active", target === key);
+      if (target === key) {
+        a.setAttribute("aria-current", "page");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+
+    document.title = ROUTE_META[key].title;
+
+    if (options.pushHistory) {
+      var nextUrl = ROUTE_META[key].path + (options.hash || "");
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        try {
+          window.history.pushState({ page: key }, "", nextUrl);
+        } catch (err) {
+          // Ignore sandboxed history errors
+        }
+      }
+    }
+
+    if (options.scrollToId) {
+      var anchor = $(options.scrollToId);
+      if (anchor) {
+        anchor.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    } else if (!options.preserveScroll) {
+      window.scrollTo(0, 0);
+    }
+
+    requestAnimationFrame(function () {
+      revealImmediateInPage(activeEl);
+      if (key === "aplikacija") {
+        if (!reducedMotion) {
+          resetRings();
+          setTimeout(fillRings, 140);
+        } else {
+          fillRings();
+        }
+      }
+      updateChrome();
+      if (typeof updateCinemaTarget === "function") updateCinemaTarget(true);
+    });
+  }
+
+  routeLinks.forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      var targetPage = link.getAttribute("data-route") || "home";
+      setMenu(false);
+      activatePage(targetPage, { pushHistory: true });
+    });
+  });
+
+  window.addEventListener("popstate", function () {
+    activatePage(resolvePageFromLocation(), { pushHistory: false });
+  });
 
   function updateChrome() {
     var doc = document.documentElement;
@@ -601,18 +769,10 @@ document.documentElement.classList.add("js");
     var navProbeY = 37;
     var onDark = darkSections.some(function (sec) {
       var r = sec.getBoundingClientRect();
-      return r.top <= navProbeY && r.bottom >= navProbeY;
+      return r.height > 0 && r.top <= navProbeY && r.bottom >= navProbeY;
     });
     if (nav) nav.classList.toggle("on-dark", onDark);
     if (prog) prog.classList.toggle("on-dark", onDark);
-
-    var mid = window.innerHeight * 0.35;
-    navLinks.forEach(function (a) {
-      var target = $(a.getAttribute("href"));
-      if (!target) return;
-      var r = target.getBoundingClientRect();
-      a.classList.toggle("active", r.top <= mid && r.bottom > mid);
-    });
   }
 
   /* Mobile Menu */
@@ -636,34 +796,72 @@ document.documentElement.classList.add("js");
   }
 
   /* ------------------------------------------------------------------------
-     8. Spring-Damped Cinematic Scroll-Driven 3D iPhone Stage
+     8. Spring-Damped Cinematic Scroll-Driven 3D iPhone Stage (Desktop + Mobile)
      ------------------------------------------------------------------------ */
   var track = $("#cinema-track");
   var rig = $("#phone-rig");
   var screenViews = $$(".screen-view");
   var storyPanels = $$(".story-panel");
   var chapBtns = $$(".chap-btn");
-  var mobileTabs = $$(".m-tab");
   var callouts = $("#stage-callouts");
   var phoneNavItems = $$(".stage-nav-it");
   var bigMetricEl = $("#big-1rm");
+  var progLinePath = $("#prog-line-path");
+  var weekPhoneEl = $("#week-iphone");
   var metricAnimated = false;
   var currentScene = 0;
 
-  var KEYFRAMES = [
-    { p: 0.0, px: 195, py: 18, rx: 22, ry: -24, rz: 10, sc: 0.96 },
-    { p: 0.14, px: 120, py: 0, rx: 10, ry: -14, rz: 3, sc: 1.04 },
-    { p: 0.25, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
-    { p: 0.48, px: 195, py: 0, rx: 6, ry: -12, rz: 0, sc: 1.0 },
-    { p: 0.56, px: -195, py: 0, rx: 6, ry: 14, rz: -1, sc: 1.0 },
-    { p: 0.74, px: -195, py: 0, rx: 6, ry: 12, rz: 0, sc: 1.0 },
-    { p: 0.82, px: -205, py: 0, rx: 4, ry: 12, rz: 0, sc: 0.99 },
-    { p: 1.0, px: -205, py: 0, rx: 3, ry: 10, rz: 0, sc: 0.99 },
+  /* Desktop alternating 3D keyframes synced with left/right story panels:
+     Scene 0 (Snaga · panel left)    -> phone sweeps in on RIGHT (px +195, ry -15)
+     Scene 1 (Trčanje · panel right) -> 3D turn across to LEFT  (px -195, ry +16)
+     Scene 2 (Ishrana · panel left)  -> 3D turn across to RIGHT (px +195, ry -16)
+     Scene 3 (Analitika · panel right)-> 3D turn across to LEFT (px -200, ry +14) */
+  var DESKTOP_KEYFRAMES = [
+    { p: 0.0, px: 210, py: 22, rx: 24, ry: -28, rz: 10, sc: 0.94 },
+    { p: 0.11, px: 195, py: 0, rx: 7, ry: -15, rz: 1, sc: 1.02 },
+    { p: 0.23, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
+    { p: 0.34, px: -195, py: 0, rx: 8, ry: 17, rz: -2, sc: 1.02 },
+    { p: 0.49, px: -195, py: 0, rx: 6, ry: 14, rz: 0, sc: 1.0 },
+    { p: 0.6, px: 195, py: 0, rx: 8, ry: -17, rz: 2, sc: 1.02 },
+    { p: 0.74, px: 195, py: 0, rx: 6, ry: -14, rz: 0, sc: 1.0 },
+    { p: 0.85, px: -200, py: 0, rx: 6, ry: 15, rz: -1, sc: 1.01 },
+    { p: 1.0, px: -200, py: 0, rx: 4, ry: 12, rz: 0, sc: 1.0 },
   ];
 
-  var curPose = { px: 195, py: 18, rx: 22, ry: -24, rz: 10, sc: 0.96 };
-  var tgtPose = { px: 195, py: 18, rx: 22, ry: -24, rz: 10, sc: 0.96 };
+  /* Mobile scroll-driven 3D turning keyframes (centered phone rotates dynamically on scroll) */
+  var MOBILE_KEYFRAMES = [
+    { p: 0.0, px: 0, py: 12, rx: 20, ry: -24, rz: 6, sc: 0.94 },
+    { p: 0.11, px: 0, py: 0, rx: 5, ry: -10, rz: 0.5, sc: 1.0 },
+    { p: 0.23, px: 0, py: 0, rx: 4, ry: -8, rz: 0, sc: 1.0 },
+    { p: 0.28, px: 0, py: -4, rx: 12, ry: 34, rz: -4, sc: 0.94 },
+    { p: 0.36, px: 0, py: 0, rx: 5, ry: 11, rz: -0.5, sc: 1.0 },
+    { p: 0.48, px: 0, py: 0, rx: 4, ry: 8, rz: 0, sc: 1.0 },
+    { p: 0.54, px: 0, py: -4, rx: 12, ry: -34, rz: 4, sc: 0.94 },
+    { p: 0.62, px: 0, py: 0, rx: 5, ry: -11, rz: 0.5, sc: 1.0 },
+    { p: 0.74, px: 0, py: 0, rx: 4, ry: -8, rz: 0, sc: 1.0 },
+    { p: 0.8, px: 0, py: -4, rx: 10, ry: 30, rz: -3, sc: 0.95 },
+    { p: 0.88, px: 0, py: 0, rx: 4, ry: 9, rz: 0, sc: 1.0 },
+    { p: 1.0, px: 0, py: 0, rx: 3, ry: 6, rz: 0, sc: 1.0 },
+  ];
+
+  var curPose = { px: 210, py: 22, rx: 24, ry: -28, rz: 10, sc: 0.94 };
+  var tgtPose = { px: 210, py: 22, rx: 24, ry: -28, rz: 10, sc: 0.94 };
   var springRunning = false;
+
+  function animateProgressChart() {
+    if (!progLinePath) return;
+    if (reducedMotion) {
+      progLinePath.style.strokeDashoffset = "0";
+      return;
+    }
+    progLinePath.style.transition = "none";
+    progLinePath.style.strokeDashoffset = "100";
+    progLinePath.getBoundingClientRect();
+    progLinePath.style.transition = "";
+    requestAnimationFrame(function () {
+      progLinePath.style.strokeDashoffset = "0";
+    });
+  }
 
   function animateBigMetric() {
     if (!bigMetricEl || metricAnimated) return;
@@ -697,23 +895,30 @@ document.documentElement.classList.add("js");
       btn.classList.toggle("active", i === index);
       btn.setAttribute("aria-current", i === index ? "step" : "false");
     });
-    mobileTabs.forEach(function (tab, i) {
-      tab.classList.toggle("active", i === index);
-      tab.setAttribute("aria-selected", i === index ? "true" : "false");
-    });
     phoneNavItems.forEach(function (it, i) {
       it.classList.toggle("on", i === index);
     });
     if (index === 3) {
       animateBigMetric();
+      animateProgressChart();
     }
   }
 
-  function sampleKeyframes(p) {
-    var scaleX = clamp((window.innerWidth - 1024) / 380, 0.72, 1.05);
-    for (var i = 0; i < KEYFRAMES.length - 1; i++) {
-      var a = KEYFRAMES[i];
-      var b = KEYFRAMES[i + 1];
+  function getMobileBaseScale() {
+    var availH = Math.max(460, window.innerHeight - 64);
+    var storyReserve = window.innerWidth < 480 ? 215 : 195;
+    var phoneNaturalH = window.innerWidth <= 380 ? 618 : 636;
+    return clamp((availH - storyReserve) / phoneNaturalH, 0.54, 0.86);
+  }
+
+  function sampleKeyframes(p, isMobile) {
+    var frames = isMobile ? MOBILE_KEYFRAMES : DESKTOP_KEYFRAMES;
+    var scaleX = isMobile ? 0 : clamp((window.innerWidth - 1024) / 380, 0.72, 1.05);
+    var baseScale = isMobile ? getMobileBaseScale() : 1;
+
+    for (var i = 0; i < frames.length - 1; i++) {
+      var a = frames[i];
+      var b = frames[i + 1];
       if (p >= a.p && p <= b.p) {
         var local = b.p === a.p ? 0 : easeInOut((p - a.p) / (b.p - a.p));
         return {
@@ -722,18 +927,18 @@ document.documentElement.classList.add("js");
           rx: lerp(a.rx, b.rx, local),
           ry: lerp(a.ry, b.ry, local),
           rz: lerp(a.rz, b.rz, local),
-          sc: lerp(a.sc, b.sc, local),
+          sc: lerp(a.sc, b.sc, local) * baseScale,
         };
       }
     }
-    var last = KEYFRAMES[KEYFRAMES.length - 1];
+    var last = frames[frames.length - 1];
     return {
       px: last.px * scaleX,
       py: last.py,
       rx: last.rx,
       ry: last.ry,
       rz: last.rz,
-      sc: last.sc,
+      sc: last.sc * baseScale,
     };
   }
 
@@ -748,7 +953,7 @@ document.documentElement.classList.add("js");
   }
 
   function stepSpring() {
-    var ease = 0.14;
+    var ease = 0.16;
     var diff = 0;
     ["px", "py", "rx", "ry", "rz", "sc"].forEach(function (k) {
       var d = tgtPose[k] - curPose[k];
@@ -772,13 +977,30 @@ document.documentElement.classList.add("js");
     }
   }
 
-  function updateCinemaTarget(immediate) {
-    if (!track || !rig || window.innerWidth < 1024 || reducedMotion) return;
-    var rect = track.getBoundingClientRect();
-    var scrollable = Math.max(1, rect.height - window.innerHeight);
-    var p = clamp(-rect.top / scrollable, 0, 1);
+  function updateWeekPhoneScrollTilt() {
+    if (reducedMotion || window.innerWidth >= 1024 || activePageKey !== "aplikacija" || !weekPhoneEl) return;
+    var vh = Math.max(1, window.innerHeight);
+    var wr = weekPhoneEl.getBoundingClientRect();
+    if (wr.height > 0 && wr.bottom > 0 && wr.top < vh) {
+      var wp = clamp((wr.top + wr.height * 0.5) / vh - 0.5, -0.5, 0.5);
+      weekPhoneEl.style.transform =
+        "rotateX(" + (wp * -10).toFixed(2) + "deg) rotateY(" + (wp * 14).toFixed(2) + "deg)";
+    }
+  }
 
-    tgtPose = sampleKeyframes(p);
+  function updateCinemaTarget(immediate) {
+    if (!track || !rig || reducedMotion) return;
+    var isMobile = window.innerWidth < 1024;
+    updateWeekPhoneScrollTilt();
+
+    var rect = track.getBoundingClientRect();
+    if (rect.height === 0) return;
+    var stickyOffset = isMobile ? 64 : 0;
+    var stickyH = Math.max(1, window.innerHeight - stickyOffset);
+    var scrollable = Math.max(1, rect.height - stickyH);
+    var p = clamp((stickyOffset - rect.top) / scrollable, 0, 1);
+
+    tgtPose = sampleKeyframes(p, isMobile);
     if (immediate) {
       curPose = {
         px: tgtPose.px,
@@ -794,35 +1016,31 @@ document.documentElement.classList.add("js");
       requestAnimationFrame(stepSpring);
     }
 
-    var sceneIdx = p < 0.26 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
+    var sceneIdx = p < 0.27 ? 0 : p < 0.53 ? 1 : p < 0.78 ? 2 : 3;
     if (sceneIdx !== currentScene) {
       setScene(sceneIdx);
     }
 
     if (callouts) {
-      callouts.classList.toggle("active", p > 0.06 && p < 0.23);
+      callouts.classList.toggle("active", !isMobile && p > 0.06 && p < 0.24);
     }
   }
 
-  var CHAPTER_TARGETS = [0.12, 0.36, 0.64, 0.9];
+  var CHAPTER_TARGETS = [0.16, 0.42, 0.67, 0.91];
   chapBtns.forEach(function (btn, i) {
     btn.addEventListener("click", function () {
-      if (!track || window.innerWidth < 1024 || reducedMotion) {
+      if (!track || reducedMotion) {
         setScene(i);
         return;
       }
-      var top = track.getBoundingClientRect().top + window.scrollY;
-      var scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      var isMobile = window.innerWidth < 1024;
+      var stickyOffset = isMobile ? 64 : 0;
+      var top = track.getBoundingClientRect().top + window.scrollY - stickyOffset;
+      var scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - stickyOffset));
       window.scrollTo({
         top: top + scrollable * CHAPTER_TARGETS[i],
         behavior: "smooth",
       });
-    });
-  });
-
-  mobileTabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () {
-      setScene(i);
     });
   });
 
@@ -873,7 +1091,6 @@ document.documentElement.classList.add("js");
       rafPending = false;
       updateChrome();
       updateCinemaTarget(false);
-      updateProcessOnScroll();
     });
   }
 
@@ -883,13 +1100,17 @@ document.documentElement.classList.add("js");
     function () {
       updateChrome();
       updateCinemaTarget(true);
-      updateProcessOnScroll();
     },
     { passive: true }
   );
   updateChrome();
   updateCinemaTarget(true);
-  updateProcessOnScroll();
+
+  /* Activate initial page from URL path or hash */
+  activatePage(resolvePageFromLocation(), {
+    pushHistory: false,
+    scrollToId: window.location.hash === "#kako" ? "#kako" : "",
+  });
 
   /* ------------------------------------------------------------------------
      9. Hero VSL Player
@@ -937,7 +1158,7 @@ document.documentElement.classList.add("js");
     card.addEventListener("click", function () {
       selectedPlan = card.getAttribute("data-plan") || selectedPlan;
       planCards.forEach(function (c) {
-        var on = c === card;
+        var on = c.getAttribute("data-plan") === selectedPlan;
         c.classList.toggle("selected", on);
         c.setAttribute("aria-pressed", on ? "true" : "false");
       });

@@ -326,7 +326,12 @@ document.documentElement.classList.add("js");
     { deg: "180°", offset: "0", caption: "Pun zaokret od 180° - merljiv sistem koji traje" },
   ];
   if (pillarRows.length && pillarPanes.length) {
-    function setPillar(idx) {
+    var paStage = $("#pa-stage");
+    var paFlashTimer = null;
+    pillarPanes.forEach(function (pane, i) {
+      pane.setAttribute("data-n", "0" + (i + 1));
+    });
+    function setPillar(idx, fromClick) {
       pillarRows.forEach(function (row, i) {
         var on = i === idx;
         row.classList.toggle("active", on);
@@ -341,14 +346,32 @@ document.documentElement.classList.add("js");
         if (paArcDeg) paArcDeg.textContent = arc.deg;
         if (paArcCaption) paArcCaption.textContent = arc.caption;
       }
+      if (paStage) {
+        paStage.setAttribute("data-active", String(idx));
+        if (fromClick) {
+          paStage.classList.add("pa-flash");
+          clearTimeout(paFlashTimer);
+          paFlashTimer = setTimeout(function () {
+            paStage.classList.remove("pa-flash");
+          }, 700);
+          /* On narrow screens the stage sits under the rows, so bring it into view */
+          if (window.innerWidth <= 960) {
+            var r = paStage.getBoundingClientRect();
+            if (r.top > window.innerHeight * 0.55 || r.bottom < 120) {
+              paStage.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            }
+          }
+        }
+      }
     }
+    setPillar(0, false);
     pillarRows.forEach(function (row, i) {
       row.addEventListener("click", function () {
-        setPillar(i);
+        setPillar(i, true);
       });
       if (finePointer) {
         row.addEventListener("pointerenter", function () {
-          setPillar(i);
+          setPillar(i, false);
         });
       }
     });
@@ -891,8 +914,10 @@ document.documentElement.classList.add("js");
     })(start);
   }
 
+  var cinemaStageEl = document.querySelector(".cinema-stage");
   function setScene(index) {
     currentScene = index;
+    if (cinemaStageEl) cinemaStageEl.setAttribute("data-scene", String(index));
     screenViews.forEach(function (el, i) {
       el.classList.toggle("active", i === index);
     });
@@ -912,8 +937,20 @@ document.documentElement.classList.add("js");
     }
   }
 
+  /* iOS toolbars change innerHeight while scrolling. Track a stable height so the phone does not jump. */
+  var stableW = window.innerWidth;
+  var stableH = window.innerHeight;
+  function syncStableViewport() {
+    if (window.innerWidth !== stableW || Math.abs(window.innerHeight - stableH) > 160) {
+      stableW = window.innerWidth;
+      stableH = window.innerHeight;
+      return true;
+    }
+    return false;
+  }
+
   function getMobileBaseScale() {
-    var availH = Math.max(460, window.innerHeight - 64);
+    var availH = Math.max(460, stableH - 64);
     var storyReserve = window.innerWidth < 480 ? 215 : 195;
     var phoneNaturalH = window.innerWidth <= 380 ? 618 : 636;
     return clamp((availH - storyReserve) / phoneNaturalH, 0.54, 0.86);
@@ -1004,7 +1041,7 @@ document.documentElement.classList.add("js");
     var rect = track.getBoundingClientRect();
     if (rect.height === 0) return;
     var stickyOffset = isMobile ? 64 : 0;
-    var stickyH = Math.max(1, window.innerHeight - stickyOffset);
+    var stickyH = Math.max(1, (isMobile ? stableH : window.innerHeight) - stickyOffset);
     var scrollable = Math.max(1, rect.height - stickyH);
     var p = clamp((stickyOffset - rect.top) / scrollable, 0, 1);
 
@@ -1044,7 +1081,7 @@ document.documentElement.classList.add("js");
       var isMobile = window.innerWidth < 1024;
       var stickyOffset = isMobile ? 64 : 0;
       var top = track.getBoundingClientRect().top + window.scrollY - stickyOffset;
-      var scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - stickyOffset));
+      var scrollable = Math.max(1, track.offsetHeight - ((isMobile ? stableH : window.innerHeight) - stickyOffset));
       window.scrollTo({
         top: top + scrollable * CHAPTER_TARGETS[i],
         behavior: "smooth",
@@ -1106,8 +1143,9 @@ document.documentElement.classList.add("js");
   window.addEventListener(
     "resize",
     function () {
+      var real = syncStableViewport();
       updateChrome();
-      updateCinemaTarget(true);
+      if (real || window.innerWidth >= 1024) updateCinemaTarget(true);
     },
     { passive: true }
   );

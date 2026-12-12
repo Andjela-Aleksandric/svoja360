@@ -2,19 +2,20 @@
   "name": "NA FITNESS × 180",
   "short_name": "NA 180",
   "description": "Program 180 - snaga, trčanje, ishrana i lično vođenje u jednoj aplikaciji. Natalija i Anđela, NA Fitness.",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "lang": "sr",
   "icons": [
     {
-      "src": "favicon.png?v=3",
+      "src": "./favicon.png?v=4",
       "sizes": "256x256",
       "type": "image/png"
     },
     {
-      "src": "apple-touch-icon.png?v=3",
+      "src": "./apple-touch-icon.png?v=4",
       "sizes": "180x180",
       "type": "image/png"
     }

@@ -648,24 +648,25 @@ document.documentElement.classList.add("js");
   var routeLinks = $$("[data-route]");
 
   var ROUTE_META = {
-    home: { path: "/", title: "NA FITNESS × 180 | Natalija i Anđela" },
-    program: { path: "/program", title: "Program 180 | NA FITNESS" },
-    aplikacija: { path: "/aplikacija", title: "Aplikacija Program 180 | NA FITNESS" },
-    "o-nama": { path: "/o-nama", title: "Natalija i Anđela | NA FITNESS" },
-    pitanja: { path: "/pitanja", title: "Pitanja i saradnja | NA FITNESS" },
+    home: { hash: "", title: "NA FITNESS × 180 | Natalija i Anđela" },
+    program: { hash: "#program", title: "Program 180 | NA FITNESS" },
+    aplikacija: { hash: "#aplikacija", title: "Aplikacija Program 180 | NA FITNESS" },
+    "o-nama": { hash: "#o-nama", title: "Natalija i Anđela | NA FITNESS" },
+    pitanja: { hash: "#pitanja", title: "Pitanja i saradnja | NA FITNESS" },
   };
 
   function resolvePageFromLocation() {
-    var p = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
-    if (p === "/program") return "program";
-    if (p === "/aplikacija") return "aplikacija";
-    if (p === "/o-nama") return "o-nama";
-    if (p === "/pitanja") return "pitanja";
     var h = (window.location.hash || "").toLowerCase();
     if (h === "#program" || h === "#kako" || h === "#za-koga") return "program";
     if (h === "#aplikacija") return "aplikacija";
     if (h === "#o-nama") return "o-nama";
     if (h === "#pitanja") return "pitanja";
+    if (h === "#pocetna" || h === "#vrh") return "home";
+    var p = (window.location.pathname || "/").replace(/\/+$/, "").toLowerCase();
+    if (p.endsWith("/program")) return "program";
+    if (p.endsWith("/aplikacija")) return "aplikacija";
+    if (p.endsWith("/o-nama")) return "o-nama";
+    if (p.endsWith("/pitanja")) return "pitanja";
     return "home";
   }
 
@@ -709,8 +710,10 @@ document.documentElement.classList.add("js");
     document.title = ROUTE_META[key].title;
 
     if (options.pushHistory) {
-      var nextUrl = ROUTE_META[key].path + (options.hash || "");
-      if (window.location.pathname + window.location.hash !== nextUrl) {
+      var targetHash = options.hash || ROUTE_META[key].hash;
+      var baseUrl = window.location.pathname + window.location.search;
+      var nextUrl = baseUrl + targetHash;
+      if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
         try {
           window.history.pushState({ page: key }, "", nextUrl);
         } catch (err) {
@@ -755,9 +758,14 @@ document.documentElement.classList.add("js");
     });
   });
 
-  window.addEventListener("popstate", function () {
+  function syncPageFromUrl() {
+    var h = (window.location.hash || "").toLowerCase();
+    if (h === "#prijava") return;
     activatePage(resolvePageFromLocation(), { pushHistory: false });
-  });
+  }
+
+  window.addEventListener("popstate", syncPageFromUrl);
+  window.addEventListener("hashchange", syncPageFromUrl);
 
   function updateChrome() {
     var doc = document.documentElement;

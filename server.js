@@ -28,11 +28,22 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore' }));
-app.use(express.static(__dirname, { dotfiles: 'ignore' }));
+const setNoCacheHeaders = (res, filePath) => {
+  if (/\.(html|css|js|webmanifest)$/i.test(filePath)) {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+  }
+};
+
+app.use(express.static(path.join(__dirname, 'public'), { dotfiles: 'ignore', setHeaders: setNoCacheHeaders }));
+app.use(express.static(__dirname, { dotfiles: 'ignore', setHeaders: setNoCacheHeaders }));
 
 app.use((req, res, next) => {
   if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
     return res.sendFile(path.join(__dirname, 'index.html'));
   }
   next();

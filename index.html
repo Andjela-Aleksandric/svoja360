@@ -5586,7 +5586,6 @@ em {
   --burgundy: #6b1f3a;
   --burgundy-deep: #4a1428;
   --purple: #a592cf;
-  --accent-light-ink: #6b1f3a;
 }
 
 strong,
@@ -5599,23 +5598,14 @@ h2 em {
   font-weight: 700;
 }
 
-.dark-sec .kicker,
-.cinema-stage .kicker {
-  color: var(--purple);
-}
-
 .chap-btn.active {
   background: var(--burgundy);
-  border-color: var(--purple);
+  border-color: var(--burgundy);
   color: #ffffff;
 }
 
 .chap-btn.active b {
-  color: var(--purple);
-}
-
-.sec-sheet.dark-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(165, 146, 207, 0.7) 50%, transparent);
+  color: #ffffff;
 }
 
 /* Mobile cinema. Panels share one grid cell so the phone never shifts when text length changes. */
@@ -5675,10 +5665,6 @@ h2 em {
 
 .pa-row.active .pa-row-arrow {
   transform: translateX(8px) scale(1.25);
-}
-
-.pa-row::before {
-  background: var(--purple);
 }
 
 .pa-row-title {
@@ -5750,7 +5736,7 @@ h2 em {
   display: grid;
   gap: 6px;
   padding-top: 16px;
-  border-top: 3px solid var(--purple);
+  border-top: 3px solid rgba(255, 255, 255, 0.4);
 }
 
 

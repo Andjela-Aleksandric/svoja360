@@ -5559,8 +5559,7 @@ em {
 }
 
 /* ==========================================================================
-   COLOR SYSTEM 2 · plum, wine, lavender and cream pulled from the icon set
-   Per-section backgrounds, per-scene cinema color, scroll-linked sheets
+   COLOR SYSTEM 2 · flat, single solid color per section, no gradients or fades
    ========================================================================== */
 
 :root {
@@ -5568,11 +5567,9 @@ em {
   --plum: #2c0e24;
   --wine: #6b2342;
   --rose: #8e3a60;
-  --violet: #6f5a94;
-  --violet-deep: #221538;
+  --violet: #4a3a78;
   --lav: #b7a3d6;
-  --lav-soft: #efe9f7;
-  --lav-mid: #e1d6f0;
+  --lav-soft: #e4d9f3;
   --cream: #f3e9db;
 }
 
@@ -5597,103 +5594,62 @@ h2 em {
   color: var(--lav);
 }
 
-/* Dark sections */
-.dark-sec {
-  background:
-    radial-gradient(70% 50% at 88% 0%, rgba(183, 163, 214, 0.18), transparent 62%),
-    linear-gradient(180deg, var(--plum) 0%, var(--plum-deep) 100%);
-}
+/* Sections, one solid color each */
+.dark-sec { background: var(--plum); }
+.home-paths-sec { background: var(--wine); }
+.memo-strip { background: var(--plum-deep); }
+#kako { background: var(--plum); }
+#aplikacija { background: var(--violet); }
+#pitanja { background: var(--wine); }
+.page-bridge-dark { background: var(--plum-deep); }
+.site-closing { background: var(--plum-deep); color: var(--ink); }
 
-.home-paths-sec {
-  background:
-    radial-gradient(60% 55% at 12% 8%, rgba(142, 58, 96, 0.34), transparent 64%),
-    radial-gradient(60% 50% at 92% 90%, rgba(111, 90, 148, 0.3), transparent 66%),
-    var(--plum-deep);
-}
+.hero { background: var(--cream); }
+#program { background: var(--lav-soft); }
+#o-nama { background: var(--cream); }
+.final-cta { background: var(--lav); }
+.page-bridge.light-sec { background: var(--cream); }
+.page-intro-light { background: var(--lav-soft); }
 
-#kako {
-  background:
-    radial-gradient(70% 45% at 90% 4%, rgba(183, 163, 214, 0.22), transparent 62%),
-    linear-gradient(180deg, #3a1230 0%, #2a0c22 100%);
-}
-
-#aplikacija {
-  background:
-    radial-gradient(70% 50% at 10% 0%, rgba(142, 58, 96, 0.3), transparent 62%),
-    linear-gradient(180deg, var(--violet-deep) 0%, #170f28 100%);
-}
-
-#pitanja {
-  background:
-    radial-gradient(70% 50% at 90% 0%, rgba(111, 90, 148, 0.34), transparent 62%),
-    linear-gradient(180deg, #34102b 0%, #1d0818 100%);
-}
-
-.page-bridge-dark {
-  background: linear-gradient(180deg, #2c0e24, #34102b);
-}
-
-/* Light sections */
-.hero {
-  background:
-    radial-gradient(60% 55% at 92% 8%, rgba(183, 163, 214, 0.5), transparent 64%),
-    radial-gradient(50% 45% at 4% 96%, rgba(142, 58, 96, 0.14), transparent 66%),
-    var(--cream);
-}
-
-#program {
-  background:
-    radial-gradient(60% 40% at 90% 0%, rgba(183, 163, 214, 0.5), transparent 62%),
-    var(--lav-soft);
-}
-
-#o-nama {
-  background:
-    radial-gradient(60% 40% at 8% 0%, rgba(142, 58, 96, 0.14), transparent 62%),
-    var(--cream);
-}
-
-.final-cta,
-.site-closing {
-  background:
-    radial-gradient(60% 60% at 90% 10%, rgba(111, 90, 148, 0.28), transparent 64%),
-    linear-gradient(180deg, var(--lav-soft), var(--lav-mid));
-}
-
-.page-bridge.light-sec {
-  background: linear-gradient(180deg, var(--cream), var(--lav-soft));
-}
-
-.page-intro-light {
-  background:
-    radial-gradient(60% 45% at 86% 14%, rgba(183, 163, 214, 0.5), transparent 68%),
-    var(--lav-soft);
-}
-
-.sec-sheet.dark-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(183, 163, 214, 0.7) 50%, transparent);
-}
-
+.sec-sheet.dark-sec::before,
 .sec-sheet.light-sec::before {
-  background: linear-gradient(90deg, transparent, rgba(142, 58, 96, 0.5) 50%, transparent);
+  display: none;
 }
 
-/* Cinema: the whole stage shifts color per scene */
+.sec-sheet.dark-sec,
+.sec-sheet.light-sec {
+  box-shadow: none;
+}
+
+/* Cinema, solid color swap per scene */
 .cinema-stage {
-  --scene-glow: rgba(142, 58, 96, 0.42);
-  background-color: #1a0715;
-  background-image: radial-gradient(70% 60% at 80% 20%, var(--scene-glow), transparent 68%);
-  transition: background-color 900ms var(--ease);
+  background-image: none;
+  background-color: var(--plum);
+  transition: background-color 260ms linear;
 }
 
-.cinema-stage[data-scene="0"] { background-color: #2c0e24; --scene-glow: rgba(142, 58, 96, 0.5); }
-.cinema-stage[data-scene="1"] { background-color: #221538; --scene-glow: rgba(111, 90, 148, 0.55); }
-.cinema-stage[data-scene="2"] { background-color: #3a1230; --scene-glow: rgba(183, 163, 214, 0.32); }
-.cinema-stage[data-scene="3"] { background-color: #1a0715; --scene-glow: rgba(214, 165, 133, 0.3); }
+.cinema-stage[data-scene="0"] { background-color: var(--wine); }
+.cinema-stage[data-scene="1"] { background-color: var(--violet); }
+.cinema-stage[data-scene="2"] { background-color: var(--plum); }
+.cinema-stage[data-scene="3"] { background-color: var(--rose); }
+
+.cinema-stage .kicker,
+.cinema-stage em {
+  color: #ffffff;
+}
+
+.cinema-stage .story-panel p {
+  color: rgba(255, 255, 255, 0.86);
+}
 
 .chap-btn.active {
-  background: rgba(183, 163, 214, 0.18);
-  border-color: rgba(183, 163, 214, 0.5);
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--plum);
+}
+
+.chap-btn.active b {
+  color: var(--wine);
 }
 
 /* Mobile cinema. Panels share one grid cell so the phone never shifts when text length changes. */
@@ -5736,10 +5692,10 @@ h2 em {
   }
 }
 
-/* Pillars: a click has to be seen */
+/* Pillars, a click has to be seen */
 .pa-row.active {
-  background: linear-gradient(100deg, var(--wine), var(--rose));
-  box-shadow: 0 18px 36px -22px rgba(107, 35, 66, 0.7);
+  background: var(--wine);
+  box-shadow: none;
 }
 
 .pa-row.active .pa-row-title,
@@ -5748,7 +5704,7 @@ h2 em {
 }
 
 .pa-row.active .pa-row-sub {
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .pa-row.active .pa-row-arrow {
@@ -5764,25 +5720,34 @@ h2 em {
 }
 
 .pa-stage {
-  --pa-c: 142, 58, 96;
-  background:
-    radial-gradient(85% 70% at 88% 12%, rgba(var(--pa-c), 0.55), transparent 64%),
-    #1a0715;
-  border-color: rgba(var(--pa-c), 0.6);
-  transition: border-color 420ms var(--ease), box-shadow 420ms var(--ease);
+  --pa-c: 107, 35, 66;
+  background: rgb(var(--pa-c));
+  border: 0;
+  box-shadow: none;
+  transition: background-color 260ms linear;
 }
 
-.pa-stage[data-active="0"] { --pa-c: 142, 58, 96; }
-.pa-stage[data-active="1"] { --pa-c: 111, 90, 148; }
-.pa-stage[data-active="2"] { --pa-c: 183, 120, 150; }
-.pa-stage[data-active="3"] { --pa-c: 183, 163, 214; }
+.pa-stage[data-active="0"] { --pa-c: 107, 35, 66; }
+.pa-stage[data-active="1"] { --pa-c: 74, 58, 120; }
+.pa-stage[data-active="2"] { --pa-c: 142, 58, 96; }
+.pa-stage[data-active="3"] { --pa-c: 44, 14, 36; }
 
 .pa-stage.pa-flash {
-  box-shadow: 0 0 0 3px rgba(var(--pa-c), 0.65), 0 34px 72px -30px rgba(var(--pa-c), 0.8);
+  outline: 4px solid var(--lav);
+  outline-offset: -4px;
+}
+
+.pa-arc-bar {
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: none;
+}
+
+.pa-pane-scrim {
+  background: rgba(0, 0, 0, 0.14);
 }
 
 .pa-pane {
-  animation: paneSwap 560ms var(--ease) both;
+  animation: paneSwap 360ms var(--ease) both;
 }
 
 .pa-pane::after {
@@ -5792,12 +5757,13 @@ h2 em {
   bottom: -0.12em;
   z-index: 0;
   font: 700 clamp(7rem, 16vw, 12rem)/1 var(--display);
-  color: rgba(var(--pa-c), 0.28);
+  color: rgba(255, 255, 255, 0.1);
   pointer-events: none;
 }
 
 .pa-pane-body h3 {
   font-weight: 700;
+  color: #ffffff;
 }
 
 .pa-goal strong {
@@ -5806,8 +5772,22 @@ h2 em {
 }
 
 @keyframes paneSwap {
-  from { opacity: 0; transform: translateX(28px); filter: blur(6px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { transform: translateX(32px); }
+  to { transform: none; }
+}
+
+/* Reveals slide, they do not fade */
+.js .rv,
+.js .sec-sheet > .wrap {
+  opacity: 1;
+  filter: none;
+  transform: translate3d(0, 28px, 0);
+}
+
+.js .rv.in,
+.js .sec-sheet.sheet-in > .wrap,
+.js #kako > .wrap {
+  transform: none;
 }
 
 /* Memory strip */
@@ -5851,45 +5831,9 @@ h2 em {
   }
 }
 
-/* Scroll-linked section transitions (where supported; IntersectionObserver reveals remain the fallback) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .js .sec-sheet {
-      animation: sheetArrive linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    .js .sec-sheet:not(#kako) > .wrap {
-      animation: wrapRise linear both;
-      animation-timeline: view();
-      animation-range: entry 8% entry 78%;
-      transition: none;
-    }
-
-    .js .pa-row,
-    .js .memo-item {
-      animation: itemRise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-
-    @keyframes sheetArrive {
-      from {
-        border-top-left-radius: calc(var(--sheet-r) * 1.9);
-        border-top-right-radius: calc(var(--sheet-r) * 1.9);
-        box-shadow: 0 -40px 90px -20px rgba(142, 58, 96, 0.55);
-      }
-    }
-
-    @keyframes wrapRise {
-      from { opacity: 0.25; transform: translate3d(0, 64px, 0) scale(0.965); }
-      to { opacity: 1; transform: none; }
-    }
-
-    @keyframes itemRise {
-      from { opacity: 0; transform: translate3d(0, 36px, 0); }
-      to { opacity: 1; transform: none; }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .js .rv,
+  .js .sec-sheet > .wrap {
+    transform: none;
   }
 }
